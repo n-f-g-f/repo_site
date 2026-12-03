@@ -195,7 +195,7 @@
     });
   });
 })();
-</script><nav class="pba-context-nav"><a class="pba-context-nav-link" href="../../../../index.html">PBA Home</a><a class="pba-context-nav-link" href="../../index.html">Betclic </a><a class="pba-context-nav-link pba-context-nav-link-active" href="../index.html">Overview</a><a class="pba-context-nav-link" href="../analytics/index.html">Analytics</a><a class="pba-context-nav-link pba-context-nav-link-active" href="../general/index.html">General</a><a class="pba-context-nav-link" href="../scouting/index.html">Scouting</a><a class="pba-context-nav-link" href="../scouting/next_opponent.html">Next Opponent</a><a class="pba-context-nav-link" href="../scouting/recruitment.html">Recruitment</a><a class="pba-context-nav-link" href="../glossary.html">Glossary</a></nav><div class="pba-context-pill">Betclic · 2025-2026 </div></div><div class="pba-context-freshness"><span class="pba-context-freshness-dot"></span>Data through Round 4 · 14 Jun 2026 · 150 games</div></header>
+</script><nav class="pba-context-nav"><a class="pba-context-nav-link" href="../../../../index.html">PBA Home</a><a class="pba-context-nav-link" href="../../index.html">Betclic </a><a class="pba-context-nav-link pba-context-nav-link-active" href="../index.html">Overview</a><a class="pba-context-nav-link" href="../analytics/index.html">Analytics</a><a class="pba-context-nav-link pba-context-nav-link-active" href="../general/index.html">General</a><a class="pba-context-nav-link" href="../scouting/index.html">Scouting</a><a class="pba-context-nav-link" href="../scouting/next_opponent.html">Next Opponent</a><a class="pba-context-nav-link" href="../scouting/recruitment.html">Recruitment</a><a class="pba-context-nav-link" href="../glossary.html">Glossary</a></nav><div class="pba-context-pill">Betclic · 2025-2026 </div></div><div class="pba-context-freshness"><span class="pba-context-freshness-dot"></span>Data through Round 4 · 14 Jun 2026 · 163 games</div></header>
   <div class="wrap">
     <h1>Team Standings</h1>
     <div class="subtitle">League table by phase, with direct links to Team Hub pages. Records are computed per phase and never mix regular-season and playoff games. Ties are broken first by head-to-head record among tied teams, then by head-to-head point differential.</div>
@@ -444,16 +444,16 @@
     const SORT = { col: null, dir: 'desc' };
     const ASC_FIRST = ['Team', 'PA/G', 'DefRtg', '#', 'Base', 'Split'];
     function cellVal(td) {
-      const t = (td ? td.textContent : '').replace(/\\s+/g, ' ').trim();
+      const t = (td ? td.textContent : '').replace(/\s+/g, ' ').trim();
       if (!t || t === '—' || t === '-') return null;
-      const rec = t.match(/^(\\d+)-(\\d+)$/);
+      const rec = t.match(/^(\d+)-(\d+)(?:[WLT\s]*)$/);
       if (rec) { const w = +rec[1], l = +rec[2]; return (w + l) ? w / (w + l) + w / 1000 : 0; }
-      const st = t.match(/^([WL])(\\d+)$/);
+      const st = t.match(/^([WL])(\d+)$/);
       if (st) return st[1] === 'W' ? +st[2] : -(+st[2]);
-      const form = t.replace(/\\s/g, '');
+      const form = t.replace(/\s/g, '');
       if (/^[WL]+$/.test(form)) return form.split('').filter(c => c === 'W').length;
-      const num = t.replace(/[%+\\s]/g, '').replace(',', '.');
-      if (/^-?\\d+(\\.\\d+)?$/.test(num)) return parseFloat(num);
+      const num = t.replace(/[%+\s]/g, '').replace(',', '.');
+      if (/^-?\d+(\.\d+)?$/.test(num)) return parseFloat(num);
       return t.toLowerCase();
     }
     function pbaSortIndex(th) {

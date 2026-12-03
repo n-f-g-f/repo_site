@@ -248,7 +248,46 @@ tbody tr:hover {
 .compact-table td {
     padding:9px 8px;
 }
+/* Shot Zones vs League (Nov 2026) */
+.lz-wrap {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+    margin-top:14px;
+}
+.lz-title {
+    margin:0 0 8px 0;
+    font-size:16px;
+}
+.lz-wrap td, .lz-wrap th {
+    text-align:right;
+    white-space:nowrap;
+}
+.lz-wrap td:first-child, .lz-wrap th:first-child {
+    text-align:left;
+}
+.lz-wrap tr.lz-group td {
+    font-weight:700;
+    background:rgba(148,163,184,.08);
+}
+.lz-rank {
+    display:block;
+    font-size:11px;
+    color:var(--muted);
+    font-weight:400;
+}
+.lz-good { color:var(--good); font-weight:700; }
+.lz-bad { color:var(--bad); font-weight:700; }
+.lz-note {
+    font-size:12px;
+    color:var(--muted);
+    margin:12px 0 0 0;
+    line-height:1.5;
+}
 @media (max-width: 1100px) {
+    .lz-wrap {
+        grid-template-columns:1fr;
+    }
     .section-grid, .top-grid {
         grid-template-columns:1fr;
     }
@@ -400,16 +439,16 @@ tbody tr:hover {
         <div class="table-wrap compact-table">
             <table>
                 <thead><tr><th>Metric</th><th>Team</th><th>League Avg</th><th>Rank</th><th>Delta</th></tr></thead>
-                <tbody><tr><td>Pace</td><td>75.7</td><td>75.2</td><td>9</td><td>0.5</td></tr><tr><td>OffRtg</td><td>101.1</td><td>99.5</td><td>10</td><td>1.6</td></tr><tr><td>DefRtg</td><td>94.2</td><td>99.6</td><td>6</td><td>-5.5</td></tr><tr><td>NetRtg</td><td>7</td><td>-0.1</td><td>3</td><td>7.1</td></tr><tr><td>AST/G</td><td>17.6</td><td>15.7</td><td>4</td><td>1.9</td></tr><tr><td>TOV%</td><td>20.7</td><td>20.4</td><td>9</td><td>0.3</td></tr><tr><td>ORB%</td><td>29</td><td>31.2</td><td>14</td><td>-2.2</td></tr><tr><td>PF/G</td><td>20.6</td><td>18.4</td><td>19</td><td>2.3</td></tr><tr><td>FT Rate</td><td>30.4</td><td>32.2</td><td>13</td><td>-1.8</td></tr><tr><td>3PA Rate</td><td>44</td><td>39.1</td><td>3</td><td>4.9</td></tr></tbody>
+                <tbody><tr><td>Pace</td><td>75.7</td><td>75.2</td><td>7</td><td>0.4</td></tr><tr><td>OffRtg</td><td>101.1</td><td>99.8</td><td>8</td><td>1.4</td></tr><tr><td>DefRtg</td><td>94.2</td><td>100.1</td><td>4</td><td>-5.9</td></tr><tr><td>NetRtg</td><td>7</td><td>-0.3</td><td>2</td><td>7.3</td></tr><tr><td>AST/G</td><td>17.6</td><td>15.7</td><td>2</td><td>2</td></tr><tr><td>TOV%</td><td>20.7</td><td>20.3</td><td>8</td><td>0.4</td></tr><tr><td>ORB%</td><td>29</td><td>30.8</td><td>12</td><td>-1.8</td></tr><tr><td>PF/G</td><td>20.6</td><td>18.4</td><td>16</td><td>2.3</td></tr><tr><td>FT Rate</td><td>30.4</td><td>31.8</td><td>10</td><td>-1.4</td></tr><tr><td>3PA Rate</td><td>44</td><td>39.9</td><td>3</td><td>4.1</td></tr></tbody>
             </table>
         </div>
     </section>
     
-    <section class="block"><h2>How They Play</h2><div class="mini-grid"><div class="mini-card"><div class="mini-label">Tempo</div><div class="mini-value">League-average pace; rhythm control matters more than pure speed against them.</div></div><div class="mini-card"><div class="mini-label">Ball Movement</div><div class="mini-value">Above-average assist profile; expect cleaner passing sequences and more extra-pass possessions.</div></div><div class="mini-card"><div class="mini-label">Offensive Glass</div><div class="mini-value">Limited offensive rebounding impact; finishing the first contest usually kills the possession.</div></div><div class="mini-card"><div class="mini-label">Turnovers</div><div class="mini-value">Turnover profile is close to league average; pressure helps, but it is not the whole plan.</div></div><div class="mini-card"><div class="mini-label">Physicality</div><div class="mini-value">Above-average foul volume; contact pressure and discipline both matter in this matchup.</div></div><div class="mini-card"><div class="mini-label">Shot Mix</div><div class="mini-value">Above-average three-point volume; spacing discipline and clean closeouts matter.</div></div></div></section>
+    <section class="block"><h2>How They Play</h2><div class="mini-grid"><div class="mini-card"><div class="mini-label">Tempo</div><div class="mini-value">League-average pace; rhythm control matters more than pure speed against them.</div></div><div class="mini-card"><div class="mini-label">Ball Movement</div><div class="mini-value">Above-average assist profile; expect cleaner passing sequences and more extra-pass possessions.</div></div><div class="mini-card"><div class="mini-label">Offensive Glass</div><div class="mini-value">Offensive rebounding is around league average; box-outs matter but this is not their main edge.</div></div><div class="mini-card"><div class="mini-label">Turnovers</div><div class="mini-value">Turnover profile is close to league average; pressure helps, but it is not the whole plan.</div></div><div class="mini-card"><div class="mini-label">Physicality</div><div class="mini-value">Above-average foul volume; contact pressure and discipline both matter in this matchup.</div></div><div class="mini-card"><div class="mini-label">Shot Mix</div><div class="mini-value">Above-average three-point volume; spacing discipline and clean closeouts matter.</div></div></div></section>
 </div>
 
 <div class="top-grid">
-    <section class="block"><h2>Game Plan in 4 Keys</h2><div class="keys-card"><ul><li>Own the rhythm: pace itself is not the main separator, so the quality of possessions matters more than speed.</li><li>Win the first action: they do not consistently hurt teams with second-chance volume, so clean first stops carry value.</li><li>Stay connected to spacing: their perimeter volume can bend the floor if your help and recovery are sloppy.</li><li>Know the first reference: M. Savarino is a movement shooter, and the plan should start with taking away his comfort.</li></ul></div></section>
+    <section class="block"><h2>Game Plan in 4 Keys</h2><div class="keys-card"><ul><li>Own the rhythm: pace itself is not the main separator, so the quality of possessions matters more than speed.</li><li>Stay connected to spacing: their perimeter volume can bend the floor if your help and recovery are sloppy.</li><li>Know the first reference: M. Savarino is a movement shooter, and the plan should start with taking away his comfort.</li><li>Closeout discipline matters: J. Korte, M. Savarino are the first perimeter names you cannot lose in help situations.</li></ul></div></section>
     
     <section class="block">
         <h2>Scout Team Emphasis</h2>
@@ -442,6 +481,16 @@ tbody tr:hover {
                 <tbody><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">J. Korte</span></div></td><td>Closeout | Preferred Area</td><td>54</td><td>40.7%</td><td>36.2%</td><td>Restricted Area</td><td>Top closeout</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">M. Savarino</span></div></td><td>Closeout | Preferred Area</td><td>252</td><td>36.5%</td><td>56.0%</td><td>Above the Break 3</td><td>Top closeout</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">T. Dias</span></div></td><td>Closeout | Preferred Area</td><td>81</td><td>33.3%</td><td>57.9%</td><td>Above the Break 3</td><td>Top closeout</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">L. Leite</span></div></td><td>Closeout | Volume 3PT | Preferred Area</td><td>65</td><td>30.8%</td><td>52.8%</td><td>Above the Break 3</td><td>Top closeout</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">B. Ferreira</span></div></td><td>Volume 3PT | Preferred Area</td><td>189</td><td>30.7%</td><td>64.7%</td><td>Above the Break 3</td><td>Contest volume</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">A. Moreira</span></div></td><td>Volume 3PT | Preferred Area</td><td>130</td><td>27.7%</td><td>40.8%</td><td>Above the Break 3</td><td>Contest volume</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">J. Fernandes</span></div></td><td>Volume 3PT</td><td>61</td><td>24.6%</td><td>74.4%</td><td>Above the Break 3</td><td>Live with volume</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">M. Porter</span></div></td><td>Preferred Area</td><td></td><td></td><td></td><td>Restricted Area</td><td>Wall off paint</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">T. Oliveira</span></div></td><td>Preferred Area</td><td></td><td></td><td></td><td>Restricted Area</td><td>Wall off paint</td></tr></tbody>
             </table>
         </div>
+    </section>
+    
+
+    <section class="block">
+        <h2>Shot Zones vs League</h2>
+        <div class="keys-card lz-keys"><ul><li>Attack Paint (all): they allow 54.2% FG% (#9 of 16; league 55.2%).</li><li>Avoid forcing 3PT (all): they allow only 25.9% FG% (#1 of 16).</li></ul></div>
+        <div class="lz-wrap"><div><h3 class="lz-title">Offense · where they shoot</h3><div class="table-wrap compact-table"><table><thead><tr><th>Zone</th><th>Att/G</th><th>Share</th><th>FG%</th><th>Lg FG%</th><th>Pts/Shot</th><th>Lg Pts/Shot</th></tr></thead><tbody><tr><td>Restricted Area</td><td>14.7<span class="lz-rank">#5 of 16</span></td><td>23.5%</td><td class='lz-good'>69.4%<span class="lz-rank">#2 of 16</span></td><td>65.9%</td><td class='lz-good'>1.39<span class="lz-rank">#2 of 16</span></td><td>1.32</td></tr><tr><td>Paint Non-RA</td><td>14.7<span class="lz-rank">#14 of 16</span></td><td>23.5%</td><td class='lz-bad'>42.5%<span class="lz-rank">#14 of 16</span></td><td>46.8%</td><td class='lz-bad'>0.85<span class="lz-rank">#14 of 16</span></td><td>0.94</td></tr><tr class="lz-group"><td>Paint (all)</td><td>29.5<span class="lz-rank">#13 of 16</span></td><td>47.1%</td><td class=''>55.9%<span class="lz-rank">#6 of 16</span></td><td>55.2%</td><td class='lz-good'>1.12<span class="lz-rank">#6 of 16</span></td><td>1.10</td></tr><tr><td>Mid-Range</td><td>5.6<span class="lz-rank">#14 of 16</span></td><td>8.9%</td><td class='lz-bad'>28.9%<span class="lz-rank">#13 of 16</span></td><td>32.7%</td><td class='lz-bad'>0.58<span class="lz-rank">#13 of 16</span></td><td>0.65</td></tr><tr><td>Corner 3 Left</td><td>2.9<span class="lz-rank">#9 of 16</span></td><td>4.6%</td><td class='lz-good'>34.4%<span class="lz-rank">#7 of 16</span></td><td>31.8%</td><td class='lz-good'>1.03<span class="lz-rank">#7 of 16</span></td><td>0.95</td></tr><tr><td>Corner 3 Right</td><td>3.8<span class="lz-rank">#1 of 16</span></td><td>6.1%</td><td class=''>30.5%<span class="lz-rank">#10 of 16</span></td><td>31.4%</td><td class='lz-bad'>0.92<span class="lz-rank">#10 of 16</span></td><td>0.94</td></tr><tr class="lz-group"><td>Corner 3 (both)</td><td>6.7<span class="lz-rank">#4 of 16</span></td><td>10.7%</td><td class=''>32.2%<span class="lz-rank">#7 of 16</span></td><td>31.6%</td><td class='lz-good'>0.97<span class="lz-rank">#7 of 16</span></td><td>0.95</td></tr><tr><td>Above the Break 3</td><td>20.9<span class="lz-rank">#7 of 16</span></td><td>33.3%</td><td class='lz-good'>32.1%<span class="lz-rank">#3 of 16</span></td><td>29.7%</td><td class='lz-good'>0.96<span class="lz-rank">#3 of 16</span></td><td>0.89</td></tr><tr class="lz-group"><td>3PT (all)</td><td>27.6<span class="lz-rank">#4 of 16</span></td><td>44.0%</td><td class='lz-good'>32.2%<span class="lz-rank">#3 of 16</span></td><td>30.1%</td><td class='lz-good'>0.96<span class="lz-rank">#3 of 16</span></td><td>0.90</td></tr></tbody></table></div></div><div><h3 class="lz-title">Defense · what they allow</h3><div class="table-wrap compact-table"><table><thead><tr><th>Zone</th><th>Att/G</th><th>Share</th><th>FG%</th><th>Lg FG%</th><th>Pts/Shot</th><th>Lg Pts/Shot</th></tr></thead><tbody><tr><td>Restricted Area</td><td>16.6<span class="lz-rank">#14 of 16</span></td><td>26.4%</td><td class='lz-good'>64.1%<span class="lz-rank">#7 of 16</span></td><td>65.9%</td><td class='lz-good'>1.28<span class="lz-rank">#7 of 16</span></td><td>1.32</td></tr><tr><td>Paint Non-RA</td><td>14.3<span class="lz-rank">#2 of 16</span></td><td>22.7%</td><td class='lz-good'>42.8%<span class="lz-rank">#5 of 16</span></td><td>46.8%</td><td class='lz-good'>0.86<span class="lz-rank">#5 of 16</span></td><td>0.94</td></tr><tr class="lz-group"><td>Paint (all)</td><td>30.9<span class="lz-rank">#7 of 16</span></td><td>49.1%</td><td class=''>54.2%<span class="lz-rank">#9 of 16</span></td><td>55.2%</td><td class='lz-good'>1.08<span class="lz-rank">#9 of 16</span></td><td>1.10</td></tr><tr><td>Mid-Range</td><td>5.8<span class="lz-rank">#3 of 16</span></td><td>9.2%</td><td class='lz-good'>29.4%<span class="lz-rank">#5 of 16</span></td><td>32.7%</td><td class='lz-good'>0.59<span class="lz-rank">#5 of 16</span></td><td>0.65</td></tr><tr><td>Corner 3 Left</td><td>3.5<span class="lz-rank">#13 of 16</span></td><td>5.6%</td><td class=''>32.7%<span class="lz-rank">#10 of 16</span></td><td>31.8%</td><td class='lz-bad'>0.98<span class="lz-rank">#10 of 16</span></td><td>0.95</td></tr><tr><td>Corner 3 Right</td><td>2.9<span class="lz-rank">#10 of 16</span></td><td>4.7%</td><td class='lz-good'>22.0%<span class="lz-rank">#1 of 16</span></td><td>31.4%</td><td class='lz-good'>0.66<span class="lz-rank">#1 of 16</span></td><td>0.94</td></tr><tr class="lz-group"><td>Corner 3 (both)</td><td>6.5<span class="lz-rank">#11 of 16</span></td><td>10.3%</td><td class='lz-good'>27.9%<span class="lz-rank">#3 of 16</span></td><td>31.6%</td><td class='lz-good'>0.84<span class="lz-rank">#3 of 16</span></td><td>0.95</td></tr><tr><td>Above the Break 3</td><td>19.7<span class="lz-rank">#7 of 16</span></td><td>31.3%</td><td class='lz-good'>25.2%<span class="lz-rank">#1 of 16</span></td><td>29.7%</td><td class='lz-good'>0.76<span class="lz-rank">#1 of 16</span></td><td>0.89</td></tr><tr class="lz-group"><td>3PT (all)</td><td>26.2<span class="lz-rank">#12 of 16</span></td><td>41.6%</td><td class='lz-good'>25.9%<span class="lz-rank">#1 of 16</span></td><td>30.1%</td><td class='lz-good'>0.78<span class="lz-rank">#1 of 16</span></td><td>0.90</td></tr></tbody></table></div></div></div>
+        <p class="lz-note">Ranks within the league. Offense: #1 = most attempts / best efficiency.
+        Defense: #1 = fewest attempts / lowest efficiency allowed (best defense). Green = better than league average,
+        red = worse. FG% and Pts/Shot are ranked only with at least 10 attempts and 1 per game in the zone (n/r = not ranked).</p>
     </section>
     
 
@@ -483,7 +532,7 @@ tbody tr:hover {
             
             <div class="note-card">
                 <h3>Defensive Emphasis</h3>
-                <ul><li>Limited offensive rebounding impact; finishing the first contest usually kills the possession.</li><li>Do not lose J. Korte and M. Savarino in help-and-recover situations.</li></ul>
+                <ul><li>Offensive rebounding is around league average; box-outs matter but this is not their main edge.</li><li>Do not lose J. Korte and M. Savarino in help-and-recover situations.</li></ul>
             </div>
             </div>
     </section>

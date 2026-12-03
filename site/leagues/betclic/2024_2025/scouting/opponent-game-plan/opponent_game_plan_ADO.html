@@ -248,7 +248,46 @@ tbody tr:hover {
 .compact-table td {
     padding:9px 8px;
 }
+/* Shot Zones vs League (Nov 2026) */
+.lz-wrap {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+    margin-top:14px;
+}
+.lz-title {
+    margin:0 0 8px 0;
+    font-size:16px;
+}
+.lz-wrap td, .lz-wrap th {
+    text-align:right;
+    white-space:nowrap;
+}
+.lz-wrap td:first-child, .lz-wrap th:first-child {
+    text-align:left;
+}
+.lz-wrap tr.lz-group td {
+    font-weight:700;
+    background:rgba(148,163,184,.08);
+}
+.lz-rank {
+    display:block;
+    font-size:11px;
+    color:var(--muted);
+    font-weight:400;
+}
+.lz-good { color:var(--good); font-weight:700; }
+.lz-bad { color:var(--bad); font-weight:700; }
+.lz-note {
+    font-size:12px;
+    color:var(--muted);
+    margin:12px 0 0 0;
+    line-height:1.5;
+}
 @media (max-width: 1100px) {
+    .lz-wrap {
+        grid-template-columns:1fr;
+    }
     .section-grid, .top-grid {
         grid-template-columns:1fr;
     }
@@ -400,7 +439,7 @@ tbody tr:hover {
         <div class="table-wrap compact-table">
             <table>
                 <thead><tr><th>Metric</th><th>Team</th><th>League Avg</th><th>Rank</th><th>Delta</th></tr></thead>
-                <tbody><tr><td>Pace</td><td>75.4</td><td>75.9</td><td>9</td><td>-0.5</td></tr><tr><td>OffRtg</td><td>103.6</td><td>106</td><td>10</td><td>-2.4</td></tr><tr><td>DefRtg</td><td>105.8</td><td>106.7</td><td>6</td><td>-1</td></tr><tr><td>NetRtg</td><td>-2.2</td><td>-0.7</td><td>6</td><td>-1.5</td></tr><tr><td>AST/G</td><td>18</td><td>17.3</td><td>4</td><td>0.7</td></tr><tr><td>TOV%</td><td>18.4</td><td>17.8</td><td>8</td><td>0.6</td></tr><tr><td>ORB%</td><td>29.2</td><td>31.2</td><td>11</td><td>-2</td></tr><tr><td>PF/G</td><td>22.5</td><td>20.1</td><td>12</td><td>2.4</td></tr><tr><td>FT Rate</td><td>29.7</td><td>34.3</td><td>12</td><td>-4.6</td></tr><tr><td>3PA Rate</td><td>40.5</td><td>40.9</td><td>9</td><td>-0.4</td></tr></tbody>
+                <tbody><tr><td>Pace</td><td>75.4</td><td>76.1</td><td>9</td><td>-0.7</td></tr><tr><td>OffRtg</td><td>103.6</td><td>106.8</td><td>10</td><td>-3.2</td></tr><tr><td>DefRtg</td><td>105.8</td><td>106.9</td><td>5</td><td>-1.1</td></tr><tr><td>NetRtg</td><td>-2.2</td><td>-0.1</td><td>6</td><td>-2.1</td></tr><tr><td>AST/G</td><td>18</td><td>17.5</td><td>4</td><td>0.5</td></tr><tr><td>TOV%</td><td>18.4</td><td>17.9</td><td>8</td><td>0.5</td></tr><tr><td>ORB%</td><td>29.2</td><td>31.5</td><td>10</td><td>-2.3</td></tr><tr><td>PF/G</td><td>22.5</td><td>20.1</td><td>11</td><td>2.3</td></tr><tr><td>FT Rate</td><td>29.7</td><td>34.3</td><td>11</td><td>-4.6</td></tr><tr><td>3PA Rate</td><td>40.5</td><td>40.9</td><td>8</td><td>-0.4</td></tr></tbody>
             </table>
         </div>
     </section>
@@ -442,6 +481,16 @@ tbody tr:hover {
                 <tbody><tr><td><div class="player-cell"><div class="avatar"><img src="../../assets/player_photos/ADO/ADO_R._WOODS.png"></div><span class="player-name">R. Woods</span></div></td><td>Closeout | Preferred Area</td><td>80</td><td>38.8%</td><td>38.6%</td><td>Above the Break 3</td><td>Top closeout</td></tr><tr><td><div class="player-cell"><div class="avatar"><img src="../../assets/player_photos/ADO/ADO_D._BLAYLOCK.png"></div><span class="player-name">D. Blaylock</span></div></td><td>Closeout | Preferred Area</td><td>117</td><td>38.5%</td><td>47.0%</td><td>Above the Break 3</td><td>Top closeout</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">L. Rahama</span></div></td><td>Closeout</td><td>50</td><td>36.0%</td><td>37.6%</td><td>Above the Break 3</td><td>Top closeout</td></tr><tr><td><div class="player-cell"><div class="avatar"><img src="../../assets/player_photos/ADO/ADO_R._SOEIRO.png"></div><span class="player-name">R. Soeiro</span></div></td><td>Closeout | Preferred Area</td><td>83</td><td>33.7%</td><td>81.4%</td><td>Above the Break 3</td><td>Top closeout</td></tr><tr><td><div class="player-cell"><div class="avatar"><img src="../../assets/player_photos/ADO/ADO_N._MORAIS.png"></div><span class="player-name">N. Morais</span></div></td><td>Volume 3PT | Preferred Area</td><td>70</td><td>32.9%</td><td>92.1%</td><td>Above the Break 3</td><td>Contest volume</td></tr><tr><td><div class="player-cell"><div class="avatar"><img src="../../assets/player_photos/ADO/ADO_G._TEIXEIRA.png"></div><span class="player-name">G. Teixeira</span></div></td><td>Volume 3PT | Preferred Area</td><td>52</td><td>19.2%</td><td>38.5%</td><td>Restricted Area</td><td>Wall off paint</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">F. Miguel</span></div></td><td>Volume 3PT</td><td>3</td><td>0.0%</td><td>42.9%</td><td>Restricted Area</td><td>Wall off paint</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">M. Valente</span></div></td><td>Volume 3PT</td><td>1</td><td>0.0%</td><td>100.0%</td><td>Above the Break 3</td><td>Live with volume</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">A. Thompson</span></div></td><td>Preferred Area</td><td></td><td></td><td></td><td>Above the Break 3</td><td>Gap and recover</td></tr><tr><td><div class="player-cell"><div class="avatar"><img src="../../assets/player_photos/ADO/ADO_I._PAVICEVIC.png"></div><span class="player-name">I. Pavicevic</span></div></td><td>Preferred Area</td><td></td><td></td><td></td><td>Restricted Area</td><td>Wall off paint</td></tr><tr><td><div class="player-cell"><div class="avatar"><img src="../../assets/player_photos/ADO/ADO_J._SILVA.png"></div><span class="player-name">J. Silva</span></div></td><td>Preferred Area</td><td></td><td></td><td></td><td>Restricted Area</td><td>Wall off paint</td></tr></tbody>
             </table>
         </div>
+    </section>
+    
+
+    <section class="block">
+        <h2>Shot Zones vs League</h2>
+        <div class="keys-card lz-keys"><ul><li>Avoid forcing 3PT (all): they allow only 29.2% FG% (#2 of 12).</li></ul></div>
+        <div class="lz-wrap"><div><h3 class="lz-title">Offense · where they shoot</h3><div class="table-wrap compact-table"><table><thead><tr><th>Zone</th><th>Att/G</th><th>Share</th><th>FG%</th><th>Lg FG%</th><th>Pts/Shot</th><th>Lg Pts/Shot</th></tr></thead><tbody><tr><td>Restricted Area</td><td>17.6<span class="lz-rank">#5 of 12</span></td><td>27.0%</td><td class=''>63.8%<span class="lz-rank">#8 of 12</span></td><td>64.7%</td><td class='lz-bad'>1.28<span class="lz-rank">#8 of 12</span></td><td>1.29</td></tr><tr><td>Paint Non-RA</td><td>14.5<span class="lz-rank">#7 of 12</span></td><td>22.2%</td><td class='lz-bad'>44.3%<span class="lz-rank">#9 of 12</span></td><td>47.1%</td><td class='lz-bad'>0.89<span class="lz-rank">#9 of 12</span></td><td>0.94</td></tr><tr class="lz-group"><td>Paint (all)</td><td>32.0<span class="lz-rank">#7 of 12</span></td><td>49.2%</td><td class='lz-bad'>55.0%<span class="lz-rank">#7 of 12</span></td><td>56.2%</td><td class='lz-bad'>1.10<span class="lz-rank">#7 of 12</span></td><td>1.12</td></tr><tr><td>Mid-Range</td><td>6.7<span class="lz-rank">#5 of 12</span></td><td>10.3%</td><td class='lz-good'>36.5%<span class="lz-rank">#2 of 12</span></td><td>33.5%</td><td class='lz-good'>0.73<span class="lz-rank">#2 of 12</span></td><td>0.67</td></tr><tr><td>Corner 3 Left</td><td>2.4<span class="lz-rank">#10 of 12</span></td><td>3.6%</td><td class='lz-good'>44.2%<span class="lz-rank">#2 of 12</span></td><td>37.0%</td><td class='lz-good'>1.33<span class="lz-rank">#2 of 12</span></td><td>1.11</td></tr><tr><td>Corner 3 Right</td><td>2.2<span class="lz-rank">#9 of 12</span></td><td>3.3%</td><td class='lz-good'>37.5%<span class="lz-rank">#4 of 12</span></td><td>34.3%</td><td class='lz-good'>1.12<span class="lz-rank">#4 of 12</span></td><td>1.03</td></tr><tr class="lz-group"><td>Corner 3 (both)</td><td>4.5<span class="lz-rank">#9 of 12</span></td><td>7.0%</td><td class='lz-good'>41.0%<span class="lz-rank">#3 of 12</span></td><td>35.7%</td><td class='lz-good'>1.23<span class="lz-rank">#3 of 12</span></td><td>1.07</td></tr><tr><td>Above the Break 3</td><td>21.9<span class="lz-rank">#5 of 12</span></td><td>33.5%</td><td class=''>31.4%<span class="lz-rank">#7 of 12</span></td><td>31.7%</td><td class=''>0.94<span class="lz-rank">#7 of 12</span></td><td>0.95</td></tr><tr class="lz-group"><td>3PT (all)</td><td>26.4<span class="lz-rank">#7 of 12</span></td><td>40.5%</td><td class=''>33.0%<span class="lz-rank">#6 of 12</span></td><td>32.5%</td><td class='lz-good'>0.99<span class="lz-rank">#6 of 12</span></td><td>0.98</td></tr></tbody></table></div></div><div><h3 class="lz-title">Defense · what they allow</h3><div class="table-wrap compact-table"><table><thead><tr><th>Zone</th><th>Att/G</th><th>Share</th><th>FG%</th><th>Lg FG%</th><th>Pts/Shot</th><th>Lg Pts/Shot</th></tr></thead><tbody><tr><td>Restricted Area</td><td>17.0<span class="lz-rank">#7 of 12</span></td><td>26.7%</td><td class=''>63.9%<span class="lz-rank">#5 of 12</span></td><td>64.7%</td><td class='lz-good'>1.28<span class="lz-rank">#5 of 12</span></td><td>1.29</td></tr><tr><td>Paint Non-RA</td><td>14.5<span class="lz-rank">#6 of 12</span></td><td>22.7%</td><td class='lz-good'>41.5%<span class="lz-rank">#2 of 12</span></td><td>47.1%</td><td class='lz-good'>0.83<span class="lz-rank">#2 of 12</span></td><td>0.94</td></tr><tr class="lz-group"><td>Paint (all)</td><td>31.5<span class="lz-rank">#5 of 12</span></td><td>49.3%</td><td class='lz-good'>53.6%<span class="lz-rank">#4 of 12</span></td><td>56.2%</td><td class='lz-good'>1.07<span class="lz-rank">#4 of 12</span></td><td>1.12</td></tr><tr><td>Mid-Range</td><td>5.4<span class="lz-rank">#1 of 12</span></td><td>8.4%</td><td class='lz-bad'>35.6%<span class="lz-rank">#10 of 12</span></td><td>33.5%</td><td class='lz-bad'>0.71<span class="lz-rank">#10 of 12</span></td><td>0.67</td></tr><tr><td>Corner 3 Left</td><td>1.5<span class="lz-rank">#1 of 12</span></td><td>2.3%</td><td class='lz-good'>28.1%<span class="lz-rank">#1 of 12</span></td><td>37.0%</td><td class='lz-good'>0.84<span class="lz-rank">#1 of 12</span></td><td>1.11</td></tr><tr><td>Corner 3 Right</td><td>1.4<span class="lz-rank">#1 of 12</span></td><td>2.2%</td><td class='lz-bad'>35.5%<span class="lz-rank">#8 of 12</span></td><td>34.3%</td><td class='lz-bad'>1.06<span class="lz-rank">#8 of 12</span></td><td>1.03</td></tr><tr class="lz-group"><td>Corner 3 (both)</td><td>2.9<span class="lz-rank">#1 of 12</span></td><td>4.5%</td><td class='lz-good'>31.7%<span class="lz-rank">#3 of 12</span></td><td>35.7%</td><td class='lz-good'>0.95<span class="lz-rank">#3 of 12</span></td><td>1.07</td></tr><tr><td>Above the Break 3</td><td>24.1<span class="lz-rank">#12 of 12</span></td><td>37.8%</td><td class='lz-good'>28.9%<span class="lz-rank">#2 of 12</span></td><td>31.7%</td><td class='lz-good'>0.87<span class="lz-rank">#2 of 12</span></td><td>0.95</td></tr><tr class="lz-group"><td>3PT (all)</td><td>27.0<span class="lz-rank">#7 of 12</span></td><td>42.3%</td><td class='lz-good'>29.2%<span class="lz-rank">#2 of 12</span></td><td>32.5%</td><td class='lz-good'>0.88<span class="lz-rank">#2 of 12</span></td><td>0.98</td></tr></tbody></table></div></div></div>
+        <p class="lz-note">Ranks within the league. Offense: #1 = most attempts / best efficiency.
+        Defense: #1 = fewest attempts / lowest efficiency allowed (best defense). Green = better than league average,
+        red = worse. FG% and Pts/Shot are ranked only with at least 10 attempts and 1 per game in the zone (n/r = not ranked).</p>
     </section>
     
 

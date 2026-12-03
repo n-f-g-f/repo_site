@@ -27,13 +27,18 @@
     if (a.gid && b.gid) return String(a.gid) === String(b.gid);
     return a.l === b.l && a.t === b.t && (a.id && b.id ? a.id === b.id : a.n === b.n);
   }
+  // Women's and men's leagues are never compared (Dec 2026): league key or
+  // name containing "fem" = women's league (Betclic_Fem).
+  function group(e) { return /fem/.test(String(e.l || e.ln || "").toLowerCase()) ? "F" : "M"; }
   function rank(data, target, opts) {
     opts = opts || {};
     if (!target || !target.q) return [];
     var out = [];
     data.forEach(function (e) {
       if (!e.q || e === target || same(e, target)) return;
+      if (group(e) !== group(target)) return;
       if (opts.current && !e.cur) return;
+      if (opts.sameLeague && String(e.l || "") !== String(target.l || "")) return;
       if (opts.samePos && target.pos && e.pos !== target.pos) return;
       var s = 0, w = 0, n = 0, diffs = [];
       METRICS.forEach(function (m) {
@@ -79,15 +84,19 @@
   }
   function controls(id) {
     return '<div class="pba-sim-bar"><label><input type="checkbox" id="' + id + '-pos"> Same position only</label>' +
-      '<label><input type="checkbox" id="' + id + '-cur"> Current season only</label></div>';
+      '<label><input type="checkbox" id="' + id + '-cur"> Current season only</label>' +
+      '<label><input type="checkbox" id="' + id + '-lg"> Same league only</label></div>';
   }
   function bind(root, id, data, target, limit) {
     function draw() {
-      var o = { samePos: root.querySelector("#" + id + "-pos").checked, current: root.querySelector("#" + id + "-cur").checked, limit: limit };
+      var lg = root.querySelector("#" + id + "-lg");
+      var o = { samePos: root.querySelector("#" + id + "-pos").checked, current: root.querySelector("#" + id + "-cur").checked,
+                sameLeague: !!(lg && lg.checked), limit: limit };
       root.querySelector(".pba-sim-out").innerHTML = table(rank(data, target, o));
     }
     root.querySelector("#" + id + "-pos").addEventListener("change", draw);
     root.querySelector("#" + id + "-cur").addEventListener("change", draw);
+    if (root.querySelector("#" + id + "-lg")) root.querySelector("#" + id + "-lg").addEventListener("change", draw);
     draw();
   }
   function autoRender() {
@@ -101,7 +110,7 @@
       var target = data.filter(function (e) { return e.hub && norm(e.hub) === here; })[0];
       if (!target) { body.innerHTML = '<div class="pba-sim-empty">No profile found for this player.</div>'; return; }
       if (!target.q) { body.innerHTML = '<div class="pba-sim-empty">Not enough minutes yet for a reliable profile (needs about 10 MPG and 5 games).</div>'; return; }
-      body.innerHTML = '<p class="pba-sim-note">Closest profiles across every league and season in your plan, compared on league percentiles (scoring, efficiency, usage, playmaking, ball security, shooting, rebounding, defense and on/off impact). Percentiles make players from different leagues comparable.</p>' +
+      body.innerHTML = '<p class="pba-sim-note">Closest profiles across every league and season in your plan (women\'s and men\'s leagues are never mixed), compared on league percentiles (scoring, efficiency, usage, playmaking, ball security, shooting, rebounding, defense and on/off impact). Percentiles make players from different leagues comparable.</p>' +
         controls("pba-sim") + '<div class="pba-sim-out"></div>';
       bind(body, "pba-sim", data, target, 5);
     });
