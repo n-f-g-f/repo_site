@@ -328,19 +328,34 @@ tbody tr:hover {
         lists.forEach(function (l) { if (Array.isArray(l)) DATA = DATA.concat(l); });
         DATA.forEach(function (e) {
           e._name = norm(e.name);
-          e._all = norm([e.name, e.team, e.team_key, e.league_name].join(" "));
+          e._aliasList = (Array.isArray(e.aliases) ? e.aliases : []).map(norm);
+          e._aliases = e._aliasList.join(" ");
+          e._all = norm([e.name, e._aliases, e.team, e.team_key, e.league_name].join(" "));
         });
         return DATA;
       });
     return loading;
   }
   function score(e, q) {
-    var s = 0;
-    if (e._name.indexOf(q) === 0) s -= 100;
-    else if (e._name.indexOf(" " + q) >= 0 || e._name.indexOf("." + q) >= 0) s -= 60;
+    var s = 0, aliases = e._aliasList || [];
+    if (e._name === q || aliases.indexOf(q) >= 0) s -= 140;
+    else if (e._name.indexOf(q) === 0 || aliases.some(function (a) { return a.indexOf(q) === 0; })) s -= 100;
+    else if (e._name.indexOf(" " + q) >= 0 || e._name.indexOf("." + q) >= 0 || aliases.some(function (a) { return a.indexOf(" " + q) >= 0; })) s -= 60;
     if (e.current) s -= 20;
     if (e.type === "team") s -= 5;
     return s;
+  }
+  function dedupePlayers(hits) {
+    var seen = {}, out = [];
+    hits.forEach(function (e) {
+      if (e.type !== "player") { out.push(e); return; }
+      var aliases = (e._aliasList || []).slice(); aliases.push(e._name || "");
+      var full = aliases.filter(function (x) { return x && !/^[a-z]\.\s/.test(x); })[0];
+      var key = norm(e.league) + "|" + (full || e._name);
+      if (seen[key]) return;
+      seen[key] = true; out.push(e);
+    });
+    return out;
   }
   function render() {
     var q = norm(box.value);
@@ -351,7 +366,7 @@ tbody tr:hover {
       hits.sort(function (a, b) {
         return (score(a, q) - score(b, q)) || String(b.season || "").localeCompare(String(a.season || "")) || String(a.name).localeCompare(String(b.name));
       });
-      hits = hits.slice(0, 12);
+      hits = dedupePlayers(hits).slice(0, 12);
       if (!hits.length) {
         out.innerHTML = '<div class="pba-search-empty">' + (signedIn ? "No players or teams found in the leagues of your plan." : "Sign in to search players and teams.") + "</div>";
       } else {
@@ -448,7 +463,7 @@ tbody tr:hover {
 </div>
 
 <div class="top-grid">
-    <section class="block"><h2>Game Plan in 4 Keys</h2><div class="keys-card"><ul><li>Set the tempo early: if you let them run into flow, the game can speed up on their terms.</li><li>Win the first action: they do not consistently hurt teams with second-chance volume, so clean first stops carry value.</li><li>Know the first reference: S. Bimpa is a movement shooter, and the plan should start with taking away his comfort.</li><li>Closeout discipline matters: S. Bimpa, J. Arieiro are the first perimeter names you cannot lose in help situations.</li></ul></div></section>
+    <section class="block"><h2>Game Plan in 4 Keys</h2><div class="keys-card"><ul><li>Set the tempo early: if you let them run into flow, the game can speed up on their terms.</li><li>Win the first action: they do not consistently hurt teams with second-chance volume, so clean first stops carry value.</li><li>Know the first reference: G. Rivera is a primary scorer, and the plan should start with taking away his comfort.</li><li>Closeout discipline matters: S. Bimpa, J. Arieiro are the first perimeter names you cannot lose in help situations.</li></ul></div></section>
     
     <section class="block">
         <h2>Scout Team Emphasis</h2>
@@ -465,7 +480,7 @@ tbody tr:hover {
             
             <div class="mini-card">
                 <div class="mini-label">Recognition lineup</div>
-                <div class="mini-value">0 | C. Anacleto | K. Stawinska | M. Finau | S. Bimpa</div>
+                <div class="mini-value">C. Anacleto | G. Rivera | K. Stawinska | M. Finau | S. Bimpa</div>
             </div>
             </div>
     </section>
@@ -478,7 +493,7 @@ tbody tr:hover {
         <div class="table-wrap">
             <table>
                 <thead><tr><th>Player</th><th>Threat Profile</th><th>3PA</th><th>3P%</th><th>3PA Rate</th><th>Preferred Area</th><th>Defensive Cue</th></tr></thead>
-                <tbody><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">S. Bimpa</span></div></td><td>Closeout | Preferred Area</td><td>49</td><td>40.8%</td><td>15.3%</td><td>Paint Non-RA</td><td>Top closeout</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">J. Arieiro</span></div></td><td>Closeout | Volume 3PT | Preferred Area</td><td>48</td><td>31.2%</td><td>44.0%</td><td>Mid-Range</td><td>Top closeout</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">K. Stawinska</span></div></td><td>Closeout | Preferred Area</td><td>20</td><td>30.0%</td><td>17.4%</td><td>Paint Non-RA</td><td>Top closeout</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">M. Finau</span></div></td><td>Closeout | Volume 3PT | Preferred Area</td><td>121</td><td>29.8%</td><td>62.1%</td><td>Above the Break 3</td><td>Top closeout</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">0</span></div></td><td>Volume 3PT | Preferred Area</td><td>142</td><td>28.2%</td><td>37.0%</td><td>Above the Break 3</td><td>Contest volume</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">A. Cavadas</span></div></td><td>Volume 3PT | Preferred Area</td><td>34</td><td>26.5%</td><td>58.6%</td><td>Above the Break 3</td><td>Live with volume</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">C. Anacleto</span></div></td><td>Preferred Area</td><td></td><td></td><td></td><td>Paint Non-RA</td><td>Wall off paint</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">M. Leite</span></div></td><td>Preferred Area</td><td></td><td></td><td></td><td>Above the Break 3</td><td>Gap and recover</td></tr></tbody>
+                <tbody><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">S. Bimpa</span></div></td><td>Closeout | Preferred Area</td><td>49</td><td>40.8%</td><td>15.3%</td><td>Paint Non-RA</td><td>Top closeout</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">J. Arieiro</span></div></td><td>Closeout | Volume 3PT | Preferred Area</td><td>48</td><td>31.2%</td><td>44.0%</td><td>Mid-Range</td><td>Top closeout</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">K. Stawinska</span></div></td><td>Closeout | Preferred Area</td><td>20</td><td>30.0%</td><td>17.4%</td><td>Paint Non-RA</td><td>Top closeout</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">M. Finau</span></div></td><td>Closeout | Volume 3PT | Preferred Area</td><td>121</td><td>29.8%</td><td>62.1%</td><td>Above the Break 3</td><td>Top closeout</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">G. Rivera</span></div></td><td>Volume 3PT | Preferred Area</td><td>130</td><td>28.5%</td><td>39.6%</td><td>Above the Break 3</td><td>Contest volume</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">A. Cavadas</span></div></td><td>Volume 3PT | Preferred Area</td><td>34</td><td>26.5%</td><td>58.6%</td><td>Above the Break 3</td><td>Live with volume</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">C. Anacleto</span></div></td><td>Preferred Area</td><td></td><td></td><td></td><td>Paint Non-RA</td><td>Wall off paint</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">B. Ressurreicao</span></div></td><td>Preferred Area</td><td></td><td></td><td></td><td>Restricted Area</td><td>Wall off paint</td></tr></tbody>
             </table>
         </div>
     </section>
@@ -501,7 +516,7 @@ tbody tr:hover {
         <div class="table-wrap">
             <table>
                 <thead><tr><th>Player</th><th>Mpg</th><th>Ppg</th><th>3PA</th><th>3P%</th><th>Main Area</th><th>Role</th><th>Defensive Cue</th></tr></thead>
-                <tbody><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">0</span></div></td><td>22.4</td><td>9.7</td><td>142</td><td>28.2%</td><td>Above the Break 3</td><td>bench spacer</td><td>Gap and recover</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">C. Anacleto</span></div></td><td>38.3</td><td>5.1</td><td>11</td><td>18.2%</td><td>Paint Non-RA</td><td>inside scorer</td><td>Wall off paint</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">S. Bimpa</span></div></td><td>32.4</td><td>16.6</td><td>49</td><td>40.8%</td><td>Paint Non-RA</td><td>movement shooter</td><td>Wall off paint</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">M. Finau</span></div></td><td>30.1</td><td>11.4</td><td>121</td><td>29.8%</td><td>Above the Break 3</td><td>bench spacer</td><td>Gap and recover</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">K. Stawinska</span></div></td><td>21.0</td><td>6.3</td><td>20</td><td>30.0%</td><td>Paint Non-RA</td><td>inside scorer</td><td>Wall off paint</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">J. Arieiro</span></div></td><td>19.0</td><td>4.6</td><td>48</td><td>31.2%</td><td>Mid-Range</td><td>bench spacer</td><td>Know personnel</td></tr></tbody>
+                <tbody><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">C. Anacleto</span></div></td><td>38.3</td><td>5.1</td><td>11</td><td>18.2%</td><td>Paint Non-RA</td><td>inside scorer</td><td>Wall off paint</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">S. Bimpa</span></div></td><td>32.4</td><td>16.6</td><td>49</td><td>40.8%</td><td>Paint Non-RA</td><td>movement shooter</td><td>Wall off paint</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">G. Rivera</span></div></td><td>29.0</td><td>18.1</td><td>130</td><td>28.5%</td><td>Above the Break 3</td><td>primary scorer</td><td>Gap and recover</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">M. Finau</span></div></td><td>30.1</td><td>11.4</td><td>121</td><td>29.8%</td><td>Above the Break 3</td><td>bench spacer</td><td>Gap and recover</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">K. Stawinska</span></div></td><td>21.0</td><td>6.3</td><td>20</td><td>30.0%</td><td>Paint Non-RA</td><td>inside scorer</td><td>Wall off paint</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">J. Arieiro</span></div></td><td>19.0</td><td>4.6</td><td>48</td><td>31.2%</td><td>Mid-Range</td><td>bench spacer</td><td>Know personnel</td></tr></tbody>
             </table>
         </div>
     </section>
@@ -512,22 +527,22 @@ tbody tr:hover {
         <div class="notes-grid">
             <div class="note-card">
                 <h3>Offense</h3>
-                <ul><li>The main offensive references are 0 and C. Anacleto; load the scouting plan into those names first.</li></ul>
+                <ul><li>The main offensive references are C. Anacleto and S. Bimpa; load the scouting plan into those names first.</li></ul>
             </div>
             
             <div class="note-card">
                 <h3>Perimeter Shooting</h3>
-                <ul><li>Priority closeouts start with S. Bimpa, J. Arieiro, and K. Stawinska; do not lose them in help-and-recover situations.</li><li>Some perimeter volume comes from 0 and M. Finau; contest, but do not over-help into secondary advantages.</li></ul>
+                <ul><li>Priority closeouts start with S. Bimpa, J. Arieiro, and K. Stawinska; do not lose them in help-and-recover situations.</li><li>Some perimeter volume comes from G. Rivera and M. Finau; contest, but do not over-help into secondary advantages.</li></ul>
             </div>
             
             <div class="note-card">
                 <h3>Scoring Areas</h3>
-                <ul><li>Their offense naturally flows toward Above the Break 3; protect that area early in possessions.</li><li>Several players have clear comfort zones, especially S. Bimpa, 0, and M. Finau; force them away from preferred areas.</li></ul>
+                <ul><li>Their offense naturally flows toward Above the Break 3; protect that area early in possessions.</li><li>Several players have clear comfort zones, especially S. Bimpa, G. Rivera, and M. Finau; force them away from preferred areas.</li></ul>
             </div>
             
             <div class="note-card">
                 <h3>Units</h3>
-                <ul><li>Most-used lineup to rehearse first: 0 | C. Anacleto | K. Stawinska | M. Finau | S. Bimpa.</li><li>Secondary lineup to recognize: 0 | C. Anacleto | J. Arieiro | M. Finau | S. Bimpa.</li><li>Recognize the main duo/trio combinations: C. Anacleto | S. Bimpa and C. Anacleto | M. Finau | S. Bimpa.</li></ul>
+                <ul><li>Most-used lineup to rehearse first: C. Anacleto | G. Rivera | K. Stawinska | M. Finau | S. Bimpa.</li><li>Secondary lineup to recognize: C. Anacleto | G. Rivera | J. Arieiro | M. Finau | S. Bimpa.</li><li>Recognize the main duo/trio combinations: C. Anacleto | S. Bimpa and C. Anacleto | G. Rivera | S. Bimpa.</li></ul>
             </div>
             
             <div class="note-card">
@@ -554,7 +569,7 @@ tbody tr:hover {
         <div class="table-wrap compact-table">
             <table>
                 <thead><tr><th>Player</th><th>3PA</th><th>3P%</th><th>Pts/Shot</th><th>Defensive Cue</th></tr></thead>
-                <tbody><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">0</span></div></td><td>142</td><td>28.2%</td><td>0.8</td><td>Gap and recover</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">M. Finau</span></div></td><td>121</td><td>29.8%</td><td>0.9</td><td>Gap and recover</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">J. Arieiro</span></div></td><td>48</td><td>31.2%</td><td>0.7</td><td>Know personnel</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">A. Cavadas</span></div></td><td>34</td><td>26.5%</td><td>0.8</td><td>Gap and recover</td></tr></tbody>
+                <tbody><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">G. Rivera</span></div></td><td>130</td><td>28.5%</td><td>0.8</td><td>Gap and recover</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">M. Finau</span></div></td><td>121</td><td>29.8%</td><td>0.9</td><td>Gap and recover</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">J. Arieiro</span></div></td><td>48</td><td>31.2%</td><td>0.7</td><td>Know personnel</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">A. Cavadas</span></div></td><td>34</td><td>26.5%</td><td>0.8</td><td>Gap and recover</td></tr></tbody>
             </table>
         </div>
     </section>
@@ -565,7 +580,7 @@ tbody tr:hover {
         <div class="table-wrap compact-table">
             <table>
                 <thead><tr><th>Player</th><th>Area</th><th>Zone Share</th><th>FG%</th><th>Pts/Shot</th><th>Defensive Cue</th></tr></thead>
-                <tbody><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">S. Bimpa</span></div></td><td>Paint Non-RA</td><td>37.4%</td><td>44.2%</td><td>0.9</td><td>Wall off paint</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">0</span></div></td><td>Above the Break 3</td><td>30.7%</td><td>27.1%</td><td>0.8</td><td>Gap and recover</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">M. Finau</span></div></td><td>Above the Break 3</td><td>52.3%</td><td>32.4%</td><td>1.0</td><td>Gap and recover</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">C. Anacleto</span></div></td><td>Paint Non-RA</td><td>39.8%</td><td>40.0%</td><td>0.8</td><td>Wall off paint</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">J. Arieiro</span></div></td><td>Mid-Range</td><td>37.6%</td><td>29.3%</td><td>0.6</td><td>Know personnel</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">K. Stawinska</span></div></td><td>Paint Non-RA</td><td>33.0%</td><td>36.8%</td><td>0.7</td><td>Wall off paint</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">A. Cavadas</span></div></td><td>Above the Break 3</td><td>39.7%</td><td>21.7%</td><td>0.7</td><td>Gap and recover</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">M. Leite</span></div></td><td>Above the Break 3</td><td>31.0%</td><td>7.7%</td><td>0.2</td><td>Gap and recover</td></tr></tbody>
+                <tbody><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">S. Bimpa</span></div></td><td>Paint Non-RA</td><td>37.4%</td><td>44.2%</td><td>0.9</td><td>Wall off paint</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">G. Rivera</span></div></td><td>Above the Break 3</td><td>33.8%</td><td>28.8%</td><td>0.9</td><td>Gap and recover</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">M. Finau</span></div></td><td>Above the Break 3</td><td>52.3%</td><td>32.4%</td><td>1.0</td><td>Gap and recover</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">C. Anacleto</span></div></td><td>Paint Non-RA</td><td>39.8%</td><td>40.0%</td><td>0.8</td><td>Wall off paint</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">J. Arieiro</span></div></td><td>Mid-Range</td><td>37.6%</td><td>29.3%</td><td>0.6</td><td>Know personnel</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">K. Stawinska</span></div></td><td>Paint Non-RA</td><td>33.0%</td><td>36.8%</td><td>0.7</td><td>Wall off paint</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">A. Cavadas</span></div></td><td>Above the Break 3</td><td>39.7%</td><td>21.7%</td><td>0.7</td><td>Gap and recover</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">B. Ressurreicao</span></div></td><td>Restricted Area</td><td>33.9%</td><td>36.8%</td><td>0.7</td><td>Wall off paint</td></tr></tbody>
             </table>
         </div>
     </section>
@@ -587,7 +602,7 @@ tbody tr:hover {
         <div class="table-wrap">
             <table>
                 <thead><tr><th>Category</th><th>Lineup</th><th>Minutes</th><th>Pts For/40</th><th>Pts Allowed/40</th><th>Net/40</th></tr></thead>
-                <tbody><tr><td>Base lineup</td><td>0 | C. Anacleto | K. Stawinska | M. Finau | S. Bimpa</td><td>77.1</td><td>61.2</td><td>58.1</td><td>3.1</td></tr><tr><td>Rotation lineup</td><td>0 | C. Anacleto | J. Arieiro | M. Finau | S. Bimpa</td><td>74.5</td><td>73.5</td><td>63.9</td><td>9.7</td></tr></tbody>
+                <tbody><tr><td>Base lineup</td><td>C. Anacleto | G. Rivera | K. Stawinska | M. Finau | S. Bimpa</td><td>118.0</td><td>67.4</td><td>67.4</td><td>0.0</td></tr><tr><td>Rotation lineup</td><td>C. Anacleto | G. Rivera | J. Arieiro | M. Finau | S. Bimpa</td><td>96.5</td><td>76.3</td><td>83.4</td><td>-7.1</td></tr></tbody>
             </table>
         </div>
     </section>
@@ -598,7 +613,7 @@ tbody tr:hover {
         <div class="table-wrap">
             <table>
                 <thead><tr><th>Player</th><th>Position</th><th>Height Cm</th><th>Games</th><th>Mpg</th><th>Ppg</th><th>Rpg</th><th>Apg</th><th>Spg</th><th>Tov Pg</th><th>Bpg</th></tr></thead>
-                <tbody><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">0</span></div></td><td></td><td></td><td>43</td><td>22.4</td><td>9.7</td><td>3.5</td><td>0.9</td><td>0.9</td><td>1.8</td><td>0.2</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">C. Anacleto</span></div></td><td></td><td></td><td>22</td><td>38.3</td><td>5.1</td><td>4.7</td><td>7.8</td><td>1.4</td><td>4.4</td><td>0.0</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">S. Bimpa</span></div></td><td></td><td></td><td>22</td><td>32.4</td><td>16.6</td><td>10.6</td><td>1.8</td><td>1.6</td><td>4.7</td><td>0.3</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">M. Finau</span></div></td><td></td><td></td><td>19</td><td>30.1</td><td>11.4</td><td>5.2</td><td>1.7</td><td>1.7</td><td>2.7</td><td>0.0</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">K. Stawinska</span></div></td><td></td><td></td><td>20</td><td>21.0</td><td>6.3</td><td>3.5</td><td>0.5</td><td>0.4</td><td>0.6</td><td>0.1</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">J. Arieiro</span></div></td><td></td><td></td><td>21</td><td>19.0</td><td>4.6</td><td>2.8</td><td>0.7</td><td>0.6</td><td>0.7</td><td>0.0</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">A. Cavadas</span></div></td><td></td><td></td><td>21</td><td>13.2</td><td>2.2</td><td>2.0</td><td>0.4</td><td>0.3</td><td>0.6</td><td>0.1</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">M. Leite</span></div></td><td></td><td></td><td>21</td><td>8.1</td><td>0.5</td><td>0.7</td><td>0.2</td><td>0.3</td><td>0.5</td><td>0.0</td></tr></tbody>
+                <tbody><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">C. Anacleto</span></div></td><td></td><td></td><td>22</td><td>38.3</td><td>5.1</td><td>4.7</td><td>7.8</td><td>1.4</td><td>4.4</td><td>0.0</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">S. Bimpa</span></div></td><td></td><td></td><td>22</td><td>32.4</td><td>16.6</td><td>10.6</td><td>1.8</td><td>1.6</td><td>4.7</td><td>0.3</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">G. Rivera</span></div></td><td></td><td></td><td>21</td><td>29.0</td><td>18.1</td><td>5.2</td><td>1.4</td><td>1.3</td><td>2.8</td><td>0.3</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">M. Finau</span></div></td><td></td><td></td><td>19</td><td>30.1</td><td>11.4</td><td>5.2</td><td>1.7</td><td>1.7</td><td>2.7</td><td>0.0</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">K. Stawinska</span></div></td><td></td><td></td><td>20</td><td>21.0</td><td>6.3</td><td>3.5</td><td>0.5</td><td>0.4</td><td>0.6</td><td>0.1</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">J. Arieiro</span></div></td><td></td><td></td><td>21</td><td>19.0</td><td>4.6</td><td>2.8</td><td>0.7</td><td>0.6</td><td>0.7</td><td>0.0</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">B. Ressurreicao</span></div></td><td></td><td></td><td>22</td><td>16.0</td><td>1.8</td><td>2.0</td><td>0.4</td><td>0.5</td><td>0.9</td><td>0.0</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">A. Cavadas</span></div></td><td></td><td></td><td>21</td><td>13.2</td><td>2.2</td><td>2.0</td><td>0.4</td><td>0.3</td><td>0.6</td><td>0.1</td></tr><tr><td><div class="player-cell"><div class="avatar avatar-empty">?</div><span class="player-name">M. Leite</span></div></td><td></td><td></td><td>21</td><td>8.1</td><td>0.5</td><td>0.7</td><td>0.2</td><td>0.3</td><td>0.5</td><td>0.0</td></tr></tbody>
             </table>
         </div>
     </section>
@@ -609,7 +624,7 @@ tbody tr:hover {
         <div class="table-wrap">
             <table>
                 <thead><tr><th>Type</th><th>Players</th><th>Minutes</th><th>Pts For/40</th><th>Pts Allowed/40</th><th>Net/40</th></tr></thead>
-                <tbody><tr><td>duo</td><td>C. Anacleto | S. Bimpa</td><td>599.2</td><td>63.8</td><td>71.5</td><td>-7.7</td></tr><tr><td>trio</td><td>C. Anacleto | M. Finau | S. Bimpa</td><td>412.0</td><td>65.8</td><td>70.2</td><td>-4.4</td></tr><tr><td>duo</td><td>J. Arieiro | M. Finau</td><td>257.0</td><td>74.9</td><td>69.3</td><td>5.6</td></tr><tr><td>duo</td><td>M. Finau | M. Leite</td><td>92.8</td><td>59.5</td><td>60.8</td><td>-1.3</td></tr></tbody>
+                <tbody><tr><td>duo</td><td>C. Anacleto | S. Bimpa</td><td>691.6</td><td>64.9</td><td>72.2</td><td>-7.3</td></tr><tr><td>trio</td><td>C. Anacleto | G. Rivera | S. Bimpa</td><td>475.6</td><td>67.8</td><td>71.5</td><td>-3.7</td></tr><tr><td>duo</td><td>J. Arieiro | M. Finau</td><td>214.2</td><td>74.7</td><td>71.1</td><td>3.5</td></tr><tr><td>trio</td><td>B. Ressurreicao | G. Rivera | M. Finau</td><td>95.9</td><td>62.6</td><td>58.4</td><td>4.2</td></tr></tbody>
             </table>
         </div>
     </section>

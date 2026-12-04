@@ -31,19 +31,34 @@
         lists.forEach(function (l) { if (Array.isArray(l)) DATA = DATA.concat(l); });
         DATA.forEach(function (e) {
           e._name = norm(e.name);
-          e._all = norm([e.name, e.team, e.team_key, e.league_name].join(" "));
+          e._aliasList = (Array.isArray(e.aliases) ? e.aliases : []).map(norm);
+          e._aliases = e._aliasList.join(" ");
+          e._all = norm([e.name, e._aliases, e.team, e.team_key, e.league_name].join(" "));
         });
         return DATA;
       });
     return loading;
   }
   function score(e, q) {
-    var s = 0;
-    if (e._name.indexOf(q) === 0) s -= 100;
-    else if (e._name.indexOf(" " + q) >= 0 || e._name.indexOf("." + q) >= 0) s -= 60;
+    var s = 0, aliases = e._aliasList || [];
+    if (e._name === q || aliases.indexOf(q) >= 0) s -= 140;
+    else if (e._name.indexOf(q) === 0 || aliases.some(function (a) { return a.indexOf(q) === 0; })) s -= 100;
+    else if (e._name.indexOf(" " + q) >= 0 || e._name.indexOf("." + q) >= 0 || aliases.some(function (a) { return a.indexOf(" " + q) >= 0; })) s -= 60;
     if (e.current) s -= 20;
     if (e.type === "team") s -= 5;
     return s;
+  }
+  function dedupePlayers(hits) {
+    var seen = {}, out = [];
+    hits.forEach(function (e) {
+      if (e.type !== "player") { out.push(e); return; }
+      var aliases = (e._aliasList || []).slice(); aliases.push(e._name || "");
+      var full = aliases.filter(function (x) { return x && !/^[a-z]\.\s/.test(x); })[0];
+      var key = norm(e.league) + "|" + (full || e._name);
+      if (seen[key]) return;
+      seen[key] = true; out.push(e);
+    });
+    return out;
   }
   function render() {
     var q = norm(box.value);
@@ -54,7 +69,7 @@
       hits.sort(function (a, b) {
         return (score(a, q) - score(b, q)) || String(b.season || "").localeCompare(String(a.season || "")) || String(a.name).localeCompare(String(b.name));
       });
-      hits = hits.slice(0, 12);
+      hits = dedupePlayers(hits).slice(0, 12);
       if (!hits.length) {
         out.innerHTML = '<div class="pba-search-empty">' + (signedIn ? "No players or teams found in the leagues of your plan." : "Sign in to search players and teams.") + "</div>";
       } else {
@@ -132,6 +147,6 @@
 <a class="page-card" href="team_standings.html"><div class="card-label">General Stats</div><h2>Team Standings </h2><p>League table with direct links to Team Hub pages </p><div class="card-meta">Updated 2026-12-03 16:11</div></a>
 <a class="page-card" href="playoffs.html"><div class="card-label">General Stats</div><h2>Playoffs </h2><p>Postseason bracket with series-level analysis versus the regular season </p><div class="card-meta">Updated 2026-12-03 16:11</div></a>
 <a class="page-card" href="game_boxscores.html"><div class="card-label">General Stats</div><h2>Game Boxscores </h2><p>Round and game selectors with boxscores, team summaries and advanced game factors </p><div class="card-meta">Updated 2026-12-03 16:12</div></a>
-<a class="page-card" href="power_rankings.html"><div class="card-label">General Stats</div><h2>Power Rankings </h2><p>Opponent-adjusted ranking, strength of schedule and projected record </p><div class="card-meta">Updated 2026-12-03 16:34</div></a>
-<a class="page-card" href="clutch.html"><div class="card-label">General Stats</div><h2>Clutch </h2><p>Last 5 minutes of Q4/OT within 7 points: player and team leaders </p><div class="card-meta">Updated 2026-12-03 16:34</div></a>
-<a class="page-card" href="team_league_leaders.html"><div class="card-label">General Stats</div><h2>Team League Leaders </h2><p>Every team ranked: efficiency, four factors (offense and defense), style, context and shot zones </p><div class="card-meta">Updated 2026-12-03 16:34</div></a></div></div></body></html>
+<a class="page-card" href="power_rankings.html"><div class="card-label">General Stats</div><h2>Power Rankings </h2><p>Opponent-adjusted ranking, strength of schedule and projected record </p><div class="card-meta">Updated 2026-12-03 20:48</div></a>
+<a class="page-card" href="clutch.html"><div class="card-label">General Stats</div><h2>Clutch </h2><p>Last 5 minutes of Q4/OT within 7 points: player and team leaders </p><div class="card-meta">Updated 2026-12-03 20:48</div></a>
+<a class="page-card" href="team_league_leaders.html"><div class="card-label">General Stats</div><h2>Team League Leaders </h2><p>Every team ranked: efficiency, four factors (offense and defense), style, context and shot zones </p><div class="card-meta">Updated 2026-12-03 20:48</div></a></div></div></body></html>

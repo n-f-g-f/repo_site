@@ -151,19 +151,34 @@ body { margin:0; font-family: Arial, Helvetica, sans-serif; background:#f5f7fa; 
         lists.forEach(function (l) { if (Array.isArray(l)) DATA = DATA.concat(l); });
         DATA.forEach(function (e) {
           e._name = norm(e.name);
-          e._all = norm([e.name, e.team, e.team_key, e.league_name].join(" "));
+          e._aliasList = (Array.isArray(e.aliases) ? e.aliases : []).map(norm);
+          e._aliases = e._aliasList.join(" ");
+          e._all = norm([e.name, e._aliases, e.team, e.team_key, e.league_name].join(" "));
         });
         return DATA;
       });
     return loading;
   }
   function score(e, q) {
-    var s = 0;
-    if (e._name.indexOf(q) === 0) s -= 100;
-    else if (e._name.indexOf(" " + q) >= 0 || e._name.indexOf("." + q) >= 0) s -= 60;
+    var s = 0, aliases = e._aliasList || [];
+    if (e._name === q || aliases.indexOf(q) >= 0) s -= 140;
+    else if (e._name.indexOf(q) === 0 || aliases.some(function (a) { return a.indexOf(q) === 0; })) s -= 100;
+    else if (e._name.indexOf(" " + q) >= 0 || e._name.indexOf("." + q) >= 0 || aliases.some(function (a) { return a.indexOf(" " + q) >= 0; })) s -= 60;
     if (e.current) s -= 20;
     if (e.type === "team") s -= 5;
     return s;
+  }
+  function dedupePlayers(hits) {
+    var seen = {}, out = [];
+    hits.forEach(function (e) {
+      if (e.type !== "player") { out.push(e); return; }
+      var aliases = (e._aliasList || []).slice(); aliases.push(e._name || "");
+      var full = aliases.filter(function (x) { return x && !/^[a-z]\.\s/.test(x); })[0];
+      var key = norm(e.league) + "|" + (full || e._name);
+      if (seen[key]) return;
+      seen[key] = true; out.push(e);
+    });
+    return out;
   }
   function render() {
     var q = norm(box.value);
@@ -174,7 +189,7 @@ body { margin:0; font-family: Arial, Helvetica, sans-serif; background:#f5f7fa; 
       hits.sort(function (a, b) {
         return (score(a, q) - score(b, q)) || String(b.season || "").localeCompare(String(a.season || "")) || String(a.name).localeCompare(String(b.name));
       });
-      hits = hits.slice(0, 12);
+      hits = dedupePlayers(hits).slice(0, 12);
       if (!hits.length) {
         out.innerHTML = '<div class="pba-search-empty">' + (signedIn ? "No players or teams found in the leagues of your plan." : "Sign in to search players and teams.") + "</div>";
       } else {
@@ -350,7 +365,7 @@ body { margin:0; font-family: Arial, Helvetica, sans-serif; background:#f5f7fa; 
     <section class="block"><h2>Shot profile</h2><div class="pct-note">Percentile vs 153 league players with ≥10 MPG and ≥5 games. Green = top quarter, red = bottom quarter, purple = role metric (style, not good or bad).</div><div class="metric-grid"><div class="metric-card"><div class="metric-label">Shot Att</div><div class="metric-value-row"><span class="metric-value">95</span><span class="pct-badge pct-style" title="League rank for a role/tendency metric (not good or bad)">P20</span></div></div><div class="metric-card"><div class="metric-label">FG%</div><div class="metric-value-row"><span class="metric-value">38.9%</span><span class="pct-badge pct-mid" title="League percentile (higher = better)">P36</span></div></div><div class="metric-card"><div class="metric-label">2PA</div><div class="metric-value-row"><span class="metric-value">84</span><span class="pct-badge pct-style" title="League rank for a role/tendency metric (not good or bad)">P44</span></div></div><div class="metric-card"><div class="metric-label">2PT%</div><div class="metric-value-row"><span class="metric-value">42.9%</span><span class="pct-badge pct-bad" title="League percentile (higher = better)">P24</span></div></div><div class="metric-card"><div class="metric-label">3PA</div><div class="metric-value-row"><span class="metric-value">11</span><span class="pct-badge pct-style" title="League rank for a role/tendency metric (not good or bad)">P11</span></div></div><div class="metric-card"><div class="metric-label">3PT%</div><div class="metric-value-row"><span class="metric-value">9.1%</span><span class="pct-badge pct-bad" title="League percentile (higher = better)">P5</span></div></div><div class="metric-card"><div class="metric-label">Pts/Shot</div><div class="metric-value-row"><span class="metric-value">0.8</span><span class="pct-badge pct-bad" title="League percentile (higher = better)">P12</span></div></div><div class="metric-card"><div class="metric-label">3PA Rate</div><div class="metric-value-row"><span class="metric-value">11.6%</span><span class="pct-badge pct-style" title="League rank for a role/tendency metric (not good or bad)">P15</span></div></div></div></section>
   </div>
   <div>
-    <section class="block"><h2>On/Off impact</h2><div class="pct-note">Percentile vs 153 league players with ≥10 MPG and ≥5 games. Green = top quarter, red = bottom quarter, purple = role metric (style, not good or bad).</div><div class="metric-grid"><div class="metric-card"><div class="metric-label">Min On</div><div class="metric-value-row"><span class="metric-value">419.9</span></div></div><div class="metric-card"><div class="metric-label">Min Off</div><div class="metric-value-row"><span class="metric-value">580.1</span></div></div><div class="metric-card"><div class="metric-label">On Court %</div><div class="metric-value-row"><span class="metric-value">42.0%</span><span class="pct-badge pct-style" title="League rank for a role/tendency metric (not good or bad)">P19</span></div></div><div class="metric-card"><div class="metric-label">Net On/40</div><div class="metric-value-row"><span class="metric-value">-4.0</span><span class="pct-badge pct-mid" title="League percentile (higher = better)">P32</span></div></div><div class="metric-card"><div class="metric-label">Net Off/40</div><div class="metric-value-row"><span class="metric-value">2.6</span></div></div><div class="metric-card"><div class="metric-label">On-Off Net/40</div><div class="metric-value-row"><span class="metric-value">-6.6</span><span class="pct-badge pct-bad" title="League percentile (higher = better)">P20</span></div></div></div></section>
+    <section class="block"><h2>On/Off impact</h2><div class="pct-note">Percentile vs 153 league players with ≥10 MPG and ≥5 games. Green = top quarter, red = bottom quarter, purple = role metric (style, not good or bad).</div><div class="metric-grid"><div class="metric-card"><div class="metric-label">Min On</div><div class="metric-value-row"><span class="metric-value">419.9</span></div></div><div class="metric-card"><div class="metric-label">Min Off</div><div class="metric-value-row"><span class="metric-value">580.1</span></div></div><div class="metric-card"><div class="metric-label">On Court %</div><div class="metric-value-row"><span class="metric-value">42.0%</span><span class="pct-badge pct-style" title="League rank for a role/tendency metric (not good or bad)">P20</span></div></div><div class="metric-card"><div class="metric-label">Net On/40</div><div class="metric-value-row"><span class="metric-value">-4.0</span><span class="pct-badge pct-mid" title="League percentile (higher = better)">P32</span></div></div><div class="metric-card"><div class="metric-label">Net Off/40</div><div class="metric-value-row"><span class="metric-value">2.6</span></div></div><div class="metric-card"><div class="metric-label">On-Off Net/40</div><div class="metric-value-row"><span class="metric-value">-6.6</span><span class="pct-badge pct-bad" title="League percentile (higher = better)">P20</span></div></div></div></section>
     <section class="block"><h2>Zone profile</h2><div class="table-wrap"><table class="summary-table"><thead><tr><th>Zone</th><th>Att</th><th>FG%</th><th>Zone Share</th></tr></thead><tbody><tr><td>Paint Non-RA</td><td>52</td><td>38.5%</td><td>54.7%</td></tr><tr><td>Restricted Area</td><td>26</td><td>57.7%</td><td>27.4%</td></tr><tr><td>Above the Break 3</td><td>10</td><td>10.0%</td><td>10.5%</td></tr><tr><td>Mid-Range</td><td>6</td><td>16.7%</td><td>6.3%</td></tr><tr><td>Corner 3 Right</td><td>1</td><td>0.0%</td><td>1.1%</td></tr></tbody></table></div></section>
   </div>
 </div>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Player Hub - 0</title>
+<title>Player Hub - D. Foreman</title>
 <style>
 
 .hero-body { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
@@ -151,19 +151,34 @@ body { margin:0; font-family: Arial, Helvetica, sans-serif; background:#f5f7fa; 
         lists.forEach(function (l) { if (Array.isArray(l)) DATA = DATA.concat(l); });
         DATA.forEach(function (e) {
           e._name = norm(e.name);
-          e._all = norm([e.name, e.team, e.team_key, e.league_name].join(" "));
+          e._aliasList = (Array.isArray(e.aliases) ? e.aliases : []).map(norm);
+          e._aliases = e._aliasList.join(" ");
+          e._all = norm([e.name, e._aliases, e.team, e.team_key, e.league_name].join(" "));
         });
         return DATA;
       });
     return loading;
   }
   function score(e, q) {
-    var s = 0;
-    if (e._name.indexOf(q) === 0) s -= 100;
-    else if (e._name.indexOf(" " + q) >= 0 || e._name.indexOf("." + q) >= 0) s -= 60;
+    var s = 0, aliases = e._aliasList || [];
+    if (e._name === q || aliases.indexOf(q) >= 0) s -= 140;
+    else if (e._name.indexOf(q) === 0 || aliases.some(function (a) { return a.indexOf(q) === 0; })) s -= 100;
+    else if (e._name.indexOf(" " + q) >= 0 || e._name.indexOf("." + q) >= 0 || aliases.some(function (a) { return a.indexOf(" " + q) >= 0; })) s -= 60;
     if (e.current) s -= 20;
     if (e.type === "team") s -= 5;
     return s;
+  }
+  function dedupePlayers(hits) {
+    var seen = {}, out = [];
+    hits.forEach(function (e) {
+      if (e.type !== "player") { out.push(e); return; }
+      var aliases = (e._aliasList || []).slice(); aliases.push(e._name || "");
+      var full = aliases.filter(function (x) { return x && !/^[a-z]\.\s/.test(x); })[0];
+      var key = norm(e.league) + "|" + (full || e._name);
+      if (seen[key]) return;
+      seen[key] = true; out.push(e);
+    });
+    return out;
   }
   function render() {
     var q = norm(box.value);
@@ -174,7 +189,7 @@ body { margin:0; font-family: Arial, Helvetica, sans-serif; background:#f5f7fa; 
       hits.sort(function (a, b) {
         return (score(a, q) - score(b, q)) || String(b.season || "").localeCompare(String(a.season || "")) || String(a.name).localeCompare(String(b.name));
       });
-      hits = hits.slice(0, 12);
+      hits = dedupePlayers(hits).slice(0, 12);
       if (!hits.length) {
         out.innerHTML = '<div class="pba-search-empty">' + (signedIn ? "No players or teams found in the leagues of your plan." : "Sign in to search players and teams.") + "</div>";
       } else {
@@ -250,7 +265,7 @@ body { margin:0; font-family: Arial, Helvetica, sans-serif; background:#f5f7fa; 
 })();
 </script><nav class="pba-context-nav"><a class="pba-context-nav-link" href="../../../../../index.html">PBA Home</a><a class="pba-context-nav-link" href="../../../index.html">Proliga </a><a class="pba-context-nav-link pba-context-nav-link-active" href="../../index.html">Overview</a><a class="pba-context-nav-link" href="../../analytics/index.html">Analytics</a><a class="pba-context-nav-link" href="../../general/index.html">General</a><a class="pba-context-nav-link pba-context-nav-link-active" href="../../scouting/index.html">Scouting</a><a class="pba-context-nav-link" href="../../scouting/next_opponent.html">Next Opponent</a><a class="pba-context-nav-link" href="../../scouting/recruitment.html">Recruitment</a><a class="pba-context-nav-link" href="../../glossary.html">Glossary</a></nav><div class="pba-context-pill">Proliga · 2024-2025 </div></div><div class="pba-context-freshness"><span class="pba-context-freshness-dot"></span>Data through Round 3 · 01 Jun 2025 · 233 games</div></header>
 <div class="container">
-<div class="hero"><div class="hero-body"><div class="hero-copy"><h1>0</h1><div class="sub"></div></div><div class="hero-logo-wrap"><div class="hero-logo-badge"><img class="hero-logo" src="../../assets/embedded/f14df0b69fbc59300c7e3b0d56e0df8f7a91a933.png" alt="0 logo"></div></div></div></div>
+<div class="hero"><div class="hero-body"><div class="hero-copy"><h1>D. Foreman</h1><div class="sub"></div></div><div class="hero-logo-wrap"><div class="hero-logo-badge"><img class="hero-logo" src="../../assets/embedded/f14df0b69fbc59300c7e3b0d56e0df8f7a91a933.png" alt="D. Foreman logo"></div></div></div></div>
 
 <div class="hub-nav">
   <a href="../team_hub.html?team=ILL">Open team hub</a>
@@ -261,7 +276,7 @@ body { margin:0; font-family: Arial, Helvetica, sans-serif; background:#f5f7fa; 
   <div class="player-overview">
     <div class="player-photo empty-photo">No photo</div>
     <div class="player-headline">
-      <h2>0</h2>
+      <h2>D. Foreman</h2>
       <div class="player-sub">Illiabum Clube</div>
       <div class="role-badges"><span class="role-badge" data-pba-archetype="1" title="Archetype · High-volume finisher: USG% ≥ P75 with AST% below P75.">Scorer</span><span class="role-badge" data-pba-archetype="2" style="background:#e5e7eb;color:#111827" title="Secondary archetype · Effort rebounder on either glass: ORB% ≥ P75 or DRB% ≥ P75.">Rebounder</span></div>
       <div class="player-summary">Most-used zone: Restricted Area. Production with TS% at 57.0% and USG% at 28.6%.</div>
@@ -304,7 +319,7 @@ body { margin:0; font-family: Arial, Helvetica, sans-serif; background:#f5f7fa; 
     
     <div class="shot-legend"><span><span class="legend-dot made"></span> Made</span><span><span class="legend-dot miss"></span> Missed</span></div>
     <div class="stats-grid">
-      <div class="stat-card"><div class="stat-label">Selection</div><div class="stat-value">0</div></div>
+      <div class="stat-card"><div class="stat-label">Selection</div><div class="stat-value">D. Foreman</div></div>
       <div class="stat-card"><div class="stat-label">Attempts</div><div class="stat-value" id="statFGA">0</div></div>
       <div class="stat-card"><div class="stat-label">Made</div><div class="stat-value" id="statFGM">0</div></div>
       <div class="stat-card"><div class="stat-label">FG%</div><div class="stat-value" id="statFGPCT">0.0%</div></div>
