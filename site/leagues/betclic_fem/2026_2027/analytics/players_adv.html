@@ -69,7 +69,21 @@
     .plot-frame { stroke:var(--line); fill:none; stroke-width:1.2; }
     @media (max-width: 1300px) { .summary-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     @media (max-width: 760px) { .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  </style>
+  
+/* Players Advanced: clear metric groups and usable range filters */
+.range-filter { display:flex; flex-direction:column; gap:3px; min-width:66px; }
+.range-filter input { width:100%; min-width:65px; padding:5px 4px; }
+.filter-head { min-width:75px; }
+.control label:has(input[type="checkbox"]) { display:flex; align-items:center; gap:7px; cursor:pointer; }
+.control input[type="checkbox"] { width:auto; accent-color:var(--accent); }
+.small-sample { font-size:10px; color:#fbbf24; border:1px solid #a16207; padding:2px 5px; border-radius:6px; white-space:nowrap; }
+.metric-guide { margin-top:12px; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px; }
+.metric-guide summary { cursor:pointer; font-weight:700; }
+.guide-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:6px 20px; font-size:13px; color:var(--muted); }
+.guide-grid b { color:var(--text); }
+.summary-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+@media(max-width:760px) { .summary-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+</style>
 <style>.pba-context-header{position:relative;z-index:20;background:#ffffff;border-bottom:1px solid rgba(15,23,42,.08);box-shadow:0 1px 2px rgba(15,23,42,.04);}.pba-context-inner{max-width:1380px;margin:0 auto;padding:14px 20px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;}.pba-context-brand{display:flex;align-items:center;gap:14px;min-width:0;}.pba-context-brand-mark{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#0f172a 0%,#1d4ed8 100%);color:#fff;font-size:13px;font-weight:800;letter-spacing:.04em;text-decoration:none;}.pba-context-brand-copy{min-width:0;}.pba-context-brand-name{font-size:15px;font-weight:800;color:#0f172a;line-height:1.1;}.pba-context-brand-sub{font-size:12px;color:#64748b;line-height:1.35;margin-top:2px;}.pba-context-nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}.pba-context-nav-link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:#0f172a;background:#fff;border:1px solid rgba(148,163,184,.32);border-radius:999px;padding:9px 13px;font-size:13px;font-weight:700;line-height:1;}.pba-context-nav-link:hover{background:#eff6ff;border-color:#93c5fd;}.pba-context-nav-link-active{background:#0f172a;color:#fff;border-color:#0f172a;}.pba-context-nav-link-active:hover{background:#111827;border-color:#111827;}.pba-context-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;font-size:12px;font-weight:700;}.pba-search{position:relative;flex:1 1 240px;max-width:360px;}.pba-search input{width:100%;box-sizing:border-box;border:1px solid rgba(148,163,184,.45);border-radius:999px;padding:9px 14px;font-size:13px;color:#0f172a;background:#f8fafc;outline:none;}.pba-search input:focus{border-color:#93c5fd;background:#fff;box-shadow:0 0 0 3px rgba(147,197,253,.35);}.pba-search-results{display:none;position:absolute;top:calc(100% + 6px);left:0;right:0;min-width:300px;max-height:420px;overflow:auto;background:#fff;border:1px solid #e2e8f0;border-radius:14px;box-shadow:0 12px 30px rgba(15,23,42,.18);z-index:60;padding:6px;}.pba-search-item{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;text-decoration:none;color:#0f172a;}.pba-search-item:hover,.pba-search-item-first{background:#eff6ff;}.pba-search-type{flex:0 0 auto;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;border-radius:999px;padding:3px 7px;}.pba-search-type-player{background:#e0f2fe;color:#0369a1;}.pba-search-type-team{background:#ede9fe;color:#6d28d9;}.pba-search-text{display:flex;flex-direction:column;min-width:0;}.pba-search-name{font-size:14px;font-weight:700;}.pba-search-meta{font-size:12px;color:#64748b;}.pba-search-empty{padding:10px;font-size:13px;color:#64748b;}.pba-myteam{display:flex;gap:6px;align-items:center;flex-wrap:wrap;}.pba-myteam-link{display:inline-flex;align-items:center;text-decoration:none;background:#fef3c7;border:1px solid #fcd34d;color:#92400e;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:800;}.pba-myteam-link:hover{background:#fde68a;}.pba-myteam-sub{font-size:12px;font-weight:700;color:#1d4ed8;text-decoration:none;}.pba-myteam-sub:hover{text-decoration:underline;}.pba-myteam-btn{border:1px solid #cbd5e1;background:#fff;color:#0f172a;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer;}.pba-myteam-btn:hover{border-color:#f59e0b;background:#fffbeb;}.pba-follow-menu{position:relative;}.pba-follow-menu summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;background:#fff;border:1px solid #fcd34d;color:#92400e;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:800;}.pba-follow-menu summary::-webkit-details-marker{display:none;}.pba-follow-list{position:absolute;top:calc(100% + 6px);left:0;min-width:240px;max-height:360px;overflow:auto;background:#fff;border:1px solid #e2e8f0;border-radius:14px;box-shadow:0 12px 30px rgba(15,23,42,.18);z-index:70;padding:6px;}.pba-follow-list a,.pba-follow-list div{display:block;padding:8px 10px;border-radius:10px;text-decoration:none;color:#0f172a;font-size:13px;font-weight:700;}.pba-follow-list a:hover{background:#eff6ff;}.pba-follow-list span{color:#64748b;font-weight:600;margin-left:6px;}.pba-follow-list .pba-follow-manage{color:#1d4ed8;border-top:1px solid #e2e8f0;border-radius:0;margin-top:4px;}.pba-context-freshness{max-width:1380px;margin:0 auto;padding:0 20px 10px;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#475569;}.pba-context-freshness-dot{width:8px;height:8px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,.15);flex:0 0 auto;}@media (max-width:760px){.pba-context-inner{padding:12px 16px;}.pba-context-nav{gap:8px;}.pba-context-freshness{padding:0 16px 10px;}}</style><script src="/pba-glossary.js" defer></script><link rel="stylesheet" href="/pba-mobile.css"><script src="/pba-mobile.js" defer></script></head>
 <body><header class="pba-context-header" data-pba-context-chrome="1"><div class="pba-context-inner"><div class="pba-context-brand"><a class="pba-context-brand-mark" href="../../../../index.html">PBA</a><div class="pba-context-brand-copy"><div class="pba-context-brand-name">Betclic_Fem </div><div class="pba-context-brand-sub">2026-2027 · Context overview</div></div></div><div class="pba-search" role="search"><input id="pba-search-input" type="search" placeholder="Search player or team…" autocomplete="off" aria-label="Search player or team"><div id="pba-search-results" class="pba-search-results"></div></div><script>
 (function () {
@@ -247,6 +261,8 @@ const DATA_URL = "data/players_adv_data.json";
 const DISPLAY_COLUMNS = [["playing_position", "Pos", "text"], ["team_key", "Team", "text"], ["games", "G", "int"], ["mpg", "MPG", "number"], ["ppg", "PPG", "number"], ["rpg", "RPG", "number"], ["apg", "APG", "number"], ["ts_pct", "TS%", "pct"], ["efg_pct", "eFG%", "pct"], ["orb_pct", "ORB%", "pct"], ["drb_pct", "DRB%", "pct"], ["trb_pct", "TRB%", "pct"], ["ast_pct", "AST%", "pct"], ["tov_pct", "TOV%", "pct"], ["stl_pct", "STL%", "pct"], ["blk_pct", "BLK%", "pct"], ["usg_pct", "USG%", "pct"], ["ortg", "ORtg", "number"], ["drtg", "DRtg", "number"], ["netrtg", "NetRtg", "number"]];
 let DATASET = null;
 let CURRENT_ROWS = [];
+const isNumber = v => v !== null && v !== undefined && v !== "" && Number.isFinite(Number(v));
+const qualified = r => isNumber(r.games) && isNumber(r.mpg) && Number(r.games) >= 5 && Number(r.mpg) >= 10;
 
 function fmtNumber(value) { return (value === null || value === undefined || Number.isNaN(value)) ? "" : Number(value).toFixed(1); }
 function fmtPct(value) { return (value === null || value === undefined || Number.isNaN(value)) ? "" : (Number(value) * 100).toFixed(1) + "%"; }
@@ -265,7 +281,7 @@ function playerCellHtml(row) {
   const avatar = row.photo_relpath
     ? `<span class="player-avatar"><img src="../${escapeHtml(row.photo_relpath)}" alt="${name}"></span>`
     : `<span class="player-avatar player-avatar-empty">?</span>`;
-  return `<div class="player-cell">${avatar}${nameHtml}</div>`;
+  return `<div class="player-cell">${avatar}${nameHtml}${qualified(row) ? "" : '<span class="small-sample" title="Fewer than 5 games or 10 MPG">Small sample</span>'}</div>`;
 }
 
 function teamCellHtml(row) { return `<div class="team-key-only">${escapeHtml(row.team_key || "")}</div>`; }
@@ -294,20 +310,21 @@ function buildTableRows(rows) {
 }
 
 function setSummary(rows) {
-  const root = document.getElementById("summary-grid");
-  if (!rows.length) { root.innerHTML = '<div class="metric-card"><div class="metric-label">Selection</div><div class="metric-value">No players</div></div>'; return; }
-  const avg = col => { const vals = rows.map(r => Number(r[col])).filter(v => !Number.isNaN(v)); return vals.length ? vals.reduce((a,b)=>a+b,0)/vals.length : null; };
-  const maxVal = col => { const vals = rows.map(r => Number(r[col])).filter(v => !Number.isNaN(v)); return vals.length ? Math.max(...vals) : null; };
+  const root = document.getElementById('summary-grid');
+  const valid = col => rows.map(r => r[col]).filter(isNumber).map(Number);
+  const avg = col => { const v=valid(col); return v.length ? v.reduce((a,b)=>a+b,0)/v.length : null; };
+  const best = col => { const v=rows.filter(qualified).map(r=>r[col]).filter(isNumber).map(Number); return v.length ? Math.max(...v) : null; };
+  const aTS=avg('ts_pct'), aUSG=avg('usg_pct'), aMPG=avg('mpg'), aPPG=avg('ppg');
+  const or=best('ortg'), net=best('netrtg');
   const cards = [
-    ["Players", String(rows.length)],
-    ["Avg MPG", avg("mpg") == null ? "" : avg("mpg").toFixed(1)],
-    ["Avg PPG", avg("ppg") == null ? "" : avg("ppg").toFixed(1)],
-    ["Avg eFG%", avg("efg_pct") == null ? "" : (avg("efg_pct")*100).toFixed(1)+"%"],
-    ["Avg USG%", avg("usg_pct") == null ? "" : (avg("usg_pct")*100).toFixed(1)+"%"],
-    ["Best ORtg", maxVal("ortg") == null ? "" : maxVal("ortg").toFixed(1)],
-    ["Best NetRtg", maxVal("netrtg") == null ? "" : maxVal("netrtg").toFixed(1)],
+    ['Players', String(rows.length)], ['Qualified', String(rows.filter(qualified).length)],
+    ['Avg MPG', aMPG == null ? '—' : aMPG.toFixed(1)], ['Avg PPG', aPPG == null ? '—' : aPPG.toFixed(1)],
+    ['Avg TS%', aTS == null ? '—' : (aTS*100).toFixed(1)+'%'],
+    ['Avg USG%', aUSG == null ? '—' : (aUSG*100).toFixed(1)+'%'],
+    ['Best ORtg (qualified)', or == null ? '—' : or.toFixed(1)],
+    ['Best NetRtg (qualified)', net == null ? '—' : net.toFixed(1)]
   ];
-  root.innerHTML = cards.map(c => `<div class="metric-card"><div class="metric-label">${c[0]}</div><div class="metric-value">${c[1]}</div></div>`).join("");
+  root.innerHTML = cards.map(c => `<div class="metric-card"><div class="metric-label">${c[0]}</div><div class="metric-value">${c[1]}</div></div>`).join('');
 }
 
 function applyFilters() {
@@ -317,7 +334,9 @@ function applyFilters() {
   const minMpg = parseFloat(document.getElementById("min-mpg-filter").value || "");
   const playerValue = (document.getElementById("player-search").value || "").trim().toLowerCase();
   const colFilters = Array.from(document.querySelectorAll('.col-filter'));
+  const onlyQualified = document.getElementById("qualified-only").checked;
   CURRENT_ROWS = DATASET.rows.filter(row => {
+    if (onlyQualified && !qualified(row)) return false;
     if (teamValue && (row.team_key || '').toLowerCase() !== teamValue) return false;
     if (positionValue && (row.playing_position || '').toLowerCase() !== positionValue) return false;
     if (!Number.isNaN(minGames) && ((row.games ?? -1) < minGames)) return false;
@@ -327,7 +346,7 @@ function applyFilters() {
       const col = input.dataset.col; const type = input.dataset.type; const raw = (input.value || '').trim(); if (!raw) continue;
       const value = row[col];
       if (type === 'text') { if (!String(value ?? '').toLowerCase().includes(raw.toLowerCase())) return false; }
-      else if (type === 'number_min') { const n = parseFloat(raw); if (!Number.isNaN(n) && (value === null || Number(value) < n)) return false; }
+      else if (type === 'number_min' || type === 'number_max') { const n = Number(raw); const v = ['ts_pct','efg_pct','orb_pct','drb_pct','trb_pct','ast_pct','tov_pct','stl_pct','blk_pct','usg_pct'].includes(col) ? Number(value)*100 : Number(value); if (Number.isFinite(n) && (!isNumber(value) || (type === 'number_min' ? v < n : v > n))) return false; }
     }
     return true;
   });
@@ -335,7 +354,7 @@ function applyFilters() {
   document.getElementById('rows-summary').textContent = `${CURRENT_ROWS.length} / ${DATASET.rows.length} players`;
   setSummary(CURRENT_ROWS);
   sortTable(currentCol, currentDirection, false);
-  if (window.drawPlayersScatter) window.drawPlayersScatter(teamValue, positionValue, Number.isNaN(minGames) ? null : minGames, Number.isNaN(minMpg) ? null : minMpg, playerValue);
+  if (window.drawPlayersScatter) window.drawPlayersScatter(CURRENT_ROWS);
 }
 
 let currentCol = 'mpg';
@@ -345,7 +364,7 @@ function sortTable(col, direction, rerender=true) {
   CURRENT_ROWS.sort((a,b) => {
     const type = (col === 'player_name' || col === 'playing_position' || col === 'team_key') ? 'text' : 'number';
     let cmp = 0;
-    if (type === 'number') { const av = a[col] == null ? Number.NEGATIVE_INFINITY : Number(a[col]); const bv = b[col] == null ? Number.NEGATIVE_INFINITY : Number(b[col]); cmp = av - bv; }
+    if (type === 'number') { const ah = isNumber(a[col]), bh = isNumber(b[col]); if (!ah || !bh) return ah === bh ? 0 : (ah ? -1 : 1); cmp = Number(a[col]) - Number(b[col]); }
     else { cmp = String(a[col] || '').localeCompare(String(b[col] || ''), undefined, {sensitivity:'base'}); }
     return direction === 'asc' ? cmp : -cmp;
   });
@@ -364,30 +383,25 @@ function sortTable(col, direction, rerender=true) {
   function line(x1,y1,x2,y2,cls) { const el = document.createElementNS('http://www.w3.org/2000/svg', 'line'); el.setAttribute('x1',x1); el.setAttribute('y1',y1); el.setAttribute('x2',x2); el.setAttribute('y2',y2); el.setAttribute('class',cls); return el; }
   function rect(x,y,w,h,cls) { const el = document.createElementNS('http://www.w3.org/2000/svg', 'rect'); el.setAttribute('x',x); el.setAttribute('y',y); el.setAttribute('width',w); el.setAttribute('height',h); el.setAttribute('class',cls); return el; }
   function text(x,y,value,cls,anchor='middle',rotate=null) { const el = document.createElementNS('http://www.w3.org/2000/svg', 'text'); el.setAttribute('x',x); el.setAttribute('y',y); el.setAttribute('class',cls); el.setAttribute('text-anchor',anchor); if (rotate !== null) el.setAttribute('transform', 'rotate(' + rotate + ' ' + x + ' ' + y + ')'); el.textContent = value; return el; }
-  window.drawPlayersScatter = function(teamValue, positionValue, minGames, minMpg, playerValue) {
-    allPoints = DATASET.rows.filter(p => p.usg_pct !== null && p.efg_pct !== null);
-    if (!allPoints.length) return;
-    let points = allPoints.filter(p => {
-      if (teamValue && (p.team_key || '').toLowerCase() !== teamValue) return false;
-      if (positionValue && (p.playing_position || '').toLowerCase() !== positionValue) return false;
-      if (minGames !== null && ((p.games ?? -1) < minGames)) return false;
-      if (minMpg !== null && ((p.mpg ?? -1) < minMpg)) return false;
-      if (playerValue && !(p.player_name || '').toLowerCase().includes(playerValue)) return false;
-      return true;
-    });
-    svg.innerHTML = ''; if (!points.length) return;
-    const xVals = allPoints.map(p => p.usg_pct), yVals = allPoints.map(p => p.efg_pct);
+  window.drawPlayersScatter = function(rows) {
+    svg.innerHTML = '';
+    tooltip.style.opacity = '0';
+    const points = rows.filter(p => isNumber(p.usg_pct) && isNumber(p.ts_pct));
+    if (!points.length) return;
+    const reference = points.filter(qualified);
+    const ref = reference.length ? reference : points;
+    const xVals = points.map(p => Number(p.usg_pct)), yVals = points.map(p => Number(p.ts_pct));
     const minX = Math.min(...xVals), maxX = Math.max(...xVals), minY = Math.min(...yVals), maxY = Math.max(...yVals);
-    const padX = Math.max(0.02, (maxX - minX) * 0.08), padY = Math.max(0.02, (maxY - minY) * 0.08);
+    const padX = Math.max(0.02, (maxX-minX)*0.08), padY = Math.max(0.02, (maxY-minY)*0.08);
     const xMin = minX - padX, xMax = maxX + padX, yMin = minY - padY, yMax = maxY + padY;
     const sx = v => plotX + ((v - xMin) / (xMax - xMin)) * plotW;
     const sy = v => plotY + ((yMax - v) / (yMax - yMin)) * plotH;
-    const avgUsg = allPoints.reduce((a,b)=>a + b.usg_pct,0) / allPoints.length;
-    const avgEfg = allPoints.reduce((a,b)=>a + b.efg_pct,0) / allPoints.length;
+    const avgUsg = ref.reduce((a,b)=>a + Number(b.usg_pct),0) / ref.length;
+    const avgEfg = ref.reduce((a,b)=>a + Number(b.ts_pct),0) / ref.length;
     const avgX = sx(avgUsg), avgY = sy(avgEfg), ticks = 5;
     for (let i=0;i<=ticks;i++) { const xVal = xMin + ((xMax - xMin) * i / ticks); const yVal = yMin + ((yMax - yMin) * i / ticks); const gx = sx(xVal), gy = sy(yVal); svg.appendChild(line(gx, plotY, gx, plotY + plotH, 'grid-line')); svg.appendChild(line(plotX, gy, plotX + plotW, gy, 'grid-line')); svg.appendChild(text(gx, plotY + plotH + 24, (xVal * 100).toFixed(1) + '%', 'axis-tick')); svg.appendChild(text(plotX - 12, gy + 4, (yVal * 100).toFixed(1) + '%', 'axis-tick', 'end')); }
-    svg.appendChild(rect(plotX, plotY, plotW, plotH, 'plot-frame')); svg.appendChild(line(avgX, plotY, avgX, plotY + plotH, 'avg-line')); svg.appendChild(line(plotX, avgY, plotX + plotW, avgY, 'avg-line')); svg.appendChild(text(plotX + plotW / 2, height - 20, 'USG%', 'axis-label')); svg.appendChild(text(22, plotY + plotH / 2, 'eFG%', 'axis-label', 'middle', -90));
-    points.forEach(p => { const x = sx(p.usg_pct), y = sy(p.efg_pct); const hit = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); hit.setAttribute('cx', x); hit.setAttribute('cy', y); hit.setAttribute('r', 16); hit.setAttribute('fill', 'transparent'); hit.style.cursor = 'pointer'; svg.appendChild(hit); if (p.photo_relpath) { const img = document.createElementNS('http://www.w3.org/2000/svg', 'image'); img.setAttributeNS('http://www.w3.org/1999/xlink', 'href', '../' + p.photo_relpath); img.setAttribute('x', x - 10); img.setAttribute('y', y - 10); img.setAttribute('width', 20); img.setAttribute('height', 20); img.setAttribute('preserveAspectRatio', 'xMidYMid slice'); img.style.pointerEvents = 'none'; svg.appendChild(img); const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); ring.setAttribute('cx', x); ring.setAttribute('cy', y); ring.setAttribute('r', 10.5); ring.setAttribute('fill', 'none'); ring.setAttribute('stroke', '#e5e7eb'); ring.setAttribute('stroke-width', '1'); ring.style.pointerEvents = 'none'; svg.appendChild(ring); } else { const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 7); c.setAttribute('fill', '#38bdf8'); c.setAttribute('stroke', '#e5e7eb'); c.setAttribute('stroke-width', '1.5'); svg.appendChild(c); } function showTooltip(evt) { const rect = svg.getBoundingClientRect(); tooltip.style.opacity = '1'; tooltip.style.left = (evt.clientX - rect.left) + 'px'; tooltip.style.top = (evt.clientY - rect.top) + 'px'; tooltip.innerHTML = '<strong>' + escapeHtml(p.player_name) + '</strong><br>' + escapeHtml(p.team_key) + (p.playing_position ? ' · ' + escapeHtml(p.playing_position) : '') + '<br>USG%: ' + (p.usg_pct * 100).toFixed(1) + '%<br>eFG%: ' + (p.efg_pct * 100).toFixed(1) + '%'; } function moveTooltip(evt) { const rect = svg.getBoundingClientRect(); tooltip.style.left = (evt.clientX - rect.left) + 'px'; tooltip.style.top = (evt.clientY - rect.top) + 'px'; } function hideTooltip() { tooltip.style.opacity = '0'; } hit.addEventListener('mouseenter', showTooltip); hit.addEventListener('mousemove', moveTooltip); hit.addEventListener('mouseleave', hideTooltip); });
+    svg.appendChild(rect(plotX, plotY, plotW, plotH, 'plot-frame')); svg.appendChild(line(avgX, plotY, avgX, plotY + plotH, 'avg-line')); svg.appendChild(line(plotX, avgY, plotX + plotW, avgY, 'avg-line')); svg.appendChild(text(plotX + plotW / 2, height - 20, 'USG%', 'axis-label')); svg.appendChild(text(22, plotY + plotH / 2, 'TS%', 'axis-label', 'middle', -90));
+    points.forEach(p => { const x = sx(p.usg_pct), y = sy(p.ts_pct); const hit = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); hit.setAttribute('cx', x); hit.setAttribute('cy', y); hit.setAttribute('r', 16); hit.setAttribute('fill', 'transparent'); hit.style.cursor = 'pointer'; svg.appendChild(hit); if (p.photo_relpath) { const img = document.createElementNS('http://www.w3.org/2000/svg', 'image'); img.setAttributeNS('http://www.w3.org/1999/xlink', 'href', '../' + p.photo_relpath); img.setAttribute('x', x - 10); img.setAttribute('y', y - 10); img.setAttribute('width', 20); img.setAttribute('height', 20); img.setAttribute('preserveAspectRatio', 'xMidYMid slice'); img.style.pointerEvents = 'none'; svg.appendChild(img); const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); ring.setAttribute('cx', x); ring.setAttribute('cy', y); ring.setAttribute('r', 10.5); ring.setAttribute('fill', 'none'); ring.setAttribute('stroke', '#e5e7eb'); ring.setAttribute('stroke-width', '1'); ring.style.pointerEvents = 'none'; svg.appendChild(ring); } else { const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 7); c.setAttribute('fill', '#38bdf8'); c.setAttribute('stroke', '#e5e7eb'); c.setAttribute('stroke-width', '1.5'); svg.appendChild(c); } function showTooltip(evt) { const rect = svg.getBoundingClientRect(); tooltip.style.opacity = '1'; tooltip.style.left = (evt.clientX - rect.left) + 'px'; tooltip.style.top = (evt.clientY - rect.top) + 'px'; tooltip.innerHTML = '<strong>' + escapeHtml(p.player_name) + '</strong><br>' + escapeHtml(p.team_key) + (p.playing_position ? ' · ' + escapeHtml(p.playing_position) : '') + '<br>USG%: ' + (p.usg_pct * 100).toFixed(1) + '%<br>TS%: ' + (p.ts_pct * 100).toFixed(1) + '%'; } function moveTooltip(evt) { const rect = svg.getBoundingClientRect(); tooltip.style.left = (evt.clientX - rect.left) + 'px'; tooltip.style.top = (evt.clientY - rect.top) + 'px'; } function hideTooltip() { tooltip.style.opacity = '0'; } hit.addEventListener('mouseenter', showTooltip); hit.addEventListener('mousemove', moveTooltip); hit.addEventListener('mouseleave', hideTooltip); });
   };
 })();
 
@@ -398,7 +412,7 @@ async function init() {
   setSelectOptions('team-filter', DATASET.team_keys, 'All teams');
   setSelectOptions('position-filter', DATASET.positions, 'All positions');
   document.querySelectorAll('thead tr:first-child th.sortable').forEach(th => th.addEventListener('click', () => { const col = th.dataset.col; const nextDirection = (currentCol === col && currentDirection === 'desc') ? 'asc' : 'desc'; sortTable(col, nextDirection); buildTableRows(CURRENT_ROWS); }));
-  [document.getElementById('team-filter'), document.getElementById('position-filter'), document.getElementById('min-games-filter'), document.getElementById('min-mpg-filter'), document.getElementById('player-search'), ...Array.from(document.querySelectorAll('.col-filter'))].forEach(el => { el.addEventListener('input', applyFilters); el.addEventListener('change', applyFilters); });
+  [document.getElementById('team-filter'), document.getElementById('position-filter'), document.getElementById('min-games-filter'), document.getElementById('min-mpg-filter'), document.getElementById('player-search'), document.getElementById('qualified-only'), ...Array.from(document.querySelectorAll('.col-filter'))].forEach(el => { el.addEventListener('input', applyFilters); el.addEventListener('change', applyFilters); });
   applyFilters();
 }
 init().catch(err => { document.getElementById('rows-summary').textContent = 'Failed to load data'; console.error(err); });
