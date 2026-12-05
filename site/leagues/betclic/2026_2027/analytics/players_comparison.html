@@ -68,7 +68,9 @@
     .radar-legend-swatch { width: 12px; height: 12px; border-radius: 999px; flex: 0 0 auto; }
     @media (max-width: 1250px) { .grid-players { grid-template-columns: 1fr; } .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .radar-grid { grid-template-columns: 1fr; } .toolbar-reading { grid-template-columns:1fr; } }
     @media (max-width: 720px) { .summary-grid { grid-template-columns: 1fr; } .radar-canvas-wrap { height: 340px; } .radar-empty { height: 340px; } .hero { grid-template-columns:1fr; } }
-  </style>
+  
+.qualification-badge{display:inline-flex;margin-top:7px;padding:3px 7px;border-radius:999px;font-size:10px;font-weight:800;border:1px solid rgba(134,239,172,.45);color:var(--good)}.qualification-badge.small{border-color:rgba(245,158,11,.5);color:#fbbf24}.percentile-chart{padding:16px}.percentile-group{margin-bottom:22px}.percentile-group-title{font-size:15px;font-weight:800;margin:0 0 10px}.percentile-row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:9px 0;border-top:1px solid rgba(51,65,85,.65)}.percentile-metric{font-weight:800;padding-top:5px}.percentile-bars{display:grid;gap:6px}.percentile-player{display:grid;grid-template-columns:minmax(115px,180px) minmax(180px,1fr) 120px;gap:10px;align-items:center}.percentile-player-name{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.percentile-track{height:18px;border-radius:999px;background:#0b1220;border:1px solid var(--line);overflow:hidden}.percentile-fill{height:100%;min-width:2px;border-radius:999px}.percentile-value{font-size:12px;text-align:right;color:var(--muted);white-space:nowrap}.percentile-value strong{color:var(--text)}.percentile-na{color:#fbbf24}.comparison-guide{margin-bottom:18px;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:14px}.comparison-guide summary{cursor:pointer;font-weight:800}.guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 18px;color:var(--muted);font-size:12px}.guide-grid b{color:var(--text)}@media(max-width:900px){.percentile-row{grid-template-columns:1fr}.percentile-player{grid-template-columns:110px 1fr 95px}.guide-grid{grid-template-columns:1fr}}
+</style>
 <style>.pba-context-header{position:relative;z-index:20;background:#ffffff;border-bottom:1px solid rgba(15,23,42,.08);box-shadow:0 1px 2px rgba(15,23,42,.04);}.pba-context-inner{max-width:1380px;margin:0 auto;padding:14px 20px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;}.pba-context-brand{display:flex;align-items:center;gap:14px;min-width:0;}.pba-context-brand-mark{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#0f172a 0%,#1d4ed8 100%);color:#fff;font-size:13px;font-weight:800;letter-spacing:.04em;text-decoration:none;}.pba-context-brand-copy{min-width:0;}.pba-context-brand-name{font-size:15px;font-weight:800;color:#0f172a;line-height:1.1;}.pba-context-brand-sub{font-size:12px;color:#64748b;line-height:1.35;margin-top:2px;}.pba-context-nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}.pba-context-nav-link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:#0f172a;background:#fff;border:1px solid rgba(148,163,184,.32);border-radius:999px;padding:9px 13px;font-size:13px;font-weight:700;line-height:1;}.pba-context-nav-link:hover{background:#eff6ff;border-color:#93c5fd;}.pba-context-nav-link-active{background:#0f172a;color:#fff;border-color:#0f172a;}.pba-context-nav-link-active:hover{background:#111827;border-color:#111827;}.pba-context-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;font-size:12px;font-weight:700;}.pba-search{position:relative;flex:1 1 240px;max-width:360px;}.pba-search input{width:100%;box-sizing:border-box;border:1px solid rgba(148,163,184,.45);border-radius:999px;padding:9px 14px;font-size:13px;color:#0f172a;background:#f8fafc;outline:none;}.pba-search input:focus{border-color:#93c5fd;background:#fff;box-shadow:0 0 0 3px rgba(147,197,253,.35);}.pba-search-results{display:none;position:absolute;top:calc(100% + 6px);left:0;right:0;min-width:300px;max-height:420px;overflow:auto;background:#fff;border:1px solid #e2e8f0;border-radius:14px;box-shadow:0 12px 30px rgba(15,23,42,.18);z-index:60;padding:6px;}.pba-search-item{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;text-decoration:none;color:#0f172a;}.pba-search-item:hover,.pba-search-item-first{background:#eff6ff;}.pba-search-type{flex:0 0 auto;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;border-radius:999px;padding:3px 7px;}.pba-search-type-player{background:#e0f2fe;color:#0369a1;}.pba-search-type-team{background:#ede9fe;color:#6d28d9;}.pba-search-text{display:flex;flex-direction:column;min-width:0;}.pba-search-name{font-size:14px;font-weight:700;}.pba-search-meta{font-size:12px;color:#64748b;}.pba-search-empty{padding:10px;font-size:13px;color:#64748b;}.pba-myteam{display:flex;gap:6px;align-items:center;flex-wrap:wrap;}.pba-myteam-link{display:inline-flex;align-items:center;text-decoration:none;background:#fef3c7;border:1px solid #fcd34d;color:#92400e;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:800;}.pba-myteam-link:hover{background:#fde68a;}.pba-myteam-sub{font-size:12px;font-weight:700;color:#1d4ed8;text-decoration:none;}.pba-myteam-sub:hover{text-decoration:underline;}.pba-myteam-btn{border:1px solid #cbd5e1;background:#fff;color:#0f172a;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer;}.pba-myteam-btn:hover{border-color:#f59e0b;background:#fffbeb;}.pba-follow-menu{position:relative;}.pba-follow-menu summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;background:#fff;border:1px solid #fcd34d;color:#92400e;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:800;}.pba-follow-menu summary::-webkit-details-marker{display:none;}.pba-follow-list{position:absolute;top:calc(100% + 6px);left:0;min-width:240px;max-height:360px;overflow:auto;background:#fff;border:1px solid #e2e8f0;border-radius:14px;box-shadow:0 12px 30px rgba(15,23,42,.18);z-index:70;padding:6px;}.pba-follow-list a,.pba-follow-list div{display:block;padding:8px 10px;border-radius:10px;text-decoration:none;color:#0f172a;font-size:13px;font-weight:700;}.pba-follow-list a:hover{background:#eff6ff;}.pba-follow-list span{color:#64748b;font-weight:600;margin-left:6px;}.pba-follow-list .pba-follow-manage{color:#1d4ed8;border-top:1px solid #e2e8f0;border-radius:0;margin-top:4px;}.pba-context-freshness{max-width:1380px;margin:0 auto;padding:0 20px 10px;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#475569;}.pba-context-freshness-dot{width:8px;height:8px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,.15);flex:0 0 auto;}@media (max-width:760px){.pba-context-inner{padding:12px 16px;}.pba-context-nav{gap:8px;}.pba-context-freshness{padding:0 16px 10px;}}</style><script src="/pba-glossary.js" defer></script><link rel="stylesheet" href="/pba-mobile.css"><script src="/pba-mobile.js" defer></script></head>
 <body><header class="pba-context-header" data-pba-context-chrome="1"><div class="pba-context-inner"><div class="pba-context-brand"><a class="pba-context-brand-mark" href="../../../../index.html">PBA</a><div class="pba-context-brand-copy"><div class="pba-context-brand-name">Betclic </div><div class="pba-context-brand-sub">2026-2027 · Context overview</div></div></div><div class="pba-search" role="search"><input id="pba-search-input" type="search" placeholder="Search player or team…" autocomplete="off" aria-label="Search player or team"><div id="pba-search-results" class="pba-search-results"></div></div><script>
 (function () {
@@ -223,7 +225,7 @@
         <div class="subtitle">Compare 2 or 3 players across scoring profile, creation, team impact and on-off context without getting buried in one long table.</div>
         <div class="hero-notes">
           <span class="hero-note">2-player or 3-player read</span>
-          <span class="hero-note">Profile radar + impact radar</span>
+          <span class="hero-note">League percentiles + real values</span>
           <span class="hero-note">Advanced + on-off side by side</span>
         </div>
       </div>
@@ -243,23 +245,7 @@
 
     <div class="grid-players" id="player-cards"></div>
 
-    <div class="section-card">
-      <div class="section-head">Radar Comparison</div>
-      <div class="hint">Normalized per selected players only. Higher area is better visually, except DRtg is inverted so lower DRtg scores better on the radar.</div>
-      <div class="radar-grid">
-        <div class="radar-card">
-          <div class="radar-title">Profile Radar</div>
-          <div class="radar-subtitle">Volume · Creation · Efficiency</div>
-          <div id="profile-radar-root"></div>
-        </div>
-        <div class="radar-card">
-          <div class="radar-title">Impact Radar</div>
-          <div class="radar-subtitle">Team impact and on-off indicators</div>
-          <div id="impact-radar-root"></div>
-        </div>
-      </div>
-    </div>
-
+    <div class="section-card"><div class="section-head">League Percentile Comparison</div><div class="hint">Percentiles use qualified league players (≥5 games, ≥10 MPG). P100 is always better; TOV% and DRtg are inverted. Real value and percentile are shown together. Small-sample players keep real values but receive no percentile.</div><div class="percentile-chart" id="percentile-chart"></div></div>
     <div class="section-card">
       <div class="section-head">Advanced</div>
       <div class="hint">Higher is highlighted in green except for TOV% and DRtg, where lower is better.</div>
@@ -268,9 +254,10 @@
 
     <div class="section-card">
       <div class="section-head">On-Off</div>
-      <div class="hint">Higher is highlighted in green except for TOV% and DRtg, where lower is better for none of these current on-off metrics.</div>
+      <div class="hint">Higher is highlighted in green. On-Off is contextual and strongly influenced by teammates, opponents and lineup combinations.</div>
       <div class="table-wrap" id="onoff-table"></div>
     </div>
+    <details class="comparison-guide"><summary>How to read this comparison</summary><div class="guide-grid"><p><b>Percentiles:</b> league rank among qualified players. P80 means better than roughly 80% of that league pool.</p><p><b>Small sample:</b> fewer than 5 games or 10 MPG; real values remain, percentiles are withheld.</p><p><b>DRtg:</b> lower is better, but strongly influenced by team defense.</p><p><b>On-Off:</b> contextual rather than an isolated player grade.</p><p><b>USG%:</b> offensive role/volume, not quality by itself.</p><p><b>Colours:</b> each selected player keeps the same colour.</p></div></details>
   </div>
 
   <script>
@@ -288,6 +275,7 @@
     ];
     let PLAYERS = [];
     let TEAM_KEYS = [];
+let PERCENTILE_METRICS = [];
 
     function fmtValue(value, kind) {
       if (value === null || value === undefined || Number.isNaN(value)) return "—";
@@ -351,38 +339,8 @@
       return unique;
     }
 
-    function renderToolbarReading(players) {
-      const root = document.getElementById("toolbar-reading");
-      if (!root) return;
-      if (!players.length) {
-        root.innerHTML = "";
-        return;
-      }
-      const names = players.map(p => `${escapeHtml(p.player_name)} · ${escapeHtml(p.team_key)}`).join(" vs ");
-      const highUsage = players
-        .filter(p => p.usg_pct !== null && p.usg_pct !== undefined && !Number.isNaN(p.usg_pct) && p.usg_pct >= 0.26)
-        .map(p => `${escapeHtml(p.player_name)} (${(p.usg_pct * 100).toFixed(1)}%)`);
-      const bestImpact = [...players]
-        .filter(p => p.on_off_net_diff_per40 !== null && p.on_off_net_diff_per40 !== undefined && !Number.isNaN(p.on_off_net_diff_per40))
-        .sort((a,b) => b.on_off_net_diff_per40 - a.on_off_net_diff_per40)[0] || null;
-
-      root.innerHTML = `
-        <div class="toolbar-reading-card">
-          <div class="toolbar-reading-label">Current comparison</div>
-          <div class="toolbar-reading-value">${names}</div>
-        </div>
-        <div class="toolbar-reading-card">
-          <div class="toolbar-reading-label">Usage pressure</div>
-          <div class="toolbar-reading-value">${highUsage.length ? highUsage.join(" · ") : "No selected player sits at a clearly high-usage threshold."}</div>
-        </div>
-        <div class="toolbar-reading-card">
-          <div class="toolbar-reading-label">Best on-off signal</div>
-          <div class="toolbar-reading-value">${bestImpact ? `${escapeHtml(bestImpact.player_name)} · ${bestImpact.on_off_net_diff_per40.toFixed(1)} On-Off Net/40` : "No on-off signal available in the current comparison."}</div>
-        </div>
-      `;
-    }
-
-    function renderCards(players) {
+    function renderToolbarReading(players) { const root=document.getElementById("toolbar-reading"); if(!root)return;if(!players.length){root.innerHTML="";return;} const names=players.map(p=>`${escapeHtml(p.player_name)} · ${escapeHtml(p.team_key)}`).join(" vs "); const highUsage=players.filter(p=>Number(p.percentiles?.usg_pct)>=75).map(p=>`${escapeHtml(p.player_name)} (P${p.percentiles.usg_pct})`); const best=[...players].filter(p=>p.comparison_qualified&&p.percentiles?.on_off_net_diff_per40!=null).sort((a,b)=>b.percentiles.on_off_net_diff_per40-a.percentiles.on_off_net_diff_per40)[0]||null; root.innerHTML=`<div class="toolbar-reading-card"><div class="toolbar-reading-label">Current comparison</div><div class="toolbar-reading-value">${names}</div></div><div class="toolbar-reading-card"><div class="toolbar-reading-label">High-usage role (P75+)</div><div class="toolbar-reading-value">${highUsage.length?highUsage.join(" · "):"No selected qualified player is P75+ in USG%."}</div></div><div class="toolbar-reading-card"><div class="toolbar-reading-label">Best on-off context</div><div class="toolbar-reading-value">${best?`${escapeHtml(best.player_name)} · P${best.percentiles.on_off_net_diff_per40} · contextual, lineup-dependent`:"No qualified on-off percentile available."}</div></div>`; }
+function renderCards(players) {
       const root = document.getElementById("player-cards");
       if (!players.length) {
         root.innerHTML = '<div class="player-card"><div class="player-empty">Select players to compare.</div></div>';
@@ -410,7 +368,7 @@
               ${avatar}
               <div>
                 <div class="player-name">${nameHtml}</div>
-                <div class="player-meta">${escapeHtml(player.team_key)} · ${escapeHtml(player.playing_position || "")}</div>
+                <div class="player-meta">${escapeHtml(player.team_key)} · ${escapeHtml(player.playing_position || "")}</div><div class="qualification-badge ${player.comparison_qualified ? "" : "small"}">${player.comparison_qualified ? "Qualified" : "Small sample"}</div>
               </div>
             </div>
             <div class="player-blurb">${escapeHtml(player.comparison_blurb || "")}</div>
@@ -461,7 +419,8 @@
       root.innerHTML = `<table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
     }
 
-    function normalizeRadarMetrics(players, metrics) {
+    function renderPercentileChart(players){const root=document.getElementById("percentile-chart");if(!root)return;if(players.length<2){root.innerHTML='<div class="radar-empty">Select at least 2 players to compare league percentiles.</div>';return;}const groups=[];PERCENTILE_METRICS.forEach(m=>{let g=groups.find(x=>x.name===m.group);if(!g){g={name:m.group,metrics:[]};groups.push(g)}g.metrics.push(m)});root.innerHTML=groups.map(group=>`<div class="percentile-group"><div class="percentile-group-title">${escapeHtml(group.name)}</div>${group.metrics.map(meta=>`<div class="percentile-row"><div class="percentile-metric">${escapeHtml(meta.label)}</div><div class="percentile-bars">${players.map((p,idx)=>{const pct=p.percentiles?.[meta.key],raw=fmtValue(p[meta.key],meta.kind),color=RADAR_COLORS[idx%RADAR_COLORS.length].stroke;return `<div class="percentile-player"><div class="percentile-player-name">${escapeHtml(p.player_name)} · ${escapeHtml(p.team_key)}</div>${pct==null?`<div class="percentile-track"></div><div class="percentile-value percentile-na">${raw} · no Pctl</div>`:`<div class="percentile-track"><div class="percentile-fill" style="width:${Math.max(1,Math.min(100,pct))}%;background:${color}"></div></div><div class="percentile-value"><strong>${raw}</strong> · P${pct}</div>`}</div>`}).join("")}</div></div>`).join("")}</div>`).join("")}
+function normalizeRadarMetrics(players, metrics) {
       return metrics.map(meta => {
         const rawValues = players.map(p => p[meta.key]).filter(v => v !== null && v !== undefined && !Number.isNaN(v));
         const invert = LOWER_IS_BETTER.has(meta.key);
@@ -643,7 +602,7 @@
       const players = currentSelection();
       renderToolbarReading(players);
       renderCards(players);
-      renderRadars(players);
+      renderPercentileChart(players);
       renderMetricTable("advanced-table", ADV_METRICS, players);
       renderMetricTable("onoff-table", ONOFF_METRICS, players);
     }
@@ -654,6 +613,7 @@
       const data = await response.json();
       PLAYERS = data.rows || [];
       TEAM_KEYS = data.team_keys || [];
+    PERCENTILE_METRICS = data.percentile_metrics || [];
       ["team-filter-a","team-filter-b","team-filter-c"].forEach(setTeamOptions);
       document.getElementById("load-status").textContent = `${PLAYERS.length} players loaded`;
 
