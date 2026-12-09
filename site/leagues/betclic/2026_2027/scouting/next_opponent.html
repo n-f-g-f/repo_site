@@ -210,14 +210,14 @@ function pc(v){return v==null?"—":(v*100).toFixed(1)+"%";}
 function fmt(m,v){return m.kind==="pct"?pc(v):f1(v);}
 function sgn(v,d){if(v==null)return "—";var s=Number(v).toFixed(d==null?1:d);return (v>0?"+":"")+s;}
 var keys=Object.keys(D.teams).sort(function(a,b){return D.teams[a].name.localeCompare(D.teams[b].name);});
-function opts(sel,skip){return keys.map(function(k){return '<option value="'+esc(k)+'"'+(k===sel?" selected":"")+'>'+esc(D.teams[k].name)+' ('+esc(k)+')</option>';}).join("");}
+function opts(sel,skip){return keys.filter(function(k){return k!==skip;}).map(function(k){return '<option value="'+esc(k)+'"'+(k===sel?" selected":"")+'>'+esc(D.teams[k].name)+' ('+esc(k)+')</option>';}).join("");}
 var qs=new URLSearchParams(window.location.search);
 var my=(qs.get("team")||"").toUpperCase();if(!D.teams[my])my=keys[0]||"";
 var op=(qs.get("opp")||"").toUpperCase();
 if(!D.teams[op]||op===my){op=(D.next[my]&&D.teams[D.next[my].o])?D.next[my].o:(keys.find(function(k){return k!==my;})||"");}
-$("my-team").innerHTML=opts(my);$("opp-team").innerHTML=opts(op);
+$("my-team").innerHTML=opts(my);$("opp-team").innerHTML=opts(op,my);
 function sync(){var u=new URL(window.location.href);u.searchParams.set("team",my);u.searchParams.set("opp",op);window.history.replaceState({},"",u.toString());}
-$("my-team").addEventListener("change",function(){my=this.value;if(D.next[my]&&D.teams[D.next[my].o]){op=D.next[my].o;$("opp-team").value=op;}render();});
+$("my-team").addEventListener("change",function(){my=this.value;if(D.next[my]&&D.teams[D.next[my].o]){op=D.next[my].o;}else if(op===my){op=keys.find(function(k){return k!==my;})||"";}$("opp-team").innerHTML=opts(op,my);render();});
 $("opp-team").addEventListener("change",function(){op=this.value;render();});
 function form(seq){return '<span class="form">'+seq.map(function(r){return r==="W"?'<span class="fw">W</span>':(r==="L"?'<span class="fl">L</span>':"");}).join("")+'</span>';}
 function teamBlock(k,right){var t=D.teams[k];if(!t)return "";var img=t.logo?'<img src="'+esc(t.logo)+'" alt="">':"";
@@ -256,7 +256,7 @@ function quarters(){var A=D.teams[my],B=D.teams[op];var out='<div class="qbar" s
 function h2h(){var rows=D.h2h.filter(function(g){return g.t===my&&g.o===op;});
  if(!rows.length)return '<div class="empty">No games between these teams yet this season.</div>';
  return '<table><thead><tr><th>Date</th><th>R</th><th>H/A</th><th>Result</th><th>Score</th><th>NetRtg</th></tr></thead><tbody>'+rows.map(function(g){
-  return '<tr><td>'+esc(g.d)+'</td><td>'+(g.r==null?"—":g.r)+'</td><td>'+esc(g.ha)+'</td><td class="'+(g.res==="W"?"best":"worst")+'">'+esc(g.res)+'</td><td>'+f1(g.pf).replace(".0","")+'-'+f1(g.pa).replace(".0","")+'</td><td>'+sgn(g.net)+'</td></tr>';}).join("")+'</tbody></table>';}
+  return '<tr><td>'+esc(g.d)+'</td><td>'+(g.r==null?"—":g.r)+'</td><td>'+esc(g.ha)+'</td><td class="'+(g.res==="W"?"best":"worst")+'">'+esc(g.res)+'</td><td>'+(g.pf==null?"—":Math.round(g.pf))+'-'+(g.pa==null?"—":Math.round(g.pa))+'</td><td>'+sgn(g.net)+'</td></tr>';}).join("")+'</tbody></table>';}
 function players(){var P=D.teams[op].players;$("players-title").textContent=D.teams[op].name+" · key players";
  if(!P.length)return '<div class="empty">No player data.</div>';
  return '<table><thead><tr><th>Player</th><th>G</th><th>MPG</th><th>PPG</th><th>RPG</th><th>APG</th><th>TS%</th><th>3P%</th><th>USG%</th><th>AST%</th><th>On-Off/40</th></tr></thead><tbody>'+P.map(function(p){
