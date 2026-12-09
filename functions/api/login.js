@@ -7,6 +7,13 @@ import {
     verifyPassword,
 } from "./_auth.js";
 
+// Brute-force protection (Dec 2026). Failed attempts are stored in D1 table login_attempts.
+// Limits apply whether or not the email exists, so the response never reveals which emails are registered.
+const LOGIN_WINDOW_MINUTES = 15;
+const MAX_FAILS_PER_EMAIL = 5;   // per email, in the window
+const MAX_FAILS_PER_IP = 20;     // per IP (many emails from one address), in the window
+const LOCKED_MESSAGE = `Too many failed attempts. Please try again in ${LOGIN_WINDOW_MINUTES} minutes or use "Forgot password".`;
+
 function logEvent(event, data = {}) {
     try {
         console.log(JSON.stringify({
@@ -25,6 +32,55 @@ function extractIP(request) {
     const xff = request.headers.get("X-Forwarded-For");
     if (xff) return xff.split(",")[0].trim();
     return "";
+}
+
+// Returns "email", "ip" or "" (not locked). Fails open if the table is missing,
+// so a D1 problem never blocks every client; the event is logged.
+async function loginLockReason(db, email, ip) {
+    try {
+        const byEmail = await db
+            .prepare(`SELECT COUNT(*) AS n FROM login_attempts WHERE email = ? AND attempted_at > datetime('now', '-${LOGIN_WINDOW_MINUTES} minutes')`)
+            .bind(email)
+            .first();
+        if (Number(byEmail?.n || 0) >= MAX_FAILS_PER_EMAIL) return "email";
+        if (ip) {
+            const byIp = await db
+                .prepare(`SELECT COUNT(*) AS n FROM login_attempts WHERE ip_address = ? AND attempted_at > datetime('now', '-${LOGIN_WINDOW_MINUTES} minutes')`)
+                .bind(ip)
+                .first();
+            if (Number(byIp?.n || 0) >= MAX_FAILS_PER_IP) return "ip";
+        }
+        return "";
+    } catch (e) {
+        logEvent("login_rate_limit_unavailable", { error: String(e?.message || e) });
+        return "";
+    }
+}
+
+async function recordFailedAttempt(db, email, ip) {
+    try {
+        await db
+            .prepare("INSERT INTO login_attempts (email, ip_address) VALUES (?, ?)")
+            .bind(email, ip)
+            .run();
+        // Housekeeping: rows older than one day are no longer needed.
+        await db
+            .prepare("DELETE FROM login_attempts WHERE attempted_at < datetime('now', '-1 day')")
+            .run();
+    } catch (e) {
+        logEvent("login_attempt_record_failed", { error: String(e?.message || e) });
+    }
+}
+
+async function clearFailedAttempts(db, email) {
+    try {
+        await db
+            .prepare("DELETE FROM login_attempts WHERE email = ?")
+            .bind(email)
+            .run();
+    } catch (_) {
+        // silent
+    }
 }
 
 function normalizePath(pathname) {
@@ -116,7 +172,16 @@ export async function onRequestPost(context) {
             return json({ ok: false, error: "Email and password are required." }, 400);
         }
 
-        const user = await context.env.AUTH_DB
+        const db = context.env.AUTH_DB;
+
+        // Checked before the password, so a locked account cannot be probed.
+        const lock = await loginLockReason(db, email, ip);
+        if (lock) {
+            logEvent("login_locked", { email, ip, reason: lock });
+            return json({ ok: false, error: LOCKED_MESSAGE }, 429, { "retry-after": String(LOGIN_WINDOW_MINUTES * 60) });
+        }
+
+        const user = await db
             .prepare(
                 `SELECT
                     id,
@@ -133,20 +198,25 @@ export async function onRequestPost(context) {
             .first();
 
         if (!user || !user.is_active) {
+            await recordFailedAttempt(db, email, ip);
             logEvent("login_failed", { email, ip, reason: "email_not_found" });
             return json({ ok: false, error: "Invalid email or password." }, 401);
         }
 
         const check = await verifyPassword(password, user.salt || "", user.password_hash);
         if (!check.ok) {
+            await recordFailedAttempt(db, email, ip);
             logEvent("login_failed", { email, ip, user_id: user.id, reason: "wrong_password" });
             return json({ ok: false, error: "Invalid email or password." }, 401);
         }
+
+        await clearFailedAttempts(db, email);
+
         if (check.needsUpgrade) {
             // Transparent migration: legacy SHA-256 -> PBKDF2, same salt.
             try {
                 const upgraded = await hashPasswordPbkdf2(password, user.salt || "");
-                await context.env.AUTH_DB
+                await db
                     .prepare("UPDATE users SET password_hash = ? WHERE id = ?")
                     .bind(upgraded, user.id)
                     .run();
@@ -159,7 +229,7 @@ export async function onRequestPost(context) {
         const token = randomToken();
         const expiresAt = new Date(Date.now() + 1000 * 60 * 60 * 24 * 30).toISOString();
 
-        await context.env.AUTH_DB
+        await db
             .prepare(
                 `INSERT INTO sessions (
                     session_token,
@@ -170,7 +240,7 @@ export async function onRequestPost(context) {
             .bind(token, user.id, expiresAt)
             .run();
 
-        const accessRow = await context.env.AUTH_DB
+        const accessRow = await db
             .prepare(
                 `SELECT
                     id,
@@ -187,7 +257,7 @@ export async function onRequestPost(context) {
 
         let leagueRows = [];
         if (accessRow?.id) {
-            const result = await context.env.AUTH_DB
+            const result = await db
                 .prepare(
                     `SELECT
                         league_key
