@@ -310,7 +310,6 @@
         <label for="trend-metric">Trend</label>
         <select id="trend-metric">
           <option value="ratings">OffRtg / DefRtg</option>
-          <option value="score">Points For / Against</option>
           <option value="shooting">eFG% / Opp eFG%</option>
         </select>
       </div>
@@ -330,15 +329,9 @@
       </div>
     </div>
 
-    <div class="two-col">
-      <div class="card">
-        <div class="section-head">Team Identity</div>
-        <div class="section-body" id="identity-panel"></div>
-      </div>
-      <div class="card">
-        <div class="section-head">What to Watch</div>
-        <div class="section-body" id="watch-panel"></div>
-      </div>
+    <div class="card">
+      <div class="section-head">What to Watch</div>
+      <div class="section-body" id="watch-panel"></div>
     </div>
 
     <div class="card">
@@ -438,6 +431,8 @@
     // Best/Worst lineups are only compared when the team has at least this many
     // lineups above the minutes filter; the two lists never share a lineup.
     const LINEUPS_MIN_FOR_COMPARE = 4;
+    // Recent-form note needs at least this many games before the last 5.
+    const FORM_MIN_EARLIER_GAMES = 3;
 
     function escapeHtml(s) {
       return String(s)
@@ -555,52 +550,20 @@
       return PLAYERS.filter(p => p.team_key === teamKey);
     }
 
-    // Rank each team against the teams in this league/season payload.
-    // Equal values share a rank; missing data never receives a rank.
-    function leagueIdentityRanks(teamKey) {
-      const values = TEAMS.map(t => {
-        const games = GAMES.filter(g => g.team_key === t.team_key);
-        const ratings = aggregateRatings(games);
-        return { key: t.team_key, games: games.length,
-          off: ratings.off, def: ratings.def, net: ratings.net,
-          pace: avg(games.map(g => g.pace)) };
-      }).filter(t => t.games > 0);
-      const current = values.find(t => t.key === teamKey);
-      if (!current) return [];
-      const specs = [
-        ["off", "offense", true],
-        ["def", "defense", false],
-        ["net", "net rating", true],
-        ["pace", "pace", true]
-      ];
-      return specs.map(([key, label, highBetter]) => {
-        if (current[key] === null || !Number.isFinite(current[key])) return null;
-        const eligible = values.filter(t => t[key] !== null && Number.isFinite(t[key]));
-        const rank = 1 + eligible.filter(t => highBetter ? t[key] > current[key] : t[key] < current[key]).length;
-        return `${label}: ${rank}${rank === 1 ? "st" : rank === 2 ? "nd" : rank === 3 ? "rd" : "th"} of ${eligible.length} (${fmtNumber(current[key])})`;
-      }).filter(Boolean);
-    }
-
-    function inferTeamIdentityText(team, games, players, lineups) {
-      const ranks = leagueIdentityRanks(team.team_key);
-      const corePlayers = players.slice(0, 3).map(p => p.player_name).filter(Boolean);
-      const bestLineup = lineups.length >= LINEUPS_MIN_FOR_COMPARE ? (lineups[0]?.lineup_players || "") : "";
-      const pieces = [];
-      if (ranks.length) pieces.push(escapeHtml(team.team_name) + " league profile: " + ranks.join("; ") + ".");
-      if (corePlayers.length) pieces.push("The rotation is mostly defined by " + escapeHtml(corePlayers.join(", ")) + ".");
-      if (bestLineup) pieces.push("Most effective lineup sample: " + escapeHtml(bestLineup) + ".");
-      return pieces.join(" ");
-    }
-
     function buildWatchItems(teamKey, games, players, lineups) {
       const items = [];
-      const recent5 = recentGames(teamKey, 5);
-      const net5 = aggregateRatings(recent5).net;
-      const seasonNet = aggregateRatings(games).net;
-      if (net5 !== null && seasonNet !== null) {
-        const diff = net5 - seasonNet;
-        if (diff >= 3) items.push("Recent form is trending up: last 5 net rating sits " + fmtNumber(diff) + " points above season level.");
-        else if (diff <= -3) items.push("Recent form is trending down: last 5 net rating sits " + fmtNumber(Math.abs(diff)) + " points below season level.");
+      // Last 5 vs the games BEFORE them (R-MET-5): comparing with the season would
+      // include the same 5 games and shrink the difference.
+      const ordered = sortGamesChronologically(games);
+      const recent5 = ordered.slice(-5);
+      const earlier = ordered.slice(0, -5);
+      const net5 = recent5.length === 5 ? aggregateRatings(recent5).net : null;
+      const netBefore = earlier.length >= FORM_MIN_EARLIER_GAMES ? aggregateRatings(earlier).net : null;
+      if (net5 !== null && netBefore !== null) {
+        const diff = net5 - netBefore;
+        const ref = "the previous " + earlier.length + " games";
+        if (diff >= 3) items.push("Recent form is trending up: last 5 net rating sits " + fmtNumber(diff) + " points above " + ref + ".");
+        else if (diff <= -3) items.push("Recent form is trending down: last 5 net rating sits " + fmtNumber(Math.abs(diff)) + " points below " + ref + ".");
       }
 
       const topScorer = [...players]
@@ -613,27 +576,9 @@
         .sort((a,b) => Math.abs(Number(b.on_off_net_diff_per40)) - Math.abs(Number(a.on_off_net_diff_per40)))[0];
       if (swing) items.push(escapeHtml(swing.player_name) + " has the biggest on/off swing (" + fmtNumber(swing.on_off_net_diff_per40) + " net/40).");
 
-      const bestLineup = lineups.length >= LINEUPS_MIN_FOR_COMPARE ? lineups[0] : null;
-      if (bestLineup && bestLineup.lineup_players) {
-        items.push("Best lineup sample: " + escapeHtml(bestLineup.lineup_players) + " (" + fmtNumber(bestLineup.net_rating) + " net rating).");
-      }
+      // Best lineup is not repeated here: it is in the Best Lineups table below.
 
       return items.slice(0,4);
-    }
-
-    function renderIdentity(team, games, players, lineups) {
-      const root = document.getElementById("identity-panel");
-      if (!root || !team) return;
-      const text = inferTeamIdentityText(team, games, players, lineups);
-      const quickLinks = `
-        <div class="quick-links">
-          <a class="quick-link" href="game_script_profile.html?team=${encodeURIComponent(team.team_key)}">Game Script</a>
-          <a class="quick-link" href="rotation_timeline.html?team=${encodeURIComponent(team.team_key)}">Rotation Timeline</a>
-          <a class="quick-link" href="visual-shot/visual_shot_dashboard_${encodeURIComponent(team.team_key)}.html">Visual Shot</a>
-          <a class="quick-link" href="duo_wowy.html?team=${encodeURIComponent(team.team_key)}">Duo WOWY</a>
-        </div>
-      `;
-      root.innerHTML = `<div class="identity-copy">${text || "No automatic identity summary available."}</div>${quickLinks}`;
     }
 
     function renderWatch(teamKey, games, players, lineups) {
@@ -857,15 +802,36 @@
       const legend = document.getElementById("role-map-legend");
       if (!svg || !tooltip || !legend) return;
 
+      // Axes use real values: X = usage (USG%), Y = shooting efficiency (TS%).
+      // Reference lines = league median of rotation players (>= 8 mpg) in this context.
+      const hasVal = v => v !== null && v !== undefined && v !== "" && Number.isFinite(Number(v));
+      const isRotation = p => hasVal(p.mpg) && Number(p.mpg) >= 8 && hasVal(p.usg_pct) && hasVal(p.ts_pct);
       const players = teamPlayers(teamKey)
-        .filter(p => p.mpg !== null && p.mpg !== undefined && Number(p.mpg) >= 8)
+        .filter(isRotation)
         .sort((a,b) => Number(b.mpg || 0) - Number(a.mpg || 0));
+      const leaguePool = PLAYERS.filter(isRotation);
+      const median = arr => { const v = arr.slice().sort((a,b) => a - b); if (!v.length) return null; const m = Math.floor(v.length / 2); return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2; };
+      const refUsg = median(leaguePool.map(p => Number(p.usg_pct)));
+      const refTs = median(leaguePool.map(p => Number(p.ts_pct)));
+      function axisDomain(values, ref, minSpan) {
+        const all = values.concat(ref === null ? [] : [ref]);
+        let lo = Math.min(...all), hi = Math.max(...all);
+        const pad = Math.max((hi - lo) * 0.12, minSpan / 2);
+        lo -= pad; hi += pad;
+        const step = 0.05;
+        return [Math.floor(lo / step) * step, Math.ceil(hi / step) * step];
+      }
 
       if (!players.length) {
         svg.innerHTML = "";
         legend.innerHTML = "";
         return;
       }
+
+      const [x0, x1] = axisDomain(players.map(p => Number(p.usg_pct)), refUsg, 0.10);
+      const [y0, y1] = axisDomain(players.map(p => Number(p.ts_pct)), refTs, 0.10);
+      const nx = v => (v - x0) / (x1 - x0);
+      const ny = v => (v - y0) / (y1 - y0);
 
       const width = 980, height = 560;
       const margin = { top: 28, right: 22, bottom: 54, left: 58 };
@@ -888,14 +854,18 @@
 
       svg.innerHTML = "";
 
-      [0, 0.25, 0.5, 0.75, 1].forEach(v => {
-        const gx = sx(v), gy = sy(v);
+      for (let v = x0; v <= x1 + 1e-9; v += 0.05) {
+        const gx = sx(nx(v));
         svg.appendChild(line(gx, plotY, gx, plotY + plotH, "grid-line"));
+        svg.appendChild(textNode(gx, plotY + plotH + 18, Math.round(v * 100) + "%", "axis-tick"));
+      }
+      for (let v = y0; v <= y1 + 1e-9; v += 0.05) {
+        const gy = sy(ny(v));
         svg.appendChild(line(plotX, gy, plotX + plotW, gy, "grid-line"));
-      });
-
-      svg.appendChild(line(sx(0.5), plotY, sx(0.5), plotY + plotH, "series-b"));
-      svg.appendChild(line(plotX, sy(0.5), plotX + plotW, sy(0.5), "series-b"));
+        svg.appendChild(textNode(plotX - 8, gy + 4, Math.round(v * 100) + "%", "axis-tick", "end"));
+      }
+      if (refUsg !== null) svg.appendChild(line(sx(nx(refUsg)), plotY, sx(nx(refUsg)), plotY + plotH, "series-b"));
+      if (refTs !== null) svg.appendChild(line(plotX, sy(ny(refTs)), plotX + plotW, sy(ny(refTs)), "series-b"));
 
       const frame = document.createElementNS(NS, "rect");
       frame.setAttribute("x", plotX);
@@ -905,22 +875,22 @@
       frame.setAttribute("class", "plot-frame");
       svg.appendChild(frame);
 
-      svg.appendChild(textNode(plotX + plotW / 2, height - 12, "Creation load (usage + playmaking)", "axis-label"));
-      const yLabel = textNode(18, plotY + plotH / 2, "Efficiency / impact", "axis-label");
+      svg.appendChild(textNode(plotX + plotW / 2, height - 12, "Usage (USG%) · line = league median " + (refUsg === null ? "—" : fmtPct(refUsg)), "axis-label"));
+      const yLabel = textNode(18, plotY + plotH / 2, "True shooting (TS%) · line = league median " + (refTs === null ? "—" : fmtPct(refTs)), "axis-label");
       yLabel.setAttribute("transform", `rotate(-90 18 ${plotY + plotH / 2})`);
       svg.appendChild(yLabel);
 
       const cornerLabels = [
-        [plotX + 8, plotY + 18, "High impact / low creation", "start"],
-        [plotX + plotW - 8, plotY + 18, "Primary creators", "end"],
-        [plotX + 8, plotY + plotH - 8, "Low-volume connectors", "start"],
-        [plotX + plotW - 8, plotY + plotH - 8, "High-usage / lower impact", "end"],
+        [plotX + 8, plotY + 18, "Efficient, lower usage", "start"],
+        [plotX + plotW - 8, plotY + 18, "Efficient, high usage", "end"],
+        [plotX + 8, plotY + plotH - 8, "Less efficient, lower usage", "start"],
+        [plotX + plotW - 8, plotY + plotH - 8, "High usage, less efficient", "end"],
       ];
       cornerLabels.forEach(([x,y,val,anchor]) => svg.appendChild(textNode(x,y,val,"axis-tick",anchor)));
 
       players.forEach(player => {
-        const x = roleScoreCreator(player);
-        const y = roleScoreImpact(player);
+        const x = nx(Number(player.usg_pct));
+        const y = ny(Number(player.ts_pct));
         const bucket = positionBucket(player.position);
         const radius = 7 + Math.max(0, Math.min(16, Number(player.mpg || 0) * 0.35));
 
@@ -973,6 +943,42 @@
       `).join("");
     }
 
+    // Sticky "jump to section" bar built from the card titles (.section-head).
+    // Self-contained: adds its own styles, needs no change to team_hub.html/css.
+    function buildSectionNav() {
+      if (document.getElementById("th-section-nav")) return;
+      const heads = Array.from(document.querySelectorAll(".section-head"));
+      if (heads.length < 3) return;
+      const slug = t => "sec-" + String(t).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      const links = [];
+      heads.forEach(h => {
+        const title = (h.textContent || "").trim();
+        if (!title) return;
+        const target = h.closest(".card") || h;
+        if (!target.id) target.id = slug(title);
+        links.push('<a href="#' + target.id + '">' + escapeHtml(title) + '</a>');
+      });
+      const style = document.createElement("style");
+      style.textContent =
+        "#th-section-nav{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;margin:0 0 14px;" +
+        "background:rgba(11,17,32,.94);backdrop-filter:blur(6px);border:1px solid rgba(148,163,184,.25);border-radius:12px}" +
+        "#th-section-nav a{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;color:#cbd5e1;text-decoration:none;" +
+        "border:1px solid rgba(148,163,184,.3);white-space:nowrap}" +
+        "#th-section-nav a:hover{background:#38bdf8;color:#0b1120;border-color:#38bdf8}" +
+        ".card[id^='sec-']{scroll-margin-top:64px}" +
+        "@media (max-width:700px){#th-section-nav{flex-wrap:nowrap;overflow-x:auto}}";
+      document.head.appendChild(style);
+      const nav = document.createElement("nav");
+      nav.id = "th-section-nav";
+      nav.setAttribute("aria-label", "Team Hub sections");
+      nav.innerHTML = links.join("");
+      // Insert before the outer row of the first card (not inside a two/three-column grid).
+      const firstCard = heads[0].closest(".card") || heads[0];
+      const row = firstCard.parentNode && firstCard.parentNode.closest ? firstCard.parentNode.closest(".two-col, .three-col") : null;
+      const first = row || firstCard;
+      if (first && first.parentNode) first.parentNode.insertBefore(nav, first);
+    }
+
     function renderHero(team, games) {
       const root = document.getElementById("team-hero");
       if (!team || !root) return;
@@ -990,23 +996,57 @@
       `;
     }
 
-    function renderSummary(games) {
+    // Season values of one team (ratings by possessions, R-MET-11; other metrics = game means).
+    function teamSeasonValues(rows) {
+      const r = aggregateRatings(rows);
+      return {
+        off: r.off, def: r.def, net: r.net,
+        pace: avg(rows.map(g => g.pace)),
+        efg: avg(rows.map(g => g.efg_pct_off)),
+        oefg: avg(rows.map(g => g.efg_pct_def)),
+        tov: avg(rows.map(g => g.tov_pct_off)),
+        orb: avg(rows.map(g => g.orb_pct_off)),
+        ftr: avg(rows.map(g => g.ftr_off)),
+      };
+    }
+    // League rank (1 = best; Pace: 1 = fastest) and league average (mean of the teams in this context).
+    function leagueContext(teamKey) {
+      const all = TEAMS.map(t => ({ key: t.team_key, v: teamSeasonValues(teamGames(t.team_key)) }))
+        .filter(t => teamGames(t.key).length > 0);
+      const out = {};
+      ["off","def","net","pace","efg","oefg","tov","orb","ftr"].forEach(k => {
+        const lowerBetter = k === "def" || k === "oefg" || k === "tov";
+        const vals = all.filter(t => t.v[k] !== null && Number.isFinite(t.v[k]));
+        const me = vals.find(t => t.key === teamKey);
+        const lg = vals.length ? vals.reduce((s, t) => s + t.v[k], 0) / vals.length : null;
+        const rank = me ? 1 + vals.filter(t => lowerBetter ? t.v[k] < me.v[k] : t.v[k] > me.v[k]).length : null;
+        out[k] = { rank, n: vals.length, lg };
+      });
+      return out;
+    }
+    function renderSummary(games, teamKey) {
       const root = document.getElementById("summary-grid");
       if (!root) return;
       const wins = games.filter(g => g.result === "W").length;
       const losses = games.filter(g => g.result === "L").length;
-      const seasonRatings = aggregateRatings(games);
+      const v = teamSeasonValues(games);
+      const ctx = leagueContext(teamKey);
+      const sub = (k, pct) => {
+        const c = ctx[k];
+        if (!c || c.rank === null) return "Season";
+        return "#" + c.rank + " of " + c.n + " · Lg " + (pct ? fmtPct(c.lg) : fmtNumber(c.lg));
+      };
       const metrics = [
         ["Record", `${wins}-${losses}`, "Season"],
-        ["OffRtg", fmtNumber(seasonRatings.off), "Season"],
-        ["DefRtg", fmtNumber(seasonRatings.def), "Season"],
-        ["NetRtg", fmtNumber(seasonRatings.net), "Season"],
-        ["Pace", fmtNumber(avg(games.map(g => g.pace))), "Season"],
-        ["eFG%", fmtPct(avg(games.map(g => g.efg_pct_off))), "Offense"],
-        ["Opp eFG%", fmtPct(avg(games.map(g => g.efg_pct_def))), "Defense"],
-        ["TOV%", fmtPct(avg(games.map(g => g.tov_pct_off))), "Offense"],
-        ["ORB%", fmtPct(avg(games.map(g => g.orb_pct_off))), "Offense"],
-        ["FTr", fmtPct(avg(games.map(g => g.ftr_off))), "Offense"],
+        ["OffRtg", fmtNumber(v.off), sub("off")],
+        ["DefRtg", fmtNumber(v.def), sub("def")],
+        ["NetRtg", fmtNumber(v.net), sub("net")],
+        ["Pace", fmtNumber(v.pace), sub("pace")],
+        ["eFG%", fmtPct(v.efg), sub("efg", true)],
+        ["Opp eFG%", fmtPct(v.oefg), sub("oefg", true)],
+        ["TOV%", fmtPct(v.tov), sub("tov", true)],
+        ["ORB%", fmtPct(v.orb), sub("orb", true)],
+        ["FTr", fmtPct(v.ftr), sub("ftr", true)],
       ];
       root.innerHTML = metrics.map(([label,value,sub]) => `
         <div class="metric-card">
@@ -1112,6 +1152,7 @@
     function renderLinks(team) {
       const root = document.getElementById("links-panel");
       if (!root || !team) return;
+      const otherPages = `<div class="link-group"><h4>Other pages</h4><div class="link-list"><a href="duo_wowy.html?team=${encodeURIComponent(team.team_key)}">Duo WOWY</a></div></div>`;
       const links = (team.links || []).filter(item => {
         const category = String(item.category || "");
         const kind = String(item.kind || "").toLowerCase();
@@ -1122,7 +1163,7 @@
       });
 
       if (!links.length) {
-        root.innerHTML = '<div class="empty">No linked reports found for this team yet.</div>';
+        root.innerHTML = '<div class="link-groups">' + otherPages + '</div>';
         return;
       }
 
@@ -1149,6 +1190,7 @@
         <div class="link-groups">
           ${buildGroup("HTML Reports", htmlLinks, false)}
           ${buildGroup("Excel Packs", excelLinks, true)}
+          ${otherPages}
         </div>
       `;
     }
@@ -1164,13 +1206,8 @@
       let series = [];
       let yLabel = "";
 
-      if (metricGroup === "score") {
-        series = [
-          { key: "score", label: "PointsFor", lineClass: "series-a", pointClass: "point-a", color: "#38bdf8", pct: false },
-          { key: "opp_score", label: "PointsAgainst", lineClass: "series-b", pointClass: "point-b", color: "#f59e0b", pct: false },
-        ];
-        yLabel = "Points";
-      } else if (metricGroup === "shooting") {
+      // Points for/against by game is shown in the Game Script (Recent Game Scripts).
+      if (metricGroup === "shooting") {
         series = [
           { key: "efg_pct_off", label: "eFG%", lineClass: "series-a", pointClass: "point-a", color: "#38bdf8", pct: true },
           { key: "efg_pct_def", label: "Opp eFG%", lineClass: "series-b", pointClass: "point-b", color: "#f59e0b", pct: true },
@@ -1388,17 +1425,37 @@
     function lxSplit(s) {
       return String(s || "").split(/\s*[|,;\/]\s*|\s+-\s+/).map(x => x.trim()).filter(Boolean);
     }
+    // Lineup groups: ratings = 100 x total points / total possessions (R-MET-11), not minute-weighted means.
+    // Possessions per lineup: from points and rating when the payload has points; otherwise pace x minutes / 40.
+    const LX_SMALL_SAMPLE_POSS = 100;
+    function lineupPossessions(l, side) {
+      const pts = Number(side === "off" ? l.points_for : l.points_against);
+      const rtg = Number(side === "off" ? l.off_rating : l.def_rating);
+      if (Number.isFinite(pts) && pts > 0 && Number.isFinite(rtg) && rtg > 0) return 100 * pts / rtg;
+      const pace = Number(l.pace), m = Number(l.minutes);
+      if (Number.isFinite(pace) && pace > 0 && Number.isFinite(m) && m > 0) return pace * m / 40;
+      return null;
+    }
     function lxAgg(rows) {
-      let min = 0, off = 0, def = 0, net = 0, wOff = 0, wDef = 0, wNet = 0;
+      let min = 0, minOff = 0, minDef = 0, pf = 0, pa = 0, po = 0, pd = 0, okOff = 0, okDef = 0, used = 0;
       rows.forEach(l => {
         const m = Number(l.minutes || 0);
         if (!(m > 0)) return;
+        used++;
         min += m;
-        if (l.off_rating != null) { off += l.off_rating * m; wOff += m; }
-        if (l.def_rating != null) { def += l.def_rating * m; wDef += m; }
-        if (l.net_rating != null) { net += l.net_rating * m; wNet += m; }
+        const offPoss = lineupPossessions(l, "off");
+        const defPoss = lineupPossessions(l, "def");
+        const offR = Number(l.off_rating), defR = Number(l.def_rating);
+        if (offPoss !== null && l.off_rating != null && Number.isFinite(offR)) { pf += offR * offPoss / 100; po += offPoss; okOff++; minOff += m; }
+        if (defPoss !== null && l.def_rating != null && Number.isFinite(defR)) { pa += defR * defPoss / 100; pd += defPoss; okDef++; minDef += m; }
       });
-      return { min, n: rows.length, off: wOff ? off / wOff : null, def: wDef ? def / wDef : null, net: wNet ? net / wNet : null };
+      // Short lineups often have no rating (0 possessions). Skip them, but only show a value
+      // when the lineups with a rating cover at least 90% of the minutes.
+      const enoughOff = min > 0 && minOff / min >= 0.9, enoughDef = min > 0 && minDef / min >= 0.9;
+      const off = okOff && enoughOff && po > 0 ? 100 * pf / po : null;
+      const def = okDef && enoughDef && pd > 0 ? 100 * pa / pd : null;
+      const poss = (po + pd) / 2;
+      return { min, n: rows.length, poss, small: poss < LX_SMALL_SAMPLE_POSS, off, def, net: off !== null && def !== null ? off - def : null };
     }
     function renderLineupExplorer(teamKey) {
       const root = document.getElementById("lineup-explorer");
@@ -1426,13 +1483,15 @@
       const a = lxAgg(match), b = lxAgg(rest);
       const card = (title, s, cls) => '<div class="metric-card"><div class="metric-label">' + escapeHtml(title) + '</div>' +
         '<div class="metric-value ' + (cls || "") + '">' + (s.net == null ? "—" : (s.net > 0 ? "+" : "") + fmtNumber(s.net)) + '</div>' +
-        '<div class="metric-sub">NetRtg · ' + fmtNumber(s.min) + ' min · ' + s.n + ' lineups<br>OffRtg ' + fmtNumber(s.off) + ' · DefRtg ' + fmtNumber(s.def) + '</div></div>';
+        '<div class="metric-sub">NetRtg · ' + fmtNumber(s.min) + ' min · ~' + Math.round(s.poss) + ' poss · ' + s.n + ' lineups<br>OffRtg ' + fmtNumber(s.off) + ' · DefRtg ' + fmtNumber(s.def) +
+        (s.n && s.small ? '<br><strong>Small sample</strong> (under ' + LX_SMALL_SAMPLE_POSS + ' possessions)' : '') + '</div></div>';
       let cards = card(label, a, a.net != null ? (a.net >= 0 ? "good" : "bad") : "");
       if (picked.length) {
         cards += card(restLabel, b, b.net != null ? (b.net >= 0 ? "good" : "bad") : "");
         const diff = (a.net != null && b.net != null) ? a.net - b.net : null;
         cards += '<div class="metric-card"><div class="metric-label">Difference</div><div class="metric-value ' + (diff == null ? "" : (diff >= 0 ? "good" : "bad")) + '">' +
-          (diff == null ? "—" : (diff > 0 ? "+" : "") + fmtNumber(diff)) + '</div><div class="metric-sub">NetRtg ' + escapeHtml(label.toLowerCase()) + ' vs ' + escapeHtml(restLabel.toLowerCase()) + '</div></div>';
+          (diff == null ? "—" : (diff > 0 ? "+" : "") + fmtNumber(diff)) + '</div><div class="metric-sub">NetRtg ' + escapeHtml(label.toLowerCase()) + ' vs ' + escapeHtml(restLabel.toLowerCase()) +
+          ((a.small || b.small) && diff != null ? '<br><strong>Read with caution:</strong> small sample on one side' : '') + '</div></div>';
       }
       const minMinutes = currentLineupsMinMinutes();
       const shown = match.filter(l => Number(l.minutes || 0) >= minMinutes).sort((x, y) => Number(y.minutes || 0) - Number(x.minutes || 0)).slice(0, 15);
@@ -1446,7 +1505,7 @@
         '</div><div class="opp-sub">Pick one or more players (minutes played in lineup data).</div></div>' +
         '<div class="lx-chips">' + chips + '</div>' +
         '<div class="summary-grid lx-cards">' + cards + '</div>' +
-        '<div class="opp-sub" style="margin:10px 0 6px">Ratings are minute-weighted across lineups. Table shows up to 15 matching lineups with at least ' + fmtNumber(minMinutes) + ' minutes (Lineups Min Minutes filter).</div>' +
+        '<div class="opp-sub" style="margin:10px 0 6px">Ratings use total points and possessions of the matching lineups (not an average of lineup ratings); under ' + LX_SMALL_SAMPLE_POSS + ' possessions is flagged as a small sample. Table shows up to 15 matching lineups with at least ' + fmtNumber(minMinutes) + ' minutes (Lineups Min Minutes filter).</div>' +
         '<div class="table-wrap" id="lineup-explorer-table">' + buildLineupsTable(shown) + '</div>';
       root.querySelectorAll("[data-lx]").forEach(btn => btn.addEventListener("click", () => {
         const n = btn.getAttribute("data-lx");
@@ -1512,8 +1571,7 @@
           sampleNote.style.display = "none";
         }
       }
-      renderSummary(games);
-      renderIdentity(team, games, players, lineups);
+      renderSummary(games, team.team_key);
       renderWatch(team.team_key, games, players, lineups);
       renderPriorityNotes(team.team_key);
       renderTrendingPlayers(team.team_key);
@@ -1576,6 +1634,7 @@
     document.getElementById("trend-metric").addEventListener("change", refresh);
     document.getElementById("lineups-min-minutes").addEventListener("input", refresh);
     refresh();
+    buildSectionNav();
   </script>
 </body>
 </html>
