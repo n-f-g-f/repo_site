@@ -1,0 +1,19 @@
+# PBA — plan end reminders (separate Worker; the site in repo_site is not affected).
+name = "pba-plan-reminders"
+main = "src/index.js"
+compatibility_date = "2024-11-01"
+
+# Every day at 08:00 UTC (08:00 in Portugal in winter, 09:00 in summer).
+[triggers]
+crons = ["0 8 * * *"]
+
+# Same D1 as the site. Copy database_id from C:\Betclic\repo_site\wrangler.toml.
+[[d1_databases]]
+binding = "AUTH_DB"
+database_name = "pba_auth"
+database_id = "7ad3d9b0-0652-4f7b-8661-70a3950c40d7"
+
+# Secrets (set once with: npx --yes wrangler secret put <NAME>):
+#   RESEND_API_KEY            same value as the site
+#   ADMIN_NOTIFICATION_EMAIL  same value as the site (summary + reply-to for customers)
+#   RUN_TOKEN                 any long random text, used only for the manual check URL
