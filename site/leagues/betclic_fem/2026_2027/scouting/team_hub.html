@@ -135,6 +135,13 @@
     .role-cluster-item { display:flex; justify-content:space-between; gap:12px; align-items:center; font-size:13px; }
     .role-cluster-item a { color:var(--accent); text-decoration:none; font-weight:700; }
     .role-cluster-item a:hover { text-decoration:underline; }
+    .role-cluster-sec { margin-left:8px; color:var(--muted); font-size:11px; font-weight:600; }
+    .role-cluster-more { margin-top:8px; color:var(--muted); font-size:12px; }
+    .role-cluster-other { margin-top:12px; font-size:13px; line-height:1.6; color:var(--muted); }
+    .role-cluster-other-label { font-weight:700; color:inherit; margin-right:4px; }
+    .role-cluster-other a { color:var(--accent); text-decoration:none; font-weight:700; }
+    .role-cluster-other a:hover { text-decoration:underline; }
+    .role-cluster-note { margin-top:10px; color:var(--muted); font-size:11px; }
     .role-chip { display:inline-flex; align-items:center; padding:4px 8px; border-radius:999px; font-size:11px; font-weight:700; }
     .role-chip.guard { background:rgba(56,189,248,0.18); color:#bae6fd; }
     .role-chip.wing { background:rgba(168,85,247,0.18); color:#e9d5ff; }
@@ -149,7 +156,7 @@
       .summary-grid { grid-template-columns:1fr; }
     }
   </style>
-<style>.pba-context-header{position:relative;z-index:20;background:#ffffff;border-bottom:1px solid rgba(15,23,42,.08);box-shadow:0 1px 2px rgba(15,23,42,.04);}.pba-context-inner{max-width:1380px;margin:0 auto;padding:14px 20px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;}.pba-context-brand{display:flex;align-items:center;gap:14px;min-width:0;}.pba-context-brand-mark{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#0f172a 0%,#1d4ed8 100%);color:#fff;font-size:13px;font-weight:800;letter-spacing:.04em;text-decoration:none;}.pba-context-brand-copy{min-width:0;}.pba-context-brand-name{font-size:15px;font-weight:800;color:#0f172a;line-height:1.1;}.pba-context-brand-sub{font-size:12px;color:#64748b;line-height:1.35;margin-top:2px;}.pba-context-nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}.pba-context-nav-link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:#0f172a;background:#fff;border:1px solid rgba(148,163,184,.32);border-radius:999px;padding:9px 13px;font-size:13px;font-weight:700;line-height:1;}.pba-context-nav-link:hover{background:#eff6ff;border-color:#93c5fd;}.pba-context-nav-link-active{background:#0f172a;color:#fff;border-color:#0f172a;}.pba-context-nav-link-active:hover{background:#111827;border-color:#111827;}.pba-context-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;font-size:12px;font-weight:700;}.pba-search{position:relative;flex:1 1 240px;max-width:360px;}.pba-search input{width:100%;box-sizing:border-box;border:1px solid rgba(148,163,184,.45);border-radius:999px;padding:9px 14px;font-size:13px;color:#0f172a;background:#f8fafc;outline:none;}.pba-search input:focus{border-color:#93c5fd;background:#fff;box-shadow:0 0 0 3px rgba(147,197,253,.35);}.pba-search-results{display:none;position:absolute;top:calc(100% + 6px);left:0;right:0;min-width:300px;max-height:420px;overflow:auto;background:#fff;border:1px solid #e2e8f0;border-radius:14px;box-shadow:0 12px 30px rgba(15,23,42,.18);z-index:60;padding:6px;}.pba-search-item{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;text-decoration:none;color:#0f172a;}.pba-search-item:hover,.pba-search-item-first{background:#eff6ff;}.pba-search-type{flex:0 0 auto;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;border-radius:999px;padding:3px 7px;}.pba-search-type-player{background:#e0f2fe;color:#0369a1;}.pba-search-type-team{background:#ede9fe;color:#6d28d9;}.pba-search-text{display:flex;flex-direction:column;min-width:0;}.pba-search-name{font-size:14px;font-weight:700;}.pba-search-meta{font-size:12px;color:#64748b;}.pba-search-empty{padding:10px;font-size:13px;color:#64748b;}.pba-myteam{display:flex;gap:6px;align-items:center;flex-wrap:wrap;}.pba-myteam-link{display:inline-flex;align-items:center;text-decoration:none;background:#fef3c7;border:1px solid #fcd34d;color:#92400e;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:800;}.pba-myteam-link:hover{background:#fde68a;}.pba-myteam-sub{font-size:12px;font-weight:700;color:#1d4ed8;text-decoration:none;}.pba-myteam-sub:hover{text-decoration:underline;}.pba-myteam-btn{border:1px solid #cbd5e1;background:#fff;color:#0f172a;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer;}.pba-myteam-btn:hover{border-color:#f59e0b;background:#fffbeb;}.pba-follow-menu{position:relative;}.pba-follow-menu summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;background:#fff;border:1px solid #fcd34d;color:#92400e;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:800;}.pba-follow-menu summary::-webkit-details-marker{display:none;}.pba-follow-list{position:absolute;top:calc(100% + 6px);left:0;min-width:240px;max-height:360px;overflow:auto;background:#fff;border:1px solid #e2e8f0;border-radius:14px;box-shadow:0 12px 30px rgba(15,23,42,.18);z-index:70;padding:6px;}.pba-follow-list a,.pba-follow-list div{display:block;padding:8px 10px;border-radius:10px;text-decoration:none;color:#0f172a;font-size:13px;font-weight:700;}.pba-follow-list a:hover{background:#eff6ff;}.pba-follow-list span{color:#64748b;font-weight:600;margin-left:6px;}.pba-follow-list .pba-follow-manage{color:#1d4ed8;border-top:1px solid #e2e8f0;border-radius:0;margin-top:4px;}.pba-context-freshness{max-width:1380px;margin:0 auto;padding:0 20px 10px;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#475569;}.pba-context-freshness-dot{width:8px;height:8px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,.15);flex:0 0 auto;}@media (max-width:760px){.pba-context-inner{padding:12px 16px;}.pba-context-nav{gap:8px;}.pba-context-freshness{padding:0 16px 10px;}}</style><script src="/pba-glossary.js" defer></script><link rel="stylesheet" href="/pba-mobile.css"><script src="/pba-mobile.js" defer></script></head>
+<script id="pba-archetypes">window.PBA_ARCHETYPES={"order":[{"k":"Primary Creator","d":"Creates for self and for others: USG% and AST% both in the top 25% of the league (≥ P75)."},{"k":"Scorer","d":"High-volume finisher: USG% ≥ P75 with AST% below P75."},{"k":"Playmaker","d":"Organizer who creates for others without a big shot load: AST% ≥ P75 with USG% below P75."},{"k":"Shooter","d":"Perimeter specialist with volume and accuracy: 3P% ≥ P60 and 3PA per game ≥ P60."},{"k":"Rim Protector","d":"Shot-blocking interior defender: BLK% ≥ P75 and DRB% ≥ P60."},{"k":"Rebounder","d":"Effort rebounder on either glass: ORB% ≥ P75 or DRB% ≥ P75."},{"k":"Perimeter Disruptor","d":"Disrupts passing lanes: STL% ≥ P75."},{"k":"Role Player","d":"Complementary player: none of the archetype thresholds reached."},{"k":"Unclassified","d":"Below the minutes/games threshold of the league percentiles (≥ 10 MPG and ≥ 5 games), so no archetype is assigned."}],"unclassified_label":"Unclassified (small sample)","players":{"BCB|BCB_R._TAYLOR":["Primary Creator","Rebounder"],"BCB|BCB_V._SENGO":["Rebounder",""],"BCB|BCB_S._HARRIS":["Shooter","Rebounder"],"BCB|BCB_M._RODRIGUES":["Primary Creator","Rebounder"],"BCB|BCB_T._PAIXAO":["Playmaker","Shooter"],"BCB|BCB_M._TEIXEIRA":["Role Player",""],"BCB|BCB_A._BOMPASTOR":["Role Player",""],"BCB|BCB_C._FERREIRA":["Unclassified",""],"BCB|BCB_I._LAMEIRA":["Unclassified",""],"BCB|BCB_F._TEIXEIRA":["Unclassified",""],"BCB|BCB_C._REIS":["Unclassified",""],"BCB|BCB_I._BARROS":["Unclassified",""],"BCB|BCB_A._DURAES":["Unclassified",""],"CAB|CAB_M._WEINERT":["Scorer","Shooter"],"CAB|CAB_M._IVANOVIC":["Scorer","Shooter"],"CAB|CAB_R._HENRIQUES":["Scorer","Shooter"],"CAB|CAB_M._GONCALVES":["Playmaker","Perimeter Disruptor"],"CAB|CAB_P._OKO_OBOH":["Rim Protector","Rebounder"],"CAB|CAB_C._BERNARDECO":["Playmaker","Shooter"],"CAB|CAB_H._JOAQUIM":["Role Player",""],"CAB|CAB_I._FERREIRA":["Perimeter Disruptor",""],"CAB|CAB_C._GONCALVES":["Unclassified",""],"CAB|CAB_C._OLIVEIRA":["Unclassified",""],"CAB|CAB_C._PIRES":["Unclassified",""],"CAB|CAB_I._SERRAO":["Unclassified",""],"CAB|CAB_A._CARDOSO":["Unclassified",""],"CAB|CAB_A._VIVEIROS":["Unclassified",""],"CAB|CAB_M._CARDOSO":["Unclassified",""],"EFF|EFF_C._FREITAS":["Playmaker",""],"EFF|EFF_A._HAGER":["Shooter",""],"EFF|EFF_K._GARDNER":["Playmaker","Shooter"],"EFF|EFF_M._LOPES":["Scorer","Shooter"],"EFF|EFF_B._SHOUP_HILL":["Rim Protector","Rebounder"],"EFF|EFF_A._MARTINS":["Role Player",""],"EFF|EFF_A._CLEMONS":["Scorer",""],"EFF|EFF_M._AVILA":["Role Player",""],"EFF|EFF_L._SILVA":["Perimeter Disruptor",""],"EFF|EFF_I._FREITAS":["Unclassified",""],"EFF|EFF_C._MARQUES":["Unclassified",""],"EFF|EFF_N._SA":["Unclassified",""],"EFF|EFF_A._ABREU":["Unclassified",""],"EFF|EFF_B._SOUSA":["Unclassified",""],"EFF|EFF_M._CASTRO":["Unclassified",""],"UNI|UNI_C._THOMPSON":["Scorer",""],"UNI|UNI_M._PEREIRA":["Primary Creator","Rim Protector"],"UNI|UNI_A._AFONSO":["Shooter","Rebounder"],"UNI|UNI_M._CARVALHO":["Role Player",""],"UNI|UNI_A._STOJANOVSKA":["Role Player",""],"UNI|UNI_A._SILVA":["Playmaker",""],"UNI|UNI_R._RODRIGUES":["Role Player",""],"UNI|UNI_S._FERREIRA":["Perimeter Disruptor",""],"UNI|UNI_C._ALMEIDA":["Scorer",""],"UNI|UNI_I._BOTELHO":["Unclassified",""],"UNI|UNI_I._PIMENTEL":["Unclassified",""],"UNI|UNI_J._MEDEIROS":["Unclassified",""],"UNI|UNI_S._COUTINHO":["Unclassified",""],"ESG|ESG_G._RAIMUNDO":["Primary Creator","Shooter"],"ESG|ESG_D._BROWN":["Shooter",""],"ESG|ESG_L._RODRIGUES":["Scorer","Rim Protector"],"ESG|ESG_A._MARQUES":["Scorer",""],"ESG|ESG_B._SOUZA":["Playmaker","Rebounder"],"ESG|ESG_M._ANDORINHO":["Role Player",""],"ESG|ESG_N._WORNER":["Role Player",""],"ESG|ESG_J._SILVA":["Role Player",""],"ESG|ESG_D._FERREIRA":["Unclassified",""],"ESG|ESG_H._DJALO":["Unclassified",""],"ESG|ESG_S._MARQUES":["Unclassified",""],"ESG|ESG_B._GONCALVES":["Unclassified",""],"ESG|ESG_F._MORAIS":["Unclassified",""],"ESG|ESG_M._BENTO":["Unclassified",""],"ESG|ESG_M._SOARES":["Unclassified",""],"ESA|ESA_S._NEVERSON":["Scorer","Rim Protector"],"ESA|ESA_M._ROSEIRO":["Playmaker","Shooter"],"ESA|ESA_C._GONCALVES":["Primary Creator","Rim Protector"],"ESA|ESA_I._PEREZ":["Rim Protector","Rebounder"],"ESA|ESA_I._CAPELA":["Role Player",""],"ESA|ESA_S._OLSEN":["Role Player",""],"ESA|ESA_L._VIEIRA":["Role Player",""],"ESA|ESA_T._CABRITA":["Unclassified",""],"ESA|ESA_M._QUETA":["Unclassified",""],"ESA|ESA_M._COSTA":["Unclassified",""],"ESA|ESA_D._RAMOS":["Unclassified",""],"ESA|ESA_F._FREITAS":["Unclassified",""],"ESA|ESA_S._CABRITA":["Unclassified",""],"ESA|ESA_L._CASINHA":["Unclassified",""],"ESA|ESA_N._QUARESMA":["Unclassified",""],"ESA|ESA_B._MONTEIRO":["Unclassified",""],"ANR|ANR_T._LANGAN":["Primary Creator","Rebounder"],"ANR|ANR_J._LONG":["Scorer","Shooter"],"ANR|ANR_F._JAITEH":["Scorer","Rim Protector"],"ANR|ANR_C._BOIKO":["Rebounder",""],"ANR|ANR_L._SANTOS":["Rim Protector","Rebounder"],"ANR|ANR_C._MOREIRA":["Role Player",""],"ANR|ANR_R._PECHINCHA":["Role Player",""],"ANR|ANR_C._NEVES":["Playmaker","Perimeter Disruptor"],"ANR|ANR_L._MATOLA":["Unclassified",""],"ANR|ANR_J._BARBARA":["Unclassified",""],"ANR|ANR_M._MONTEIRO":["Unclassified",""],"ANR|ANR_M._MARGALHA":["Unclassified",""],"ANR|ANR_M._PORTO":["Unclassified",""],"QUI|QUI_J._VAZ":["Scorer","Shooter"],"QUI|QUI_A._DIZEKO":["Playmaker","Shooter"],"QUI|QUI_M._SCHLEUSNER":["Rim Protector","Rebounder"],"QUI|QUI_K._COULIBALY":["Scorer","Rim Protector"],"QUI|QUI_L._PAISANA":["Playmaker","Rebounder"],"QUI|QUI_C._SUMBANE":["Perimeter Disruptor",""],"QUI|QUI_L._ANUNCIACAO":["Role Player",""],"QUI|QUI_C._COSTA":["Role Player",""],"QUI|QUI_S._ALBUQUERQUE":["Role Player",""],"QUI|QUI_F._THIAO":["Unclassified",""],"QUI|QUI_R._CHAINHO":["Unclassified",""],"QUI|QUI_F._MARTINHO":["Unclassified",""],"QUI|QUI_I._SOUSA":["Unclassified",""],"SCC|SCC_T._REYNOLDS":["Scorer","Rebounder"],"SCC|SCC_A._STATON":["Scorer","Rim Protector"],"SCC|SCC_Z._CARTER":["Rebounder",""],"SCC|SCC_M._PEREIRA":["Role Player",""],"SCC|SCC_E._SILVA":["Role Player",""],"SCC|SCC_I._SANTOS":["Unclassified",""],"SCC|SCC_L._GOLDING":["Unclassified",""],"SCC|SCC_A._CRISTOVAO":["Role Player",""],"SCC|SCC_I._AZEVEDO":["Unclassified",""],"SCC|SCC_M._SILVA":["Unclassified",""],"SCC|SCC_L._OROSZ":["Role Player",""],"SCC|SCC_D._BAPTISTA":["Role Player",""],"SCC|SCC_R._REIS":["Unclassified",""],"SCC|SCC_R._CRISTOVAO":["Unclassified",""],"SCC|SCC_M._MORIM":["Unclassified",""],"SLB|SLB_S._NUNN":["Scorer","Rim Protector"],"SLB|SLB_S._POLLEROS":["Rebounder",""],"SLB|SLB_M._MEDINA":["Shooter","Rim Protector"],"SLB|SLB_M._UMABANO":["Shooter",""],"SLB|SLB_M._MARTINS":["Playmaker","Perimeter Disruptor"],"SLB|SLB_J._FILIPE":["Shooter","Rebounder"],"SLB|SLB_M._NETO":["Playmaker",""],"SLB|SLB_S._BIASU":["Playmaker",""],"SLB|SLB_I._FAUSTINO":["Playmaker",""],"SLB|SLB_M._FERNANDES":["Unclassified",""],"SLB|SLB_J._SOEIRO":["Playmaker","Perimeter Disruptor"],"SLB|SLB_A._BARRETO":["Role Player",""],"SLB|SLB_M._PALMA":["Unclassified",""],"SLB|SLB_I._DIAS":["Unclassified",""],"ADS|ADS_M._SMITH":["Scorer","Shooter"],"ADS|ADS_A._BLAUENFELDT":["Perimeter Disruptor",""],"ADS|ADS_J._SOUZA":["Scorer","Rebounder"],"ADS|ADS_H._IDOWU":["Rim Protector","Rebounder"],"ADS|ADS_J._ARIEIRO":["Role Player",""],"ADS|ADS_C._ANACLETO":["Playmaker",""],"ADS|ADS_L._VARELA":["Unclassified",""],"ADS|ADS_B._RESSURREICAO":["Role Player",""],"ADS|ADS_A._CAVADAS":["Role Player",""],"ADS|ADS_M._LEITAO":["Unclassified",""],"ADS|ADS_M._COSTA":["Unclassified",""],"ADS|ADS_V._TOSTE":["Unclassified",""],"ADS|ADS_E._TURRUBIATES":["Unclassified",""],"SCP|SCP_D._ROUSE":["Scorer","Rim Protector"],"SCP|SCP_I._RAMOS":["Playmaker",""],"SCP|SCP_S._COSTA":["Playmaker","Shooter"],"SCP|SCP_S._RIJAL":["Rim Protector","Rebounder"],"SCP|SCP_L._SERRANHO":["Playmaker","Perimeter Disruptor"],"SCP|SCP_E._FERREIRA":["Rebounder",""],"SCP|SCP_G._ELLIOTT":["Rim Protector","Rebounder"],"SCP|SCP_A._VICENTE":["Role Player",""],"SCP|SCP_M._COSTA":["Unclassified",""],"SCP|SCP_A._URBANO":["Perimeter Disruptor",""],"SCP|SCP_M._LOPES":["Unclassified",""],"SCP|SCP_E._DUARTE":["Unclassified",""],"SCP|SCP_C._GONCALVES":["Unclassified",""],"SCP|SCP_I._COELHO":["Unclassified",""],"SCP|SCP_B._GARCIA":["Unclassified",""]}};</script><style>.pba-context-header{position:relative;z-index:20;background:#ffffff;border-bottom:1px solid rgba(15,23,42,.08);box-shadow:0 1px 2px rgba(15,23,42,.04);}.pba-context-inner{max-width:1380px;margin:0 auto;padding:14px 20px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;}.pba-context-brand{display:flex;align-items:center;gap:14px;min-width:0;}.pba-context-brand-mark{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#0f172a 0%,#1d4ed8 100%);color:#fff;font-size:13px;font-weight:800;letter-spacing:.04em;text-decoration:none;}.pba-context-brand-copy{min-width:0;}.pba-context-brand-name{font-size:15px;font-weight:800;color:#0f172a;line-height:1.1;}.pba-context-brand-sub{font-size:12px;color:#64748b;line-height:1.35;margin-top:2px;}.pba-context-nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}.pba-context-nav-link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:#0f172a;background:#fff;border:1px solid rgba(148,163,184,.32);border-radius:999px;padding:9px 13px;font-size:13px;font-weight:700;line-height:1;}.pba-context-nav-link:hover{background:#eff6ff;border-color:#93c5fd;}.pba-context-nav-link-active{background:#0f172a;color:#fff;border-color:#0f172a;}.pba-context-nav-link-active:hover{background:#111827;border-color:#111827;}.pba-context-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;font-size:12px;font-weight:700;}.pba-search{position:relative;flex:1 1 240px;max-width:360px;}.pba-search input{width:100%;box-sizing:border-box;border:1px solid rgba(148,163,184,.45);border-radius:999px;padding:9px 14px;font-size:13px;color:#0f172a;background:#f8fafc;outline:none;}.pba-search input:focus{border-color:#93c5fd;background:#fff;box-shadow:0 0 0 3px rgba(147,197,253,.35);}.pba-search-results{display:none;position:absolute;top:calc(100% + 6px);left:0;right:0;min-width:300px;max-height:420px;overflow:auto;background:#fff;border:1px solid #e2e8f0;border-radius:14px;box-shadow:0 12px 30px rgba(15,23,42,.18);z-index:60;padding:6px;}.pba-search-item{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;text-decoration:none;color:#0f172a;}.pba-search-item:hover,.pba-search-item-first{background:#eff6ff;}.pba-search-type{flex:0 0 auto;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;border-radius:999px;padding:3px 7px;}.pba-search-type-player{background:#e0f2fe;color:#0369a1;}.pba-search-type-team{background:#ede9fe;color:#6d28d9;}.pba-search-text{display:flex;flex-direction:column;min-width:0;}.pba-search-name{font-size:14px;font-weight:700;}.pba-search-meta{font-size:12px;color:#64748b;}.pba-search-empty{padding:10px;font-size:13px;color:#64748b;}.pba-myteam{display:flex;gap:6px;align-items:center;flex-wrap:wrap;}.pba-myteam-link{display:inline-flex;align-items:center;text-decoration:none;background:#fef3c7;border:1px solid #fcd34d;color:#92400e;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:800;}.pba-myteam-link:hover{background:#fde68a;}.pba-myteam-sub{font-size:12px;font-weight:700;color:#1d4ed8;text-decoration:none;}.pba-myteam-sub:hover{text-decoration:underline;}.pba-myteam-btn{border:1px solid #cbd5e1;background:#fff;color:#0f172a;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer;}.pba-myteam-btn:hover{border-color:#f59e0b;background:#fffbeb;}.pba-follow-menu{position:relative;}.pba-follow-menu summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;background:#fff;border:1px solid #fcd34d;color:#92400e;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:800;}.pba-follow-menu summary::-webkit-details-marker{display:none;}.pba-follow-list{position:absolute;top:calc(100% + 6px);left:0;min-width:240px;max-height:360px;overflow:auto;background:#fff;border:1px solid #e2e8f0;border-radius:14px;box-shadow:0 12px 30px rgba(15,23,42,.18);z-index:70;padding:6px;}.pba-follow-list a,.pba-follow-list div{display:block;padding:8px 10px;border-radius:10px;text-decoration:none;color:#0f172a;font-size:13px;font-weight:700;}.pba-follow-list a:hover{background:#eff6ff;}.pba-follow-list span{color:#64748b;font-weight:600;margin-left:6px;}.pba-follow-list .pba-follow-manage{color:#1d4ed8;border-top:1px solid #e2e8f0;border-radius:0;margin-top:4px;}.pba-context-freshness{max-width:1380px;margin:0 auto;padding:0 20px 10px;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#475569;}.pba-context-freshness-dot{width:8px;height:8px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,.15);flex:0 0 auto;}@media (max-width:760px){.pba-context-inner{padding:12px 16px;}.pba-context-nav{gap:8px;}.pba-context-freshness{padding:0 16px 10px;}}</style><script src="/pba-glossary.js" defer></script><link rel="stylesheet" href="/pba-mobile.css"><script src="/pba-mobile.js" defer></script></head>
 <body><header class="pba-context-header" data-pba-context-chrome="1"><div class="pba-context-inner"><div class="pba-context-brand"><a class="pba-context-brand-mark" href="../../../../index.html">PBA</a><div class="pba-context-brand-copy"><div class="pba-context-brand-name">Betclic_Fem </div><div class="pba-context-brand-sub">2026-2027 · Context overview</div></div></div><div class="pba-search" role="search"><input id="pba-search-input" type="search" placeholder="Search player or team…" autocomplete="off" aria-label="Search player or team"><div id="pba-search-results" class="pba-search-results"></div></div><script>
 (function () {
   var LEAGUES = [{"key": "betclic", "name": "Betclic"}, {"key": "betclic_fem", "name": "Betclic_Fem"}, {"key": "proliga", "name": "Proliga"}];
@@ -706,63 +713,41 @@
       return palette[bucket] || "#94a3b8";
     }
 
-    function clamp01(v) {
-      const n = Number(v);
-      if (!Number.isFinite(n)) return 0;
-      return Math.max(0, Math.min(1, n));
+    // ---- Player archetypes (R-MET-10) -------------------------------------
+    // One classification for the whole site: build_reports_site injects
+    // window.PBA_ARCHETYPES (same entries as Recruitment and the Player Hub
+    // badges) into this page. Key "<team_key>|<player_id>" -> [main, secondary].
+    const ARCH = (typeof window !== "undefined" && window.PBA_ARCHETYPES) || null;
+    const ARCH_OTHER = ["Role Player", "Unclassified"];
+
+    function playerArchetype(player) {
+      if (!ARCH || !ARCH.players) return null;
+      const v = ARCH.players[`${player.team_key}|${player.player_id}`];
+      return v ? { a: v[0] || "", a2: v[1] || "" } : null;
     }
 
-    function roleScoreCreator(player) {
-      const ast = player.ast_pct === null || player.ast_pct === undefined ? 0 : Number(player.ast_pct);
-      const usg = player.usg_pct === null || player.usg_pct === undefined ? 0 : Number(player.usg_pct);
-      return clamp01(ast * 2.6 + usg * 1.5);
+    function archetypeLabel(name) {
+      if (name === "Unclassified") return (ARCH && ARCH.unclassified_label) || "Unclassified (small sample)";
+      return name;
     }
 
-    function roleScoreImpact(player) {
-      const ts = player.ts_pct === null || player.ts_pct === undefined ? 0 : Number(player.ts_pct);
-      const swing = player.on_off_net_diff_per40 === null || player.on_off_net_diff_per40 === undefined ? 0 : Number(player.on_off_net_diff_per40);
-      return clamp01(((ts - 0.45) / 0.20) * 0.6 + ((swing + 8) / 20) * 0.4);
-    }
-
-    function playerRoleLabel(player) {
-      const ast = player.ast_pct === null || player.ast_pct === undefined ? 0 : Number(player.ast_pct);
-      const usg = player.usg_pct === null || player.usg_pct === undefined ? 0 : Number(player.usg_pct);
-      const ts = player.ts_pct === null || player.ts_pct === undefined ? 0 : Number(player.ts_pct);
-      const rpg = player.rpg === null || player.rpg === undefined ? 0 : Number(player.rpg);
-      const threeRate = player.season_three_rate === null || player.season_three_rate === undefined ? 0 : Number(player.season_three_rate);
-      const swing = player.on_off_net_diff_per40 === null || player.on_off_net_diff_per40 === undefined ? 0 : Number(player.on_off_net_diff_per40);
-      const posBucket = positionBucket(player.position);
-
-      if (ast >= 0.20 && usg >= 0.22) return "Primary Creator";
-      if (threeRate >= 0.38 && ts >= 0.52) return "Spacing Piece";
-      if ((rpg >= 5.5 && (posBucket === "big" || posBucket === "hybrid")) || (posBucket === "big" && usg < 0.22)) return "Rebound / Interior";
-      if (ts >= 0.56 && usg >= 0.18 && ast < 0.16) return "Finisher";
-      if (swing >= 4.0) return "Positive Swing";
-      return "Connector";
-    }
-
+    // Rotation players (>= 8 mpg, already sorted by minutes) grouped by main
+    // archetype, in the R-MET-10 priority order. Role Player, Unclassified and
+    // players without an entry go to one "other" line (names only).
     function buildRoleClusters(players) {
-      const clusters = [
-        { key: "Primary Creator", title: "Primary creators", copy: "Higher creation load from usage plus playmaking." },
-        { key: "Finisher", title: "Finishers", copy: "More about converting possessions than initiating them." },
-        { key: "Spacing Piece", title: "Spacing pieces", copy: "Players who stretch the floor through three-point tendency and acceptable efficiency." },
-        { key: "Rebound / Interior", title: "Rebound / interior presence", copy: "Bigger profiles and glass work around the interior." },
-        { key: "Positive Swing", title: "Positive swing", copy: "Players whose on/off profile gives the team a stronger push." },
-      ];
-
-      return clusters.map(cluster => {
-        let ranked = [...players]
-          .filter(p => playerRoleLabel(p) === cluster.key)
-          .sort((a, b) => {
-            if (cluster.key === "Primary Creator") return roleScoreCreator(b) - roleScoreCreator(a);
-            if (cluster.key === "Spacing Piece") return ((Number(b.season_three_rate || 0) + Number(b.ts_pct || 0)) - (Number(a.season_three_rate || 0) + Number(a.ts_pct || 0)));
-            if (cluster.key === "Rebound / Interior") return ((Number(b.rpg || 0) + Number(b.mpg || 0) * 0.1) - (Number(a.rpg || 0) + Number(a.mpg || 0) * 0.1));
-            if (cluster.key === "Positive Swing") return Number(b.on_off_net_diff_per40 || 0) - Number(a.on_off_net_diff_per40 || 0);
-            return roleScoreImpact(b) - roleScoreImpact(a);
-          })
-          .slice(0, 3);
-        return { ...cluster, players: ranked };
+      const order = (ARCH && Array.isArray(ARCH.order)) ? ARCH.order : [];
+      const byMain = new Map();
+      const other = [];
+      players.forEach(p => {
+        const arch = playerArchetype(p);
+        if (!arch || !arch.a || ARCH_OTHER.includes(arch.a)) { other.push(p); return; }
+        if (!byMain.has(arch.a)) byMain.set(arch.a, []);
+        byMain.get(arch.a).push(p);
       });
+      const clusters = order
+        .filter(o => byMain.has(o.k))
+        .map(o => ({ key: o.k, copy: o.d || "", players: byMain.get(o.k).slice(0, 3), total: byMain.get(o.k).length }));
+      return { clusters, other };
     }
 
     function renderRoleClusters(teamKey) {
@@ -775,25 +760,37 @@
         root.innerHTML = '<div class="empty">No player roles available.</div>';
         return;
       }
+      if (!ARCH) {
+        root.innerHTML = '<div class="empty">Player archetypes are added when the site is built.</div>';
+        return;
+      }
 
-      const clusters = buildRoleClusters(players);
-      root.innerHTML = `<div class="role-cluster-grid">${clusters.map(cluster => {
-        const listHtml = cluster.players.length
-          ? `<div class="role-cluster-list">${cluster.players.map(p => `
-              <div class="role-cluster-item">
-                <a href="${p.player_hub_href || '#'}">${escapeHtml(p.player_name)}</a>
-                <span class="role-chip ${positionBucket(p.position)}">${escapeHtml(p.position || "—")}</span>
-              </div>
-            `).join("")}</div>`
-          : `<div class="empty">No clear matches.</div>`;
+      const { clusters, other } = buildRoleClusters(players);
+      const cards = clusters.map(cluster => {
+        const more = cluster.total > cluster.players.length ? `<div class="role-cluster-more">+${cluster.total - cluster.players.length} more</div>` : "";
         return `
           <div class="role-cluster-card">
-            <div class="role-cluster-title">${escapeHtml(cluster.title)}</div>
+            <div class="role-cluster-title">${escapeHtml(cluster.key)}</div>
             <div class="role-cluster-copy">${escapeHtml(cluster.copy)}</div>
-            ${listHtml}
+            <div class="role-cluster-list">${cluster.players.map(p => {
+              const arch = playerArchetype(p);
+              const sec = arch && arch.a2 ? `<span class="role-cluster-sec">also ${escapeHtml(arch.a2)}</span>` : "";
+              return `
+              <div class="role-cluster-item">
+                <span><a href="${p.player_hub_href || '#'}">${escapeHtml(p.player_name)}</a>${sec}</span>
+                <span class="role-chip ${positionBucket(p.position)}">${escapeHtml(p.position || "—")}</span>
+              </div>`;
+            }).join("")}</div>
+            ${more}
           </div>
         `;
-      }).join("")}</div>`;
+      }).join("");
+      const otherHtml = other.length
+        ? `<div class="role-cluster-other"><span class="role-cluster-other-label">Other rotation players</span> ${other.map(p => `<a href="${p.player_hub_href || '#'}">${escapeHtml(p.player_name)}</a>`).join(", ")}</div>`
+        : "";
+      root.innerHTML = cards || otherHtml
+        ? `<div class="role-cluster-grid">${cards}</div>${otherHtml}<div class="role-cluster-note">Archetypes from league percentiles, as in Recruitment and the Player Hub. Rotation players (8+ MPG), by minutes.</div>`
+        : '<div class="empty">No player roles available.</div>';
     }
 
     function renderRoleMap(teamKey) {
@@ -908,7 +905,7 @@
           tooltip.style.opacity = "1";
           tooltip.style.left = (evt.clientX - box.left) + "px";
           tooltip.style.top = (evt.clientY - box.top) + "px";
-          tooltip.innerHTML = `<strong>${escapeHtml(player.player_name)}</strong><br>${escapeHtml(playerRoleLabel(player))} · ${escapeHtml(player.position || "—")}<br>USG ${fmtPct(player.usg_pct)} · AST ${fmtPct(player.ast_pct)}<br>TS ${fmtPct(player.ts_pct)} · On/Off ${fmtNumber(player.on_off_net_diff_per40)}`;
+          tooltip.innerHTML = `<strong>${escapeHtml(player.player_name)}</strong><br>${(() => { const a = playerArchetype(player); return a && a.a ? escapeHtml(archetypeLabel(a.a)) + " · " : ""; })()}${escapeHtml(player.position || "—")}<br>USG ${fmtPct(player.usg_pct)} · AST ${fmtPct(player.ast_pct)}<br>TS ${fmtPct(player.ts_pct)} · On/Off ${fmtNumber(player.on_off_net_diff_per40)}`;
         });
         dot.addEventListener("mousemove", (evt) => {
           const box = svg.getBoundingClientRect();
