@@ -135,6 +135,13 @@
     .role-cluster-item { display:flex; justify-content:space-between; gap:12px; align-items:center; font-size:13px; }
     .role-cluster-item a { color:var(--accent); text-decoration:none; font-weight:700; }
     .role-cluster-item a:hover { text-decoration:underline; }
+    .role-cluster-sec { margin-left:8px; color:var(--muted); font-size:11px; font-weight:600; }
+    .role-cluster-more { margin-top:8px; color:var(--muted); font-size:12px; }
+    .role-cluster-other { margin-top:12px; font-size:13px; line-height:1.6; color:var(--muted); }
+    .role-cluster-other-label { font-weight:700; color:inherit; margin-right:4px; }
+    .role-cluster-other a { color:var(--accent); text-decoration:none; font-weight:700; }
+    .role-cluster-other a:hover { text-decoration:underline; }
+    .role-cluster-note { margin-top:10px; color:var(--muted); font-size:11px; }
     .role-chip { display:inline-flex; align-items:center; padding:4px 8px; border-radius:999px; font-size:11px; font-weight:700; }
     .role-chip.guard { background:rgba(56,189,248,0.18); color:#bae6fd; }
     .role-chip.wing { background:rgba(168,85,247,0.18); color:#e9d5ff; }
@@ -561,63 +568,41 @@
       return palette[bucket] || "#94a3b8";
     }
 
-    function clamp01(v) {
-      const n = Number(v);
-      if (!Number.isFinite(n)) return 0;
-      return Math.max(0, Math.min(1, n));
+    // ---- Player archetypes (R-MET-10) -------------------------------------
+    // One classification for the whole site: build_reports_site injects
+    // window.PBA_ARCHETYPES (same entries as Recruitment and the Player Hub
+    // badges) into this page. Key "<team_key>|<player_id>" -> [main, secondary].
+    const ARCH = (typeof window !== "undefined" && window.PBA_ARCHETYPES) || null;
+    const ARCH_OTHER = ["Role Player", "Unclassified"];
+
+    function playerArchetype(player) {
+      if (!ARCH || !ARCH.players) return null;
+      const v = ARCH.players[`${player.team_key}|${player.player_id}`];
+      return v ? { a: v[0] || "", a2: v[1] || "" } : null;
     }
 
-    function roleScoreCreator(player) {
-      const ast = player.ast_pct === null || player.ast_pct === undefined ? 0 : Number(player.ast_pct);
-      const usg = player.usg_pct === null || player.usg_pct === undefined ? 0 : Number(player.usg_pct);
-      return clamp01(ast * 2.6 + usg * 1.5);
+    function archetypeLabel(name) {
+      if (name === "Unclassified") return (ARCH && ARCH.unclassified_label) || "Unclassified (small sample)";
+      return name;
     }
 
-    function roleScoreImpact(player) {
-      const ts = player.ts_pct === null || player.ts_pct === undefined ? 0 : Number(player.ts_pct);
-      const swing = player.on_off_net_diff_per40 === null || player.on_off_net_diff_per40 === undefined ? 0 : Number(player.on_off_net_diff_per40);
-      return clamp01(((ts - 0.45) / 0.20) * 0.6 + ((swing + 8) / 20) * 0.4);
-    }
-
-    function playerRoleLabel(player) {
-      const ast = player.ast_pct === null || player.ast_pct === undefined ? 0 : Number(player.ast_pct);
-      const usg = player.usg_pct === null || player.usg_pct === undefined ? 0 : Number(player.usg_pct);
-      const ts = player.ts_pct === null || player.ts_pct === undefined ? 0 : Number(player.ts_pct);
-      const rpg = player.rpg === null || player.rpg === undefined ? 0 : Number(player.rpg);
-      const threeRate = player.season_three_rate === null || player.season_three_rate === undefined ? 0 : Number(player.season_three_rate);
-      const swing = player.on_off_net_diff_per40 === null || player.on_off_net_diff_per40 === undefined ? 0 : Number(player.on_off_net_diff_per40);
-      const posBucket = positionBucket(player.position);
-
-      if (ast >= 0.20 && usg >= 0.22) return "Primary Creator";
-      if (threeRate >= 0.38 && ts >= 0.52) return "Spacing Piece";
-      if ((rpg >= 5.5 && (posBucket === "big" || posBucket === "hybrid")) || (posBucket === "big" && usg < 0.22)) return "Rebound / Interior";
-      if (ts >= 0.56 && usg >= 0.18 && ast < 0.16) return "Finisher";
-      if (swing >= 4.0) return "Positive Swing";
-      return "Connector";
-    }
-
+    // Rotation players (>= 8 mpg, already sorted by minutes) grouped by main
+    // archetype, in the R-MET-10 priority order. Role Player, Unclassified and
+    // players without an entry go to one "other" line (names only).
     function buildRoleClusters(players) {
-      const clusters = [
-        { key: "Primary Creator", title: "Primary creators", copy: "Higher creation load from usage plus playmaking." },
-        { key: "Finisher", title: "Finishers", copy: "More about converting possessions than initiating them." },
-        { key: "Spacing Piece", title: "Spacing pieces", copy: "Players who stretch the floor through three-point tendency and acceptable efficiency." },
-        { key: "Rebound / Interior", title: "Rebound / interior presence", copy: "Bigger profiles and glass work around the interior." },
-        { key: "Positive Swing", title: "Positive swing", copy: "Players whose on/off profile gives the team a stronger push." },
-      ];
-
-      return clusters.map(cluster => {
-        let ranked = [...players]
-          .filter(p => playerRoleLabel(p) === cluster.key)
-          .sort((a, b) => {
-            if (cluster.key === "Primary Creator") return roleScoreCreator(b) - roleScoreCreator(a);
-            if (cluster.key === "Spacing Piece") return ((Number(b.season_three_rate || 0) + Number(b.ts_pct || 0)) - (Number(a.season_three_rate || 0) + Number(a.ts_pct || 0)));
-            if (cluster.key === "Rebound / Interior") return ((Number(b.rpg || 0) + Number(b.mpg || 0) * 0.1) - (Number(a.rpg || 0) + Number(a.mpg || 0) * 0.1));
-            if (cluster.key === "Positive Swing") return Number(b.on_off_net_diff_per40 || 0) - Number(a.on_off_net_diff_per40 || 0);
-            return roleScoreImpact(b) - roleScoreImpact(a);
-          })
-          .slice(0, 3);
-        return { ...cluster, players: ranked };
+      const order = (ARCH && Array.isArray(ARCH.order)) ? ARCH.order : [];
+      const byMain = new Map();
+      const other = [];
+      players.forEach(p => {
+        const arch = playerArchetype(p);
+        if (!arch || !arch.a || ARCH_OTHER.includes(arch.a)) { other.push(p); return; }
+        if (!byMain.has(arch.a)) byMain.set(arch.a, []);
+        byMain.get(arch.a).push(p);
       });
+      const clusters = order
+        .filter(o => byMain.has(o.k))
+        .map(o => ({ key: o.k, copy: o.d || "", players: byMain.get(o.k).slice(0, 3), total: byMain.get(o.k).length }));
+      return { clusters, other };
     }
 
     function renderRoleClusters(teamKey) {
@@ -630,25 +615,37 @@
         root.innerHTML = '<div class="empty">No player roles available.</div>';
         return;
       }
+      if (!ARCH) {
+        root.innerHTML = '<div class="empty">Player archetypes are added when the site is built.</div>';
+        return;
+      }
 
-      const clusters = buildRoleClusters(players);
-      root.innerHTML = `<div class="role-cluster-grid">${clusters.map(cluster => {
-        const listHtml = cluster.players.length
-          ? `<div class="role-cluster-list">${cluster.players.map(p => `
-              <div class="role-cluster-item">
-                <a href="${p.player_hub_href || '#'}">${escapeHtml(p.player_name)}</a>
-                <span class="role-chip ${positionBucket(p.position)}">${escapeHtml(p.position || "—")}</span>
-              </div>
-            `).join("")}</div>`
-          : `<div class="empty">No clear matches.</div>`;
+      const { clusters, other } = buildRoleClusters(players);
+      const cards = clusters.map(cluster => {
+        const more = cluster.total > cluster.players.length ? `<div class="role-cluster-more">+${cluster.total - cluster.players.length} more</div>` : "";
         return `
           <div class="role-cluster-card">
-            <div class="role-cluster-title">${escapeHtml(cluster.title)}</div>
+            <div class="role-cluster-title">${escapeHtml(cluster.key)}</div>
             <div class="role-cluster-copy">${escapeHtml(cluster.copy)}</div>
-            ${listHtml}
+            <div class="role-cluster-list">${cluster.players.map(p => {
+              const arch = playerArchetype(p);
+              const sec = arch && arch.a2 ? `<span class="role-cluster-sec">also ${escapeHtml(arch.a2)}</span>` : "";
+              return `
+              <div class="role-cluster-item">
+                <span><a href="${p.player_hub_href || '#'}">${escapeHtml(p.player_name)}</a>${sec}</span>
+                <span class="role-chip ${positionBucket(p.position)}">${escapeHtml(p.position || "—")}</span>
+              </div>`;
+            }).join("")}</div>
+            ${more}
           </div>
         `;
-      }).join("")}</div>`;
+      }).join("");
+      const otherHtml = other.length
+        ? `<div class="role-cluster-other"><span class="role-cluster-other-label">Other rotation players</span> ${other.map(p => `<a href="${p.player_hub_href || '#'}">${escapeHtml(p.player_name)}</a>`).join(", ")}</div>`
+        : "";
+      root.innerHTML = cards || otherHtml
+        ? `<div class="role-cluster-grid">${cards}</div>${otherHtml}<div class="role-cluster-note">Archetypes from league percentiles, as in Recruitment and the Player Hub. Rotation players (8+ MPG), by minutes.</div>`
+        : '<div class="empty">No player roles available.</div>';
     }
 
     function renderRoleMap(teamKey) {
@@ -763,7 +760,7 @@
           tooltip.style.opacity = "1";
           tooltip.style.left = (evt.clientX - box.left) + "px";
           tooltip.style.top = (evt.clientY - box.top) + "px";
-          tooltip.innerHTML = `<strong>${escapeHtml(player.player_name)}</strong><br>${escapeHtml(playerRoleLabel(player))} · ${escapeHtml(player.position || "—")}<br>USG ${fmtPct(player.usg_pct)} · AST ${fmtPct(player.ast_pct)}<br>TS ${fmtPct(player.ts_pct)} · On/Off ${fmtNumber(player.on_off_net_diff_per40)}`;
+          tooltip.innerHTML = `<strong>${escapeHtml(player.player_name)}</strong><br>${(() => { const a = playerArchetype(player); return a && a.a ? escapeHtml(archetypeLabel(a.a)) + " · " : ""; })()}${escapeHtml(player.position || "—")}<br>USG ${fmtPct(player.usg_pct)} · AST ${fmtPct(player.ast_pct)}<br>TS ${fmtPct(player.ts_pct)} · On/Off ${fmtNumber(player.on_off_net_diff_per40)}`;
         });
         dot.addEventListener("mousemove", (evt) => {
           const box = svg.getBoundingClientRect();
