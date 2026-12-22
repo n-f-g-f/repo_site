@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
   <meta charset="utf-8">
   <title>Game Center</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -45,6 +45,9 @@
     .factor-row { display:grid; grid-template-columns:1fr auto 1fr; gap:10px; align-items:center; }
     .factor-side { font-size:18px; font-weight:700; }
     .factor-side.right { text-align:right; }
+    .factor-side.edge { color:var(--good); }
+    .factor-note { text-transform:none; letter-spacing:0; font-size:11px; color:var(--muted); font-weight:400; }
+    .quick-grid.auto { grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); }
     .factor-bar { position:relative; height:10px; background:#111827; border:1px solid var(--line); border-radius:999px; overflow:hidden; }
     .factor-fill.left { position:absolute; left:0; top:0; bottom:0; background:rgba(56,189,248,0.7); }
     .factor-fill.right { position:absolute; right:0; top:0; bottom:0; background:rgba(245,158,11,0.7); }
@@ -60,11 +63,6 @@
     .player-link:hover { text-decoration:underline; }
     .player-sub { font-size:11px; color:var(--muted); margin-top:2px; }
     .starter-pill { display:inline-flex; align-items:center; justify-content:center; min-width:22px; height:22px; border-radius:999px; background:#0b1220; border:1px solid var(--line); font-size:10px; font-weight:700; }
-    .leaders-grid { display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:10px; }
-    .leader-card { background:#0b1220; border:1px solid var(--line); border-radius:12px; padding:12px; }
-    .leader-label { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; margin-bottom:6px; }
-    .leader-player { font-size:14px; font-weight:700; }
-    .leader-value { font-size:13px; color:var(--muted); margin-top:4px; }
     .hero-actions { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:14px; }
     .hero-action { display:inline-flex; align-items:center; padding:8px 12px; border-radius:999px; background:#0b1220; border:1px solid var(--line); color:var(--text); text-decoration:none; font-size:12px; font-weight:700; }
     .hero-action:hover { border-color:var(--accent); color:var(--accent); }
@@ -116,7 +114,7 @@
       .pg-foot { margin-top:10px; color:#6b7280; font-size:9px; border-top:1px solid #e5e7eb; padding-top:4px; }
     }
     .sf-tip { display:none; position:absolute; pointer-events:none; background:rgba(15,23,42,0.96); border:1px solid var(--line); border-radius:10px; padding:8px 10px; font-size:12px; line-height:1.45; white-space:nowrap; z-index:5; }
-    @media (max-width: 1200px) { .summary-grid,.tables-grid,.leaders-grid,.metrics-grid,.factors-grid,.quick-grid,.performers-grid,.flow-grid { grid-template-columns:1fr; } .game-header { grid-template-columns:1fr; text-align:center; } .team-side,.team-side.right { align-items:center; text-align:center; } }
+    @media (max-width: 1200px) { .summary-grid,.tables-grid,.metrics-grid,.factors-grid,.quick-grid,.performers-grid,.flow-grid,.quick-grid.auto { grid-template-columns:1fr; } .game-header { grid-template-columns:1fr; text-align:center; } .team-side,.team-side.right { align-items:center; text-align:center; } }
   </style>
 <style>.pba-context-header{position:relative;z-index:20;background:#ffffff;border-bottom:1px solid rgba(15,23,42,.08);box-shadow:0 1px 2px rgba(15,23,42,.04);}.pba-context-inner{max-width:1380px;margin:0 auto;padding:14px 20px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;}.pba-context-brand{display:flex;align-items:center;gap:14px;min-width:0;}.pba-context-brand-mark{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#0f172a 0%,#1d4ed8 100%);color:#fff;font-size:13px;font-weight:800;letter-spacing:.04em;text-decoration:none;}.pba-context-brand-copy{min-width:0;}.pba-context-brand-name{font-size:15px;font-weight:800;color:#0f172a;line-height:1.1;}.pba-context-brand-sub{font-size:12px;color:#64748b;line-height:1.35;margin-top:2px;}.pba-context-nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}.pba-context-nav-link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:#0f172a;background:#fff;border:1px solid rgba(148,163,184,.32);border-radius:999px;padding:9px 13px;font-size:13px;font-weight:700;line-height:1;}.pba-context-nav-link:hover{background:#eff6ff;border-color:#93c5fd;}.pba-context-nav-link-active{background:#0f172a;color:#fff;border-color:#0f172a;}.pba-context-nav-link-active:hover{background:#111827;border-color:#111827;}.pba-context-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;font-size:12px;font-weight:700;}.pba-search{position:relative;flex:1 1 240px;max-width:360px;}.pba-search input{width:100%;box-sizing:border-box;border:1px solid rgba(148,163,184,.45);border-radius:999px;padding:9px 14px;font-size:13px;color:#0f172a;background:#f8fafc;outline:none;}.pba-search input:focus{border-color:#93c5fd;background:#fff;box-shadow:0 0 0 3px rgba(147,197,253,.35);}.pba-search-results{display:none;position:absolute;top:calc(100% + 6px);left:0;right:0;min-width:300px;max-height:420px;overflow:auto;background:#fff;border:1px solid #e2e8f0;border-radius:14px;box-shadow:0 12px 30px rgba(15,23,42,.18);z-index:60;padding:6px;}.pba-search-item{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;text-decoration:none;color:#0f172a;}.pba-search-item:hover,.pba-search-item-first{background:#eff6ff;}.pba-search-type{flex:0 0 auto;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;border-radius:999px;padding:3px 7px;}.pba-search-type-player{background:#e0f2fe;color:#0369a1;}.pba-search-type-team{background:#ede9fe;color:#6d28d9;}.pba-search-text{display:flex;flex-direction:column;min-width:0;}.pba-search-name{font-size:14px;font-weight:700;}.pba-search-meta{font-size:12px;color:#64748b;}.pba-search-empty{padding:10px;font-size:13px;color:#64748b;}.pba-myteam{display:flex;gap:6px;align-items:center;flex-wrap:wrap;}.pba-myteam-link{display:inline-flex;align-items:center;text-decoration:none;background:#fef3c7;border:1px solid #fcd34d;color:#92400e;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:800;}.pba-myteam-link:hover{background:#fde68a;}.pba-myteam-sub{font-size:12px;font-weight:700;color:#1d4ed8;text-decoration:none;}.pba-myteam-sub:hover{text-decoration:underline;}.pba-myteam-btn{border:1px solid #cbd5e1;background:#fff;color:#0f172a;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer;}.pba-myteam-btn:hover{border-color:#f59e0b;background:#fffbeb;}.pba-follow-menu{position:relative;}.pba-follow-menu summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;background:#fff;border:1px solid #fcd34d;color:#92400e;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:800;}.pba-follow-menu summary::-webkit-details-marker{display:none;}.pba-follow-list{position:absolute;top:calc(100% + 6px);left:0;min-width:240px;max-height:360px;overflow:auto;background:#fff;border:1px solid #e2e8f0;border-radius:14px;box-shadow:0 12px 30px rgba(15,23,42,.18);z-index:70;padding:6px;}.pba-follow-list a,.pba-follow-list div{display:block;padding:8px 10px;border-radius:10px;text-decoration:none;color:#0f172a;font-size:13px;font-weight:700;}.pba-follow-list a:hover{background:#eff6ff;}.pba-follow-list span{color:#64748b;font-weight:600;margin-left:6px;}.pba-follow-list .pba-follow-manage{color:#1d4ed8;border-top:1px solid #e2e8f0;border-radius:0;margin-top:4px;}.pba-context-freshness{max-width:1380px;margin:0 auto;padding:0 20px 10px;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#475569;}.pba-context-freshness-dot{width:8px;height:8px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,.15);flex:0 0 auto;}@media (max-width:760px){.pba-context-inner{padding:12px 16px;}.pba-context-nav{gap:8px;}.pba-context-freshness{padding:0 16px 10px;}}</style><script src="/pba-glossary.js" defer></script><link rel="stylesheet" href="/pba-mobile.css"><script src="/pba-mobile.js" defer></script></head>
 <body><header class="pba-context-header" data-pba-context-chrome="1"><div class="pba-context-inner"><div class="pba-context-brand"><a class="pba-context-brand-mark" href="../../../../index.html">PBA</a><div class="pba-context-brand-copy"><div class="pba-context-brand-name">Betclic Fem</div><div class="pba-context-brand-sub">2026-2027 · Context overview</div></div></div><div class="pba-search" role="search"><input id="pba-search-input" type="search" placeholder="Search player or team…" autocomplete="off" aria-label="Search player or team"><div id="pba-search-results" class="pba-search-results"></div></div><script>
@@ -267,7 +265,7 @@
 </script><nav class="pba-context-nav"><a class="pba-context-nav-link" href="../../../../index.html">PBA Home</a><a class="pba-context-nav-link" href="../../index.html">Betclic Fem</a><a class="pba-context-nav-link" href="../index.html">Overview</a><a class="pba-context-nav-link" href="../analytics/index.html">Analytics</a><a class="pba-context-nav-link pba-context-nav-link-active" href="../general/index.html">General</a><a class="pba-context-nav-link" href="../scouting/index.html">Scouting</a><a class="pba-context-nav-link" href="../scouting/next_opponent.html">Next Opponent</a><a class="pba-context-nav-link" href="../scouting/recruitment.html">Recruitment</a><a class="pba-context-nav-link" href="../glossary.html">Glossary</a></nav><div class="pba-context-pill">Betclic Fem · 2026-2027</div></div><div class="pba-context-freshness"><span class="pba-context-freshness-dot"></span>Data through 21 Dec 2026</div></header>
   <div class="wrap">
     <h1>Game Center</h1>
-    <div class="subtitle">Game boxscore plus editorial read, top performers, real lineup stretches and direct links into the strongest follow-up pages.</div>
+    <div class="subtitle">Boxscore, score flow, four factors and scoring runs of each game, compared with the season of both teams.</div>
 
     <div class="toolbar">
       <div class="control">
@@ -322,28 +320,25 @@
       </div>
 
       <div class="card">
-        <div class="section-head">Turning Points & Stretches</div>
+        <div class="section-head">Scoring Runs</div>
         <div class="section-body" id="game-flow"></div>
       </div>
 
       <div class="tables-grid" id="boxscore-tables"></div>
 
-      <div class="card">
-        <div class="section-head">Game Leaders</div>
-        <div class="section-body" id="game-leaders"></div>
-      </div>
     </div>
   </div>
   <div id="print-report"></div>
 
   <script>
-    const RAW_GAMES = [{"game_code":"2922848","phase":"REGULAR","round":1,"game_date":"2026-10-03","label":"Round 1 · 2026-10-03 · Clube União Sportiva vs CDEFF / CUF","teams":[{"team_key":"UNI","team_name":"Clube União Sportiva"},{"team_key":"EFF","team_name":"CDEFF / CUF"}]},{"game_code":"2922850","phase":"REGULAR","round":1,"game_date":"2026-10-03","label":"Round 1 · 2026-10-03 · GDRAR vs Sanjoanense HELIOTEXTIL","teams":[{"team_key":"ANR","team_name":"GDRAR"},{"team_key":"ADS","team_name":"Sanjoanense HELIOTEXTIL"}]},{"game_code":"2922853","phase":"REGULAR","round":1,"game_date":"2026-10-04","label":"Round 1 · 2026-10-04 · Esgueira Aveiro OLI vs SC Coimbrões","teams":[{"team_key":"ESG","team_name":"Esgueira Aveiro OLI"},{"team_key":"SCC","team_name":"SC Coimbrões"}]},{"game_code":"2922851","phase":"REGULAR","round":1,"game_date":"2026-10-04","label":"Round 1 · 2026-10-04 · Sporting Clube Portugal vs SL Benfica","teams":[{"team_key":"SCP","team_name":"Sporting Clube Portugal"},{"team_key":"SLB","team_name":"SL Benfica"}]},{"game_code":"2922849","phase":"REGULAR","round":1,"game_date":"2026-10-05","label":"Round 1 · 2026-10-05 · BC Barcelos vs CAB Madeira","teams":[{"team_key":"BCB","team_name":"BC Barcelos"},{"team_key":"CAB","team_name":"CAB Madeira"}]},{"game_code":"2922852","phase":"REGULAR","round":1,"game_date":"2026-10-05","label":"Round 1 · 2026-10-05 · GDESSA Barreiro vs Quinta dos Lombos","teams":[{"team_key":"ESA","team_name":"GDESSA Barreiro"},{"team_key":"QUI","team_name":"Quinta dos Lombos"}]},{"game_code":"2922854","phase":"REGULAR","round":2,"game_date":"2026-10-10","label":"Round 2 · 2026-10-10 · Clube União Sportiva vs CAB Madeira","teams":[{"team_key":"UNI","team_name":"Clube União Sportiva"},{"team_key":"CAB","team_name":"CAB Madeira"}]},{"game_code":"2922856","phase":"REGULAR","round":2,"game_date":"2026-10-10","label":"Round 2 · 2026-10-10 · GDRAR vs Sporting Clube Portugal","teams":[{"team_key":"ANR","team_name":"GDRAR"},{"team_key":"SCP","team_name":"Sporting Clube Portugal"}]},{"game_code":"2922857","phase":"REGULAR","round":2,"game_date":"2026-10-10","label":"Round 2 · 2026-10-10 · SL Benfica vs Sanjoanense HELIOTEXTIL","teams":[{"team_key":"SLB","team_name":"SL Benfica"},{"team_key":"ADS","team_name":"Sanjoanense HELIOTEXTIL"}]},{"game_code":"2922855","phase":"REGULAR","round":2,"game_date":"2026-10-11","label":"Round 2 · 2026-10-11 · BC Barcelos vs CDEFF / CUF","teams":[{"team_key":"BCB","team_name":"BC Barcelos"},{"team_key":"EFF","team_name":"CDEFF / CUF"}]},{"game_code":"2922859","phase":"REGULAR","round":2,"game_date":"2026-10-11","label":"Round 2 · 2026-10-11 · GDESSA Barreiro vs SC Coimbrões","teams":[{"team_key":"ESA","team_name":"GDESSA Barreiro"},{"team_key":"SCC","team_name":"SC Coimbrões"}]},{"game_code":"2922858","phase":"REGULAR","round":2,"game_date":"2026-10-11","label":"Round 2 · 2026-10-11 · Quinta dos Lombos vs Esgueira Aveiro OLI","teams":[{"team_key":"QUI","team_name":"Quinta dos Lombos"},{"team_key":"ESG","team_name":"Esgueira Aveiro OLI"}]},{"game_code":"2922861","phase":"REGULAR","round":3,"game_date":"2026-10-17","label":"Round 3 · 2026-10-17 · CAB Madeira vs SL Benfica","teams":[{"team_key":"CAB","team_name":"CAB Madeira"},{"team_key":"SLB","team_name":"SL Benfica"}]},{"game_code":"2922864","phase":"REGULAR","round":3,"game_date":"2026-10-17","label":"Round 3 · 2026-10-17 · Sanjoanense HELIOTEXTIL vs Quinta dos Lombos","teams":[{"team_key":"ADS","team_name":"Sanjoanense HELIOTEXTIL"},{"team_key":"QUI","team_name":"Quinta dos Lombos"}]},{"game_code":"2922865","phase":"REGULAR","round":3,"game_date":"2026-10-17","label":"Round 3 · 2026-10-17 · Sporting Clube Portugal vs SC Coimbrões","teams":[{"team_key":"SCP","team_name":"Sporting Clube Portugal"},{"team_key":"SCC","team_name":"SC Coimbrões"}]},{"game_code":"2922863","phase":"REGULAR","round":3,"game_date":"2026-10-18","label":"Round 3 · 2026-10-18 · Esgueira Aveiro OLI vs BC Barcelos","teams":[{"team_key":"ESG","team_name":"Esgueira Aveiro OLI"},{"team_key":"BCB","team_name":"BC Barcelos"}]},{"game_code":"2922862","phase":"REGULAR","round":3,"game_date":"2026-10-18","label":"Round 3 · 2026-10-18 · GDESSA Barreiro vs Clube União Sportiva","teams":[{"team_key":"ESA","team_name":"GDESSA Barreiro"},{"team_key":"UNI","team_name":"Clube União Sportiva"}]},{"game_code":"2922860","phase":"REGULAR","round":3,"game_date":"2026-10-24","label":"Round 3 · 2026-10-24 · CDEFF / CUF vs GDRAR","teams":[{"team_key":"EFF","team_name":"CDEFF / CUF"},{"team_key":"ANR","team_name":"GDRAR"}]},{"game_code":"2922866","phase":"REGULAR","round":4,"game_date":"2026-10-18","label":"Round 4 · 2026-10-18 · CDEFF / CUF vs SL Benfica","teams":[{"team_key":"EFF","team_name":"CDEFF / CUF"},{"team_key":"SLB","team_name":"SL Benfica"}]},{"game_code":"2922870","phase":"REGULAR","round":4,"game_date":"2026-10-24","label":"Round 4 · 2026-10-24 · Sanjoanense HELIOTEXTIL vs SC Coimbrões","teams":[{"team_key":"ADS","team_name":"Sanjoanense HELIOTEXTIL"},{"team_key":"SCC","team_name":"SC Coimbrões"}]},{"game_code":"2922868","phase":"REGULAR","round":4,"game_date":"2026-10-25","label":"Round 4 · 2026-10-25 · BC Barcelos vs GDESSA Barreiro","teams":[{"team_key":"BCB","team_name":"BC Barcelos"},{"team_key":"ESA","team_name":"GDESSA Barreiro"}]},{"game_code":"2922867","phase":"REGULAR","round":4,"game_date":"2026-10-25","label":"Round 4 · 2026-10-25 · CAB Madeira vs GDRAR","teams":[{"team_key":"CAB","team_name":"CAB Madeira"},{"team_key":"ANR","team_name":"GDRAR"}]},{"game_code":"2922869","phase":"REGULAR","round":4,"game_date":"2026-10-25","label":"Round 4 · 2026-10-25 · Clube União Sportiva vs Esgueira Aveiro OLI","teams":[{"team_key":"UNI","team_name":"Clube União Sportiva"},{"team_key":"ESG","team_name":"Esgueira Aveiro OLI"}]},{"game_code":"2922871","phase":"REGULAR","round":4,"game_date":"2026-10-25","label":"Round 4 · 2026-10-25 · Sporting Clube Portugal vs Quinta dos Lombos","teams":[{"team_key":"SCP","team_name":"Sporting Clube Portugal"},{"team_key":"QUI","team_name":"Quinta dos Lombos"}]},{"game_code":"2922876","phase":"REGULAR","round":5,"game_date":"2026-10-31","label":"Round 5 · 2026-10-31 · GDESSA Barreiro vs Sanjoanense HELIOTEXTIL","teams":[{"team_key":"ESA","team_name":"GDESSA Barreiro"},{"team_key":"ADS","team_name":"Sanjoanense HELIOTEXTIL"}]},{"game_code":"2922875","phase":"REGULAR","round":5,"game_date":"2026-10-31","label":"Round 5 · 2026-10-31 · SL Benfica vs BC Barcelos","teams":[{"team_key":"SLB","team_name":"SL Benfica"},{"team_key":"BCB","team_name":"BC Barcelos"}]},{"game_code":"2922877","phase":"REGULAR","round":5,"game_date":"2026-11-01","label":"Round 5 · 2026-11-01 · Esgueira Aveiro OLI vs Sporting Clube Portugal","teams":[{"team_key":"ESG","team_name":"Esgueira Aveiro OLI"},{"team_key":"SCP","team_name":"Sporting Clube Portugal"}]},{"game_code":"2922874","phase":"REGULAR","round":5,"game_date":"2026-11-01","label":"Round 5 · 2026-11-01 · GDRAR vs Clube União Sportiva","teams":[{"team_key":"ANR","team_name":"GDRAR"},{"team_key":"UNI","team_name":"Clube União Sportiva"}]},{"game_code":"2922872","phase":"REGULAR","round":5,"game_date":"2026-11-01","label":"Round 5 · 2026-11-01 · Quinta dos Lombos vs CDEFF / CUF","teams":[{"team_key":"QUI","team_name":"Quinta dos Lombos"},{"team_key":"EFF","team_name":"CDEFF / CUF"}]},{"game_code":"2922873","phase":"REGULAR","round":5,"game_date":"2026-11-01","label":"Round 5 · 2026-11-01 · SC Coimbrões vs CAB Madeira","teams":[{"team_key":"SCC","team_name":"SC Coimbrões"},{"team_key":"CAB","team_name":"CAB Madeira"}]},{"game_code":"2922880","phase":"REGULAR","round":6,"game_date":"2026-11-07","label":"Round 6 · 2026-11-07 · GDRAR vs BC Barcelos","teams":[{"team_key":"ANR","team_name":"GDRAR"},{"team_key":"BCB","team_name":"BC Barcelos"}]},{"game_code":"2922879","phase":"REGULAR","round":6,"game_date":"2026-11-07","label":"Round 6 · 2026-11-07 · SC Coimbrões vs CDEFF / CUF","teams":[{"team_key":"SCC","team_name":"SC Coimbrões"},{"team_key":"EFF","team_name":"CDEFF / CUF"}]},{"game_code":"2922881","phase":"REGULAR","round":6,"game_date":"2026-11-07","label":"Round 6 · 2026-11-07 · SL Benfica vs Clube União Sportiva","teams":[{"team_key":"SLB","team_name":"SL Benfica"},{"team_key":"UNI","team_name":"Clube União Sportiva"}]},{"game_code":"2922883","phase":"REGULAR","round":6,"game_date":"2026-11-07","label":"Round 6 · 2026-11-07 · Sanjoanense HELIOTEXTIL vs Esgueira Aveiro OLI","teams":[{"team_key":"ADS","team_name":"Sanjoanense HELIOTEXTIL"},{"team_key":"ESG","team_name":"Esgueira Aveiro OLI"}]},{"game_code":"2922882","phase":"REGULAR","round":6,"game_date":"2026-11-07","label":"Round 6 · 2026-11-07 · Sporting Clube Portugal vs GDESSA Barreiro","teams":[{"team_key":"SCP","team_name":"Sporting Clube Portugal"},{"team_key":"ESA","team_name":"GDESSA Barreiro"}]},{"game_code":"2922878","phase":"REGULAR","round":6,"game_date":"2026-12-08","label":"Round 6 · 2026-12-08 · Quinta dos Lombos vs CAB Madeira","teams":[{"team_key":"QUI","team_name":"Quinta dos Lombos"},{"team_key":"CAB","team_name":"CAB Madeira"}]},{"game_code":"2922884","phase":"REGULAR","round":7,"game_date":"2026-11-21","label":"Round 7 · 2026-11-21 · CDEFF / CUF vs Sanjoanense HELIOTEXTIL","teams":[{"team_key":"EFF","team_name":"CDEFF / CUF"},{"team_key":"ADS","team_name":"Sanjoanense HELIOTEXTIL"}]},{"game_code":"2922889","phase":"REGULAR","round":7,"game_date":"2026-11-21","label":"Round 7 · 2026-11-21 · Esgueira Aveiro OLI vs SL Benfica","teams":[{"team_key":"ESG","team_name":"Esgueira Aveiro OLI"},{"team_key":"SLB","team_name":"SL Benfica"}]},{"game_code":"2922887","phase":"REGULAR","round":7,"game_date":"2026-11-22","label":"Round 7 · 2026-11-22 · BC Barcelos vs SC Coimbrões","teams":[{"team_key":"BCB","team_name":"BC Barcelos"},{"team_key":"SCC","team_name":"SC Coimbrões"}]},{"game_code":"2922886","phase":"REGULAR","round":7,"game_date":"2026-11-22","label":"Round 7 · 2026-11-22 · Clube União Sportiva vs Quinta dos Lombos","teams":[{"team_key":"UNI","team_name":"Clube União Sportiva"},{"team_key":"QUI","team_name":"Quinta dos Lombos"}]},{"game_code":"2922888","phase":"REGULAR","round":7,"game_date":"2026-11-22","label":"Round 7 · 2026-11-22 · GDESSA Barreiro vs GDRAR","teams":[{"team_key":"ESA","team_name":"GDESSA Barreiro"},{"team_key":"ANR","team_name":"GDRAR"}]},{"game_code":"2922885","phase":"REGULAR","round":7,"game_date":"2026-11-28","label":"Round 7 · 2026-11-28 · CAB Madeira vs Sporting Clube Portugal","teams":[{"team_key":"CAB","team_name":"CAB Madeira"},{"team_key":"SCP","team_name":"Sporting Clube Portugal"}]},{"game_code":"2922891","phase":"REGULAR","round":8,"game_date":"2026-11-22","label":"Round 8 · 2026-11-22 · CAB Madeira vs Sanjoanense HELIOTEXTIL","teams":[{"team_key":"CAB","team_name":"CAB Madeira"},{"team_key":"ADS","team_name":"Sanjoanense HELIOTEXTIL"}]},{"game_code":"2922894","phase":"REGULAR","round":8,"game_date":"2026-11-28","label":"Round 8 · 2026-11-28 · GDRAR vs Esgueira Aveiro OLI","teams":[{"team_key":"ANR","team_name":"GDRAR"},{"team_key":"ESG","team_name":"Esgueira Aveiro OLI"}]},{"game_code":"2922893","phase":"REGULAR","round":8,"game_date":"2026-11-29","label":"Round 8 · 2026-11-29 · BC Barcelos vs Quinta dos Lombos","teams":[{"team_key":"BCB","team_name":"BC Barcelos"},{"team_key":"QUI","team_name":"Quinta dos Lombos"}]},{"game_code":"2922890","phase":"REGULAR","round":8,"game_date":"2026-11-29","label":"Round 8 · 2026-11-29 · CDEFF / CUF vs Sporting Clube Portugal","teams":[{"team_key":"EFF","team_name":"CDEFF / CUF"},{"team_key":"SCP","team_name":"Sporting Clube Portugal"}]},{"game_code":"2922892","phase":"REGULAR","round":8,"game_date":"2026-11-29","label":"Round 8 · 2026-11-29 · Clube União Sportiva vs SC Coimbrões","teams":[{"team_key":"UNI","team_name":"Clube União Sportiva"},{"team_key":"SCC","team_name":"SC Coimbrões"}]},{"game_code":"2922895","phase":"REGULAR","round":8,"game_date":"2026-11-29","label":"Round 8 · 2026-11-29 · SL Benfica vs GDESSA Barreiro","teams":[{"team_key":"SLB","team_name":"SL Benfica"},{"team_key":"ESA","team_name":"GDESSA Barreiro"}]},{"game_code":"2922897","phase":"REGULAR","round":9,"game_date":"2026-12-01","label":"Round 9 · 2026-12-01 · Esgueira Aveiro OLI vs CAB Madeira","teams":[{"team_key":"ESG","team_name":"Esgueira Aveiro OLI"},{"team_key":"CAB","team_name":"CAB Madeira"}]},{"game_code":"2922896","phase":"REGULAR","round":9,"game_date":"2026-12-01","label":"Round 9 · 2026-12-01 · GDESSA Barreiro vs CDEFF / CUF","teams":[{"team_key":"ESA","team_name":"GDESSA Barreiro"},{"team_key":"EFF","team_name":"CDEFF / CUF"}]},{"game_code":"2922900","phase":"REGULAR","round":9,"game_date":"2026-12-01","label":"Round 9 · 2026-12-01 · Quinta dos Lombos vs GDRAR","teams":[{"team_key":"QUI","team_name":"Quinta dos Lombos"},{"team_key":"ANR","team_name":"GDRAR"}]},{"game_code":"2922898","phase":"REGULAR","round":9,"game_date":"2026-12-01","label":"Round 9 · 2026-12-01 · Sanjoanense HELIOTEXTIL vs Clube União Sportiva","teams":[{"team_key":"ADS","team_name":"Sanjoanense HELIOTEXTIL"},{"team_key":"UNI","team_name":"Clube União Sportiva"}]},{"game_code":"2922901","phase":"REGULAR","round":9,"game_date":"2026-12-08","label":"Round 9 · 2026-12-08 · SC Coimbrões vs SL Benfica","teams":[{"team_key":"SCC","team_name":"SC Coimbrões"},{"team_key":"SLB","team_name":"SL Benfica"}]},{"game_code":"2922899","phase":"REGULAR","round":9,"game_date":"2026-12-08","label":"Round 9 · 2026-12-08 · Sporting Clube Portugal vs BC Barcelos","teams":[{"team_key":"SCP","team_name":"Sporting Clube Portugal"},{"team_key":"BCB","team_name":"BC Barcelos"}]},{"game_code":"2922907","phase":"REGULAR","round":10,"game_date":"2026-12-05","label":"Round 10 · 2026-12-05 · SC Coimbrões vs GDRAR","teams":[{"team_key":"SCC","team_name":"SC Coimbrões"},{"team_key":"ANR","team_name":"GDRAR"}]},{"game_code":"2922904","phase":"REGULAR","round":10,"game_date":"2026-12-06","label":"Round 10 · 2026-12-06 · BC Barcelos vs Sanjoanense HELIOTEXTIL","teams":[{"team_key":"BCB","team_name":"BC Barcelos"},{"team_key":"ADS","team_name":"Sanjoanense HELIOTEXTIL"}]},{"game_code":"2922903","phase":"REGULAR","round":10,"game_date":"2026-12-06","label":"Round 10 · 2026-12-06 · Esgueira Aveiro OLI vs CDEFF / CUF","teams":[{"team_key":"ESG","team_name":"Esgueira Aveiro OLI"},{"team_key":"EFF","team_name":"CDEFF / CUF"}]},{"game_code":"2922902","phase":"REGULAR","round":10,"game_date":"2026-12-06","label":"Round 10 · 2026-12-06 · GDESSA Barreiro vs CAB Madeira","teams":[{"team_key":"ESA","team_name":"GDESSA Barreiro"},{"team_key":"CAB","team_name":"CAB Madeira"}]},{"game_code":"2922906","phase":"REGULAR","round":10,"game_date":"2026-12-06","label":"Round 10 · 2026-12-06 · SL Benfica vs Quinta dos Lombos","teams":[{"team_key":"SLB","team_name":"SL Benfica"},{"team_key":"QUI","team_name":"Quinta dos Lombos"}]},{"game_code":"2922905","phase":"REGULAR","round":10,"game_date":"2026-12-06","label":"Round 10 · 2026-12-06 · Sporting Clube Portugal vs Clube União Sportiva","teams":[{"team_key":"SCP","team_name":"Sporting Clube Portugal"},{"team_key":"UNI","team_name":"Clube União Sportiva"}]},{"game_code":"2922910","phase":"REGULAR","round":11,"game_date":"2026-12-12","label":"Round 11 · 2026-12-12 · GDRAR vs SL Benfica","teams":[{"team_key":"ANR","team_name":"GDRAR"},{"team_key":"SLB","team_name":"SL Benfica"}]},{"game_code":"2922912","phase":"REGULAR","round":11,"game_date":"2026-12-12","label":"Round 11 · 2026-12-12 · Sanjoanense HELIOTEXTIL vs Sporting Clube Portugal","teams":[{"team_key":"ADS","team_name":"Sanjoanense HELIOTEXTIL"},{"team_key":"SCP","team_name":"Sporting Clube Portugal"}]},{"game_code":"2922908","phase":"REGULAR","round":11,"game_date":"2026-12-13","label":"Round 11 · 2026-12-13 · CDEFF / CUF vs CAB Madeira","teams":[{"team_key":"EFF","team_name":"CDEFF / CUF"},{"team_key":"CAB","team_name":"CAB Madeira"}]},{"game_code":"2922909","phase":"REGULAR","round":11,"game_date":"2026-12-13","label":"Round 11 · 2026-12-13 · Clube União Sportiva vs BC Barcelos","teams":[{"team_key":"UNI","team_name":"Clube União Sportiva"},{"team_key":"BCB","team_name":"BC Barcelos"}]},{"game_code":"2922913","phase":"REGULAR","round":11,"game_date":"2026-12-13","label":"Round 11 · 2026-12-13 · GDESSA Barreiro vs Esgueira Aveiro OLI","teams":[{"team_key":"ESA","team_name":"GDESSA Barreiro"},{"team_key":"ESG","team_name":"Esgueira Aveiro OLI"}]},{"game_code":"2922911","phase":"REGULAR","round":11,"game_date":"2026-12-13","label":"Round 11 · 2026-12-13 · Quinta dos Lombos vs SC Coimbrões","teams":[{"team_key":"QUI","team_name":"Quinta dos Lombos"},{"team_key":"SCC","team_name":"SC Coimbrões"}]},{"game_code":"2922915","phase":"REGULAR","round":12,"game_date":"2026-12-19","label":"Round 12 · 2026-12-19 · CAB Madeira vs BC Barcelos","teams":[{"team_key":"CAB","team_name":"CAB Madeira"},{"team_key":"BCB","team_name":"BC Barcelos"}]},{"game_code":"2922914","phase":"REGULAR","round":12,"game_date":"2026-12-19","label":"Round 12 · 2026-12-19 · CDEFF / CUF vs Clube União Sportiva","teams":[{"team_key":"EFF","team_name":"CDEFF / CUF"},{"team_key":"UNI","team_name":"Clube União Sportiva"}]},{"game_code":"2922916","phase":"REGULAR","round":12,"game_date":"2026-12-19","label":"Round 12 · 2026-12-19 · Sanjoanense HELIOTEXTIL vs GDRAR","teams":[{"team_key":"ADS","team_name":"Sanjoanense HELIOTEXTIL"},{"team_key":"ANR","team_name":"GDRAR"}]},{"game_code":"2922918","phase":"REGULAR","round":12,"game_date":"2026-12-20","label":"Round 12 · 2026-12-20 · Quinta dos Lombos vs GDESSA Barreiro","teams":[{"team_key":"QUI","team_name":"Quinta dos Lombos"},{"team_key":"ESA","team_name":"GDESSA Barreiro"}]},{"game_code":"2922917","phase":"REGULAR","round":12,"game_date":"2026-12-20","label":"Round 12 · 2026-12-20 · SL Benfica vs Sporting Clube Portugal","teams":[{"team_key":"SLB","team_name":"SL Benfica"},{"team_key":"SCP","team_name":"Sporting Clube Portugal"}]},{"game_code":"2922920","phase":"REGULAR","round":13,"game_date":"2026-12-21","label":"Round 13 · 2026-12-21 · CAB Madeira vs Clube União Sportiva","teams":[{"team_key":"CAB","team_name":"CAB Madeira"},{"team_key":"UNI","team_name":"Clube União Sportiva"}]},{"game_code":"2922921","phase":"REGULAR","round":13,"game_date":"2026-12-21","label":"Round 13 · 2026-12-21 · CDEFF / CUF vs BC Barcelos","teams":[{"team_key":"EFF","team_name":"CDEFF / CUF"},{"team_key":"BCB","team_name":"BC Barcelos"}]}];
+    const RAW_GAMES = [{"game_code":"2922848","phase":"REGULAR","phase_label":"Regular","round":1,"game_date":"2026-10-03","date_label":"3 Oct 2026","label":"Round 1 · 3 Oct 2026 · Clube União Sportiva vs CDEFF / CUF","teams":[{"team_key":"UNI","team_name":"Clube União Sportiva"},{"team_key":"EFF","team_name":"CDEFF / CUF"}]},{"game_code":"2922850","phase":"REGULAR","phase_label":"Regular","round":1,"game_date":"2026-10-03","date_label":"3 Oct 2026","label":"Round 1 · 3 Oct 2026 · GDRAR vs Sanjoanense HELIOTEXTIL","teams":[{"team_key":"ANR","team_name":"GDRAR"},{"team_key":"ADS","team_name":"Sanjoanense HELIOTEXTIL"}]},{"game_code":"2922853","phase":"REGULAR","phase_label":"Regular","round":1,"game_date":"2026-10-04","date_label":"4 Oct 2026","label":"Round 1 · 4 Oct 2026 · Esgueira Aveiro OLI vs SC Coimbrões","teams":[{"team_key":"ESG","team_name":"Esgueira Aveiro OLI"},{"team_key":"SCC","team_name":"SC Coimbrões"}]},{"game_code":"2922851","phase":"REGULAR","phase_label":"Regular","round":1,"game_date":"2026-10-04","date_label":"4 Oct 2026","label":"Round 1 · 4 Oct 2026 · Sporting Clube Portugal vs SL Benfica","teams":[{"team_key":"SCP","team_name":"Sporting Clube Portugal"},{"team_key":"SLB","team_name":"SL Benfica"}]},{"game_code":"2922849","phase":"REGULAR","phase_label":"Regular","round":1,"game_date":"2026-10-05","date_label":"5 Oct 2026","label":"Round 1 · 5 Oct 2026 · BC Barcelos vs CAB Madeira","teams":[{"team_key":"BCB","team_name":"BC Barcelos"},{"team_key":"CAB","team_name":"CAB Madeira"}]},{"game_code":"2922852","phase":"REGULAR","phase_label":"Regular","round":1,"game_date":"2026-10-05","date_label":"5 Oct 2026","label":"Round 1 · 5 Oct 2026 · GDESSA Barreiro vs Quinta dos Lombos","teams":[{"team_key":"ESA","team_name":"GDESSA Barreiro"},{"team_key":"QUI","team_name":"Quinta dos Lombos"}]},{"game_code":"2922854","phase":"REGULAR","phase_label":"Regular","round":2,"game_date":"2026-10-10","date_label":"10 Oct 2026","label":"Round 2 · 10 Oct 2026 · Clube União Sportiva vs CAB Madeira","teams":[{"team_key":"UNI","team_name":"Clube União Sportiva"},{"team_key":"CAB","team_name":"CAB Madeira"}]},{"game_code":"2922856","phase":"REGULAR","phase_label":"Regular","round":2,"game_date":"2026-10-10","date_label":"10 Oct 2026","label":"Round 2 · 10 Oct 2026 · GDRAR vs Sporting Clube Portugal","teams":[{"team_key":"ANR","team_name":"GDRAR"},{"team_key":"SCP","team_name":"Sporting Clube Portugal"}]},{"game_code":"2922857","phase":"REGULAR","phase_label":"Regular","round":2,"game_date":"2026-10-10","date_label":"10 Oct 2026","label":"Round 2 · 10 Oct 2026 · SL Benfica vs Sanjoanense HELIOTEXTIL","teams":[{"team_key":"SLB","team_name":"SL Benfica"},{"team_key":"ADS","team_name":"Sanjoanense HELIOTEXTIL"}]},{"game_code":"2922855","phase":"REGULAR","phase_label":"Regular","round":2,"game_date":"2026-10-11","date_label":"11 Oct 2026","label":"Round 2 · 11 Oct 2026 · BC Barcelos vs CDEFF / CUF","teams":[{"team_key":"BCB","team_name":"BC Barcelos"},{"team_key":"EFF","team_name":"CDEFF / CUF"}]},{"game_code":"2922859","phase":"REGULAR","phase_label":"Regular","round":2,"game_date":"2026-10-11","date_label":"11 Oct 2026","label":"Round 2 · 11 Oct 2026 · GDESSA Barreiro vs SC Coimbrões","teams":[{"team_key":"ESA","team_name":"GDESSA Barreiro"},{"team_key":"SCC","team_name":"SC Coimbrões"}]},{"game_code":"2922858","phase":"REGULAR","phase_label":"Regular","round":2,"game_date":"2026-10-11","date_label":"11 Oct 2026","label":"Round 2 · 11 Oct 2026 · Quinta dos Lombos vs Esgueira Aveiro OLI","teams":[{"team_key":"QUI","team_name":"Quinta dos Lombos"},{"team_key":"ESG","team_name":"Esgueira Aveiro OLI"}]},{"game_code":"2922861","phase":"REGULAR","phase_label":"Regular","round":3,"game_date":"2026-10-17","date_label":"17 Oct 2026","label":"Round 3 · 17 Oct 2026 · CAB Madeira vs SL Benfica","teams":[{"team_key":"CAB","team_name":"CAB Madeira"},{"team_key":"SLB","team_name":"SL Benfica"}]},{"game_code":"2922864","phase":"REGULAR","phase_label":"Regular","round":3,"game_date":"2026-10-17","date_label":"17 Oct 2026","label":"Round 3 · 17 Oct 2026 · Sanjoanense HELIOTEXTIL vs Quinta dos Lombos","teams":[{"team_key":"ADS","team_name":"Sanjoanense HELIOTEXTIL"},{"team_key":"QUI","team_name":"Quinta dos Lombos"}]},{"game_code":"2922865","phase":"REGULAR","phase_label":"Regular","round":3,"game_date":"2026-10-17","date_label":"17 Oct 2026","label":"Round 3 · 17 Oct 2026 · Sporting Clube Portugal vs SC Coimbrões","teams":[{"team_key":"SCP","team_name":"Sporting Clube Portugal"},{"team_key":"SCC","team_name":"SC Coimbrões"}]},{"game_code":"2922863","phase":"REGULAR","phase_label":"Regular","round":3,"game_date":"2026-10-18","date_label":"18 Oct 2026","label":"Round 3 · 18 Oct 2026 · Esgueira Aveiro OLI vs BC Barcelos","teams":[{"team_key":"ESG","team_name":"Esgueira Aveiro OLI"},{"team_key":"BCB","team_name":"BC Barcelos"}]},{"game_code":"2922862","phase":"REGULAR","phase_label":"Regular","round":3,"game_date":"2026-10-18","date_label":"18 Oct 2026","label":"Round 3 · 18 Oct 2026 · GDESSA Barreiro vs Clube União Sportiva","teams":[{"team_key":"ESA","team_name":"GDESSA Barreiro"},{"team_key":"UNI","team_name":"Clube União Sportiva"}]},{"game_code":"2922860","phase":"REGULAR","phase_label":"Regular","round":3,"game_date":"2026-10-24","date_label":"24 Oct 2026","label":"Round 3 · 24 Oct 2026 · CDEFF / CUF vs GDRAR","teams":[{"team_key":"EFF","team_name":"CDEFF / CUF"},{"team_key":"ANR","team_name":"GDRAR"}]},{"game_code":"2922866","phase":"REGULAR","phase_label":"Regular","round":4,"game_date":"2026-10-18","date_label":"18 Oct 2026","label":"Round 4 · 18 Oct 2026 · CDEFF / CUF vs SL Benfica","teams":[{"team_key":"EFF","team_name":"CDEFF / CUF"},{"team_key":"SLB","team_name":"SL Benfica"}]},{"game_code":"2922870","phase":"REGULAR","phase_label":"Regular","round":4,"game_date":"2026-10-24","date_label":"24 Oct 2026","label":"Round 4 · 24 Oct 2026 · Sanjoanense HELIOTEXTIL vs SC Coimbrões","teams":[{"team_key":"ADS","team_name":"Sanjoanense HELIOTEXTIL"},{"team_key":"SCC","team_name":"SC Coimbrões"}]},{"game_code":"2922868","phase":"REGULAR","phase_label":"Regular","round":4,"game_date":"2026-10-25","date_label":"25 Oct 2026","label":"Round 4 · 25 Oct 2026 · BC Barcelos vs GDESSA Barreiro","teams":[{"team_key":"BCB","team_name":"BC Barcelos"},{"team_key":"ESA","team_name":"GDESSA Barreiro"}]},{"game_code":"2922867","phase":"REGULAR","phase_label":"Regular","round":4,"game_date":"2026-10-25","date_label":"25 Oct 2026","label":"Round 4 · 25 Oct 2026 · CAB Madeira vs GDRAR","teams":[{"team_key":"CAB","team_name":"CAB Madeira"},{"team_key":"ANR","team_name":"GDRAR"}]},{"game_code":"2922869","phase":"REGULAR","phase_label":"Regular","round":4,"game_date":"2026-10-25","date_label":"25 Oct 2026","label":"Round 4 · 25 Oct 2026 · Clube União Sportiva vs Esgueira Aveiro OLI","teams":[{"team_key":"UNI","team_name":"Clube União Sportiva"},{"team_key":"ESG","team_name":"Esgueira Aveiro OLI"}]},{"game_code":"2922871","phase":"REGULAR","phase_label":"Regular","round":4,"game_date":"2026-10-25","date_label":"25 Oct 2026","label":"Round 4 · 25 Oct 2026 · Sporting Clube Portugal vs Quinta dos Lombos","teams":[{"team_key":"SCP","team_name":"Sporting Clube Portugal"},{"team_key":"QUI","team_name":"Quinta dos Lombos"}]},{"game_code":"2922876","phase":"REGULAR","phase_label":"Regular","round":5,"game_date":"2026-10-31","date_label":"31 Oct 2026","label":"Round 5 · 31 Oct 2026 · GDESSA Barreiro vs Sanjoanense HELIOTEXTIL","teams":[{"team_key":"ESA","team_name":"GDESSA Barreiro"},{"team_key":"ADS","team_name":"Sanjoanense HELIOTEXTIL"}]},{"game_code":"2922875","phase":"REGULAR","phase_label":"Regular","round":5,"game_date":"2026-10-31","date_label":"31 Oct 2026","label":"Round 5 · 31 Oct 2026 · SL Benfica vs BC Barcelos","teams":[{"team_key":"SLB","team_name":"SL Benfica"},{"team_key":"BCB","team_name":"BC Barcelos"}]},{"game_code":"2922877","phase":"REGULAR","phase_label":"Regular","round":5,"game_date":"2026-11-01","date_label":"1 Nov 2026","label":"Round 5 · 1 Nov 2026 · Esgueira Aveiro OLI vs Sporting Clube Portugal","teams":[{"team_key":"ESG","team_name":"Esgueira Aveiro OLI"},{"team_key":"SCP","team_name":"Sporting Clube Portugal"}]},{"game_code":"2922874","phase":"REGULAR","phase_label":"Regular","round":5,"game_date":"2026-11-01","date_label":"1 Nov 2026","label":"Round 5 · 1 Nov 2026 · GDRAR vs Clube União Sportiva","teams":[{"team_key":"ANR","team_name":"GDRAR"},{"team_key":"UNI","team_name":"Clube União Sportiva"}]},{"game_code":"2922872","phase":"REGULAR","phase_label":"Regular","round":5,"game_date":"2026-11-01","date_label":"1 Nov 2026","label":"Round 5 · 1 Nov 2026 · Quinta dos Lombos vs CDEFF / CUF","teams":[{"team_key":"QUI","team_name":"Quinta dos Lombos"},{"team_key":"EFF","team_name":"CDEFF / CUF"}]},{"game_code":"2922873","phase":"REGULAR","phase_label":"Regular","round":5,"game_date":"2026-11-01","date_label":"1 Nov 2026","label":"Round 5 · 1 Nov 2026 · SC Coimbrões vs CAB Madeira","teams":[{"team_key":"SCC","team_name":"SC Coimbrões"},{"team_key":"CAB","team_name":"CAB Madeira"}]},{"game_code":"2922880","phase":"REGULAR","phase_label":"Regular","round":6,"game_date":"2026-11-07","date_label":"7 Nov 2026","label":"Round 6 · 7 Nov 2026 · GDRAR vs BC Barcelos","teams":[{"team_key":"ANR","team_name":"GDRAR"},{"team_key":"BCB","team_name":"BC Barcelos"}]},{"game_code":"2922879","phase":"REGULAR","phase_label":"Regular","round":6,"game_date":"2026-11-07","date_label":"7 Nov 2026","label":"Round 6 · 7 Nov 2026 · SC Coimbrões vs CDEFF / CUF","teams":[{"team_key":"SCC","team_name":"SC Coimbrões"},{"team_key":"EFF","team_name":"CDEFF / CUF"}]},{"game_code":"2922881","phase":"REGULAR","phase_label":"Regular","round":6,"game_date":"2026-11-07","date_label":"7 Nov 2026","label":"Round 6 · 7 Nov 2026 · SL Benfica vs Clube União Sportiva","teams":[{"team_key":"SLB","team_name":"SL Benfica"},{"team_key":"UNI","team_name":"Clube União Sportiva"}]},{"game_code":"2922883","phase":"REGULAR","phase_label":"Regular","round":6,"game_date":"2026-11-07","date_label":"7 Nov 2026","label":"Round 6 · 7 Nov 2026 · Sanjoanense HELIOTEXTIL vs Esgueira Aveiro OLI","teams":[{"team_key":"ADS","team_name":"Sanjoanense HELIOTEXTIL"},{"team_key":"ESG","team_name":"Esgueira Aveiro OLI"}]},{"game_code":"2922882","phase":"REGULAR","phase_label":"Regular","round":6,"game_date":"2026-11-07","date_label":"7 Nov 2026","label":"Round 6 · 7 Nov 2026 · Sporting Clube Portugal vs GDESSA Barreiro","teams":[{"team_key":"SCP","team_name":"Sporting Clube Portugal"},{"team_key":"ESA","team_name":"GDESSA Barreiro"}]},{"game_code":"2922878","phase":"REGULAR","phase_label":"Regular","round":6,"game_date":"2026-12-08","date_label":"8 Dec 2026","label":"Round 6 · 8 Dec 2026 · Quinta dos Lombos vs CAB Madeira","teams":[{"team_key":"QUI","team_name":"Quinta dos Lombos"},{"team_key":"CAB","team_name":"CAB Madeira"}]},{"game_code":"2922884","phase":"REGULAR","phase_label":"Regular","round":7,"game_date":"2026-11-21","date_label":"21 Nov 2026","label":"Round 7 · 21 Nov 2026 · CDEFF / CUF vs Sanjoanense HELIOTEXTIL","teams":[{"team_key":"EFF","team_name":"CDEFF / CUF"},{"team_key":"ADS","team_name":"Sanjoanense HELIOTEXTIL"}]},{"game_code":"2922889","phase":"REGULAR","phase_label":"Regular","round":7,"game_date":"2026-11-21","date_label":"21 Nov 2026","label":"Round 7 · 21 Nov 2026 · Esgueira Aveiro OLI vs SL Benfica","teams":[{"team_key":"ESG","team_name":"Esgueira Aveiro OLI"},{"team_key":"SLB","team_name":"SL Benfica"}]},{"game_code":"2922887","phase":"REGULAR","phase_label":"Regular","round":7,"game_date":"2026-11-22","date_label":"22 Nov 2026","label":"Round 7 · 22 Nov 2026 · BC Barcelos vs SC Coimbrões","teams":[{"team_key":"BCB","team_name":"BC Barcelos"},{"team_key":"SCC","team_name":"SC Coimbrões"}]},{"game_code":"2922886","phase":"REGULAR","phase_label":"Regular","round":7,"game_date":"2026-11-22","date_label":"22 Nov 2026","label":"Round 7 · 22 Nov 2026 · Clube União Sportiva vs Quinta dos Lombos","teams":[{"team_key":"UNI","team_name":"Clube União Sportiva"},{"team_key":"QUI","team_name":"Quinta dos Lombos"}]},{"game_code":"2922888","phase":"REGULAR","phase_label":"Regular","round":7,"game_date":"2026-11-22","date_label":"22 Nov 2026","label":"Round 7 · 22 Nov 2026 · GDESSA Barreiro vs GDRAR","teams":[{"team_key":"ESA","team_name":"GDESSA Barreiro"},{"team_key":"ANR","team_name":"GDRAR"}]},{"game_code":"2922885","phase":"REGULAR","phase_label":"Regular","round":7,"game_date":"2026-11-28","date_label":"28 Nov 2026","label":"Round 7 · 28 Nov 2026 · CAB Madeira vs Sporting Clube Portugal","teams":[{"team_key":"CAB","team_name":"CAB Madeira"},{"team_key":"SCP","team_name":"Sporting Clube Portugal"}]},{"game_code":"2922891","phase":"REGULAR","phase_label":"Regular","round":8,"game_date":"2026-11-22","date_label":"22 Nov 2026","label":"Round 8 · 22 Nov 2026 · CAB Madeira vs Sanjoanense HELIOTEXTIL","teams":[{"team_key":"CAB","team_name":"CAB Madeira"},{"team_key":"ADS","team_name":"Sanjoanense HELIOTEXTIL"}]},{"game_code":"2922894","phase":"REGULAR","phase_label":"Regular","round":8,"game_date":"2026-11-28","date_label":"28 Nov 2026","label":"Round 8 · 28 Nov 2026 · GDRAR vs Esgueira Aveiro OLI","teams":[{"team_key":"ANR","team_name":"GDRAR"},{"team_key":"ESG","team_name":"Esgueira Aveiro OLI"}]},{"game_code":"2922893","phase":"REGULAR","phase_label":"Regular","round":8,"game_date":"2026-11-29","date_label":"29 Nov 2026","label":"Round 8 · 29 Nov 2026 · BC Barcelos vs Quinta dos Lombos","teams":[{"team_key":"BCB","team_name":"BC Barcelos"},{"team_key":"QUI","team_name":"Quinta dos Lombos"}]},{"game_code":"2922890","phase":"REGULAR","phase_label":"Regular","round":8,"game_date":"2026-11-29","date_label":"29 Nov 2026","label":"Round 8 · 29 Nov 2026 · CDEFF / CUF vs Sporting Clube Portugal","teams":[{"team_key":"EFF","team_name":"CDEFF / CUF"},{"team_key":"SCP","team_name":"Sporting Clube Portugal"}]},{"game_code":"2922892","phase":"REGULAR","phase_label":"Regular","round":8,"game_date":"2026-11-29","date_label":"29 Nov 2026","label":"Round 8 · 29 Nov 2026 · Clube União Sportiva vs SC Coimbrões","teams":[{"team_key":"UNI","team_name":"Clube União Sportiva"},{"team_key":"SCC","team_name":"SC Coimbrões"}]},{"game_code":"2922895","phase":"REGULAR","phase_label":"Regular","round":8,"game_date":"2026-11-29","date_label":"29 Nov 2026","label":"Round 8 · 29 Nov 2026 · SL Benfica vs GDESSA Barreiro","teams":[{"team_key":"SLB","team_name":"SL Benfica"},{"team_key":"ESA","team_name":"GDESSA Barreiro"}]},{"game_code":"2922897","phase":"REGULAR","phase_label":"Regular","round":9,"game_date":"2026-12-01","date_label":"1 Dec 2026","label":"Round 9 · 1 Dec 2026 · Esgueira Aveiro OLI vs CAB Madeira","teams":[{"team_key":"ESG","team_name":"Esgueira Aveiro OLI"},{"team_key":"CAB","team_name":"CAB Madeira"}]},{"game_code":"2922896","phase":"REGULAR","phase_label":"Regular","round":9,"game_date":"2026-12-01","date_label":"1 Dec 2026","label":"Round 9 · 1 Dec 2026 · GDESSA Barreiro vs CDEFF / CUF","teams":[{"team_key":"ESA","team_name":"GDESSA Barreiro"},{"team_key":"EFF","team_name":"CDEFF / CUF"}]},{"game_code":"2922900","phase":"REGULAR","phase_label":"Regular","round":9,"game_date":"2026-12-01","date_label":"1 Dec 2026","label":"Round 9 · 1 Dec 2026 · Quinta dos Lombos vs GDRAR","teams":[{"team_key":"QUI","team_name":"Quinta dos Lombos"},{"team_key":"ANR","team_name":"GDRAR"}]},{"game_code":"2922898","phase":"REGULAR","phase_label":"Regular","round":9,"game_date":"2026-12-01","date_label":"1 Dec 2026","label":"Round 9 · 1 Dec 2026 · Sanjoanense HELIOTEXTIL vs Clube União Sportiva","teams":[{"team_key":"ADS","team_name":"Sanjoanense HELIOTEXTIL"},{"team_key":"UNI","team_name":"Clube União Sportiva"}]},{"game_code":"2922901","phase":"REGULAR","phase_label":"Regular","round":9,"game_date":"2026-12-08","date_label":"8 Dec 2026","label":"Round 9 · 8 Dec 2026 · SC Coimbrões vs SL Benfica","teams":[{"team_key":"SCC","team_name":"SC Coimbrões"},{"team_key":"SLB","team_name":"SL Benfica"}]},{"game_code":"2922899","phase":"REGULAR","phase_label":"Regular","round":9,"game_date":"2026-12-08","date_label":"8 Dec 2026","label":"Round 9 · 8 Dec 2026 · Sporting Clube Portugal vs BC Barcelos","teams":[{"team_key":"SCP","team_name":"Sporting Clube Portugal"},{"team_key":"BCB","team_name":"BC Barcelos"}]},{"game_code":"2922907","phase":"REGULAR","phase_label":"Regular","round":10,"game_date":"2026-12-05","date_label":"5 Dec 2026","label":"Round 10 · 5 Dec 2026 · SC Coimbrões vs GDRAR","teams":[{"team_key":"SCC","team_name":"SC Coimbrões"},{"team_key":"ANR","team_name":"GDRAR"}]},{"game_code":"2922904","phase":"REGULAR","phase_label":"Regular","round":10,"game_date":"2026-12-06","date_label":"6 Dec 2026","label":"Round 10 · 6 Dec 2026 · BC Barcelos vs Sanjoanense HELIOTEXTIL","teams":[{"team_key":"BCB","team_name":"BC Barcelos"},{"team_key":"ADS","team_name":"Sanjoanense HELIOTEXTIL"}]},{"game_code":"2922903","phase":"REGULAR","phase_label":"Regular","round":10,"game_date":"2026-12-06","date_label":"6 Dec 2026","label":"Round 10 · 6 Dec 2026 · Esgueira Aveiro OLI vs CDEFF / CUF","teams":[{"team_key":"ESG","team_name":"Esgueira Aveiro OLI"},{"team_key":"EFF","team_name":"CDEFF / CUF"}]},{"game_code":"2922902","phase":"REGULAR","phase_label":"Regular","round":10,"game_date":"2026-12-06","date_label":"6 Dec 2026","label":"Round 10 · 6 Dec 2026 · GDESSA Barreiro vs CAB Madeira","teams":[{"team_key":"ESA","team_name":"GDESSA Barreiro"},{"team_key":"CAB","team_name":"CAB Madeira"}]},{"game_code":"2922906","phase":"REGULAR","phase_label":"Regular","round":10,"game_date":"2026-12-06","date_label":"6 Dec 2026","label":"Round 10 · 6 Dec 2026 · SL Benfica vs Quinta dos Lombos","teams":[{"team_key":"SLB","team_name":"SL Benfica"},{"team_key":"QUI","team_name":"Quinta dos Lombos"}]},{"game_code":"2922905","phase":"REGULAR","phase_label":"Regular","round":10,"game_date":"2026-12-06","date_label":"6 Dec 2026","label":"Round 10 · 6 Dec 2026 · Sporting Clube Portugal vs Clube União Sportiva","teams":[{"team_key":"SCP","team_name":"Sporting Clube Portugal"},{"team_key":"UNI","team_name":"Clube União Sportiva"}]},{"game_code":"2922910","phase":"REGULAR","phase_label":"Regular","round":11,"game_date":"2026-12-12","date_label":"12 Dec 2026","label":"Round 11 · 12 Dec 2026 · GDRAR vs SL Benfica","teams":[{"team_key":"ANR","team_name":"GDRAR"},{"team_key":"SLB","team_name":"SL Benfica"}]},{"game_code":"2922912","phase":"REGULAR","phase_label":"Regular","round":11,"game_date":"2026-12-12","date_label":"12 Dec 2026","label":"Round 11 · 12 Dec 2026 · Sanjoanense HELIOTEXTIL vs Sporting Clube Portugal","teams":[{"team_key":"ADS","team_name":"Sanjoanense HELIOTEXTIL"},{"team_key":"SCP","team_name":"Sporting Clube Portugal"}]},{"game_code":"2922908","phase":"REGULAR","phase_label":"Regular","round":11,"game_date":"2026-12-13","date_label":"13 Dec 2026","label":"Round 11 · 13 Dec 2026 · CDEFF / CUF vs CAB Madeira","teams":[{"team_key":"EFF","team_name":"CDEFF / CUF"},{"team_key":"CAB","team_name":"CAB Madeira"}]},{"game_code":"2922909","phase":"REGULAR","phase_label":"Regular","round":11,"game_date":"2026-12-13","date_label":"13 Dec 2026","label":"Round 11 · 13 Dec 2026 · Clube União Sportiva vs BC Barcelos","teams":[{"team_key":"UNI","team_name":"Clube União Sportiva"},{"team_key":"BCB","team_name":"BC Barcelos"}]},{"game_code":"2922913","phase":"REGULAR","phase_label":"Regular","round":11,"game_date":"2026-12-13","date_label":"13 Dec 2026","label":"Round 11 · 13 Dec 2026 · GDESSA Barreiro vs Esgueira Aveiro OLI","teams":[{"team_key":"ESA","team_name":"GDESSA Barreiro"},{"team_key":"ESG","team_name":"Esgueira Aveiro OLI"}]},{"game_code":"2922911","phase":"REGULAR","phase_label":"Regular","round":11,"game_date":"2026-12-13","date_label":"13 Dec 2026","label":"Round 11 · 13 Dec 2026 · Quinta dos Lombos vs SC Coimbrões","teams":[{"team_key":"QUI","team_name":"Quinta dos Lombos"},{"team_key":"SCC","team_name":"SC Coimbrões"}]},{"game_code":"2922915","phase":"REGULAR","phase_label":"Regular","round":12,"game_date":"2026-12-19","date_label":"19 Dec 2026","label":"Round 12 · 19 Dec 2026 · CAB Madeira vs BC Barcelos","teams":[{"team_key":"CAB","team_name":"CAB Madeira"},{"team_key":"BCB","team_name":"BC Barcelos"}]},{"game_code":"2922914","phase":"REGULAR","phase_label":"Regular","round":12,"game_date":"2026-12-19","date_label":"19 Dec 2026","label":"Round 12 · 19 Dec 2026 · CDEFF / CUF vs Clube União Sportiva","teams":[{"team_key":"EFF","team_name":"CDEFF / CUF"},{"team_key":"UNI","team_name":"Clube União Sportiva"}]},{"game_code":"2922916","phase":"REGULAR","phase_label":"Regular","round":12,"game_date":"2026-12-19","date_label":"19 Dec 2026","label":"Round 12 · 19 Dec 2026 · Sanjoanense HELIOTEXTIL vs GDRAR","teams":[{"team_key":"ADS","team_name":"Sanjoanense HELIOTEXTIL"},{"team_key":"ANR","team_name":"GDRAR"}]},{"game_code":"2922918","phase":"REGULAR","phase_label":"Regular","round":12,"game_date":"2026-12-20","date_label":"20 Dec 2026","label":"Round 12 · 20 Dec 2026 · Quinta dos Lombos vs GDESSA Barreiro","teams":[{"team_key":"QUI","team_name":"Quinta dos Lombos"},{"team_key":"ESA","team_name":"GDESSA Barreiro"}]},{"game_code":"2922917","phase":"REGULAR","phase_label":"Regular","round":12,"game_date":"2026-12-20","date_label":"20 Dec 2026","label":"Round 12 · 20 Dec 2026 · SL Benfica vs Sporting Clube Portugal","teams":[{"team_key":"SLB","team_name":"SL Benfica"},{"team_key":"SCP","team_name":"Sporting Clube Portugal"}]},{"game_code":"2922920","phase":"REGULAR","phase_label":"Regular","round":13,"game_date":"2026-12-21","date_label":"21 Dec 2026","label":"Round 13 · 21 Dec 2026 · CAB Madeira vs Clube União Sportiva","teams":[{"team_key":"CAB","team_name":"CAB Madeira"},{"team_key":"UNI","team_name":"Clube União Sportiva"}]},{"game_code":"2922921","phase":"REGULAR","phase_label":"Regular","round":13,"game_date":"2026-12-21","date_label":"21 Dec 2026","label":"Round 13 · 21 Dec 2026 · CDEFF / CUF vs BC Barcelos","teams":[{"team_key":"EFF","team_name":"CDEFF / CUF"},{"team_key":"BCB","team_name":"BC Barcelos"}]}];
     let RAW_TEAM_TOTALS = [];
     let RAW_PLAYERS = [];
     let RAW_GAME_CONTEXT = [];
-    let RAW_ROTATION = [];
     let RAW_SCORE_FLOW = null;
     let RAW_SEASON = {};
+    let RAW_TEAM_SEASON = {};
+    let RAW_PREGAME = null;
  
 async function loadGameData(gameCode) {
   if (!gameCode) return;
@@ -354,9 +349,10 @@ async function loadGameData(gameCode) {
   RAW_TEAM_TOTALS = data.team_totals || [];
   RAW_PLAYERS = data.players || [];
   RAW_GAME_CONTEXT = data.context || [];
-  RAW_ROTATION = data.rotation || [];
   RAW_SCORE_FLOW = data.score_flow || null;
   RAW_SEASON = data.season || {};
+  RAW_TEAM_SEASON = data.team_season || {};
+  RAW_PREGAME = data.pregame || null;
 }
 
     const TEAM_LINK_BASE = "../scouting/../scouting/team_hub.html?team=";
@@ -375,12 +371,26 @@ async function loadGameData(gameCode) {
       });
     }
     function fmtSigned(v, digits=1) { return (v === null || v === undefined || Number.isNaN(v)) ? '' : ((Number(v) > 0 ? '+' : '') + Number(v).toFixed(digits)); }
-    function secsToClock(sec) {
-      if (sec === null || sec === undefined || Number.isNaN(sec)) return '—';
-      const s = Math.max(0, Math.round(Number(sec)));
-      const mm = String(Math.floor(s / 60)).padStart(2, '0');
-      const ss = String(s % 60).padStart(2, '0');
-      return `${mm}:${ss}`;
+    const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    function fmtDate(iso) {
+      const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ''));
+      if (!m) return String(iso || '');
+      return `${Number(m[3])} ${MONTHS[Number(m[2]) - 1] || m[2]} ${m[1]}`;
+    }
+    function phaseLabel(p) {
+      const t = String(p || '').replaceAll('_', ' ').trim();
+      return t ? t.charAt(0).toUpperCase() + t.slice(1).toLowerCase() : '';
+    }
+    function periodLabel(key) {
+      const n = Number(String(key || '').replace(/^p/i, '').replace(/_score$/i, ''));
+      if (!Number.isFinite(n) || n < 1) return String(key || '').replace('_score', '').toUpperCase();
+      return n <= 4 ? `Q${n}` : `OT${n - 4}`;
+    }
+    function periodKeys(periodScores) {
+      return Object.keys(periodScores || {}).sort((a, b) => {
+        const na = Number(String(a).replace(/\D/g, '')), nb = Number(String(b).replace(/\D/g, ''));
+        return (Number.isFinite(na) ? na : 99) - (Number.isFinite(nb) ? nb : 99);
+      });
     }
     function buildRotationHref(teamKey, gameCode) {
       if (!teamKey || !gameCode) return '';
@@ -410,68 +420,48 @@ async function loadGameData(gameCode) {
       const team = getTeamMeta(meta, teamKey);
       return team?.team_name || team?.team_key || teamKey || '';
     }
-    function getRotationRows(gameCode) {
-      return RAW_ROTATION.filter(r => r.game_code === gameCode);
+    // Game Score (Hollinger), o mesmo critério do Team of the round e dos resumos de jogo
+    function gameScore(r) {
+      const n = k => Number(r[k] || 0);
+      return n('points') + 0.4 * n('fgm') - 0.7 * n('fga') - 0.4 * (n('fta') - n('ftm'))
+        + 0.7 * n('rebounds_offensive') + 0.3 * n('rebounds_defensive') + n('steals')
+        + 0.7 * n('assists') + 0.7 * n('blocks') - 0.4 * n('fouls_personal') - n('turnovers');
     }
-    function parseScorePair(text) {
-      if (!text || typeof text !== 'string' || !text.includes('-')) return null;
-      const parts = text.split('-').map(v => Number(v));
-      if (parts.length !== 2 || Number.isNaN(parts[0]) || Number.isNaN(parts[1])) return null;
-      return parts;
-    }
-    function sameScorePair(a, b) {
-      if (!a || !b) return false;
-      return Number(a[0]) === Number(b[0]) && Number(a[1]) === Number(b[1]);
-    }
-    function buildStretchRuns(gameCode) {
-      const rows = getRotationRows(gameCode)
-        .filter(r => r && r.team_key && r.lineup_players && r.segment_start_second !== null && r.segment_end_second !== null)
-        .slice()
-        .sort((a,b) => Number(a.segment_start_second || 0) - Number(b.segment_start_second || 0));
 
+    // Score flow normalizado para a ordem da página (teams[0] = casa)
+    function scoreFlowPoints(meta) {
+      const flow = RAW_SCORE_FLOW, teams = meta.teams || [];
+      if (!flow || !flow.pts || flow.pts.length < 2 || teams.length < 2) return null;
+      const homeIsT1 = flow.t1 === teams[0].team_key || flow.t2 !== teams[0].team_key;
+      return flow.pts.map(p => {
+        const hs = homeIsT1 ? p[1] : p[2], as = homeIsT1 ? p[2] : p[1];
+        return { t: p[0], hs, as, m: hs - as };
+      });
+    }
+    function flowClock(t) {
+      const periods = (RAW_SCORE_FLOW && RAW_SCORE_FLOW.periods) || [];
+      if (!periods.length) return '';
+      const per = periods.find(p => t >= p[0] && t <= p[1]) || periods[periods.length - 1];
+      const left = Math.max(0, Math.round(per[1] - t));
+      return per[2] + ' ' + String(Math.floor(left / 60)).padStart(2, '0') + ':' + String(left % 60).padStart(2, '0');
+    }
+    // Parciais sem resposta (ex.: 12-0), a partir do play-by-play. side 'H' = teams[0], 'A' = teams[1]
+    function scoringRuns(meta) {
+      const pts = scoreFlowPoints(meta);
+      if (!pts) return [];
       const runs = [];
-      for (const row of rows) {
-        const last = runs[runs.length - 1];
-        const contiguousClock = last && Number(last.segment_end_second || 0) === Number(row.segment_start_second || 0);
-        const contiguousScore = last && sameScorePair(parseScorePair(last.score_end), parseScorePair(row.score_start));
-        const sameLineup = last && last.team_key === row.team_key && last.lineup_players === row.lineup_players;
-
-        if (sameLineup && (contiguousClock || contiguousScore)) {
-          last.segment_end_second = row.segment_end_second;
-          last.segment_net = Number(last.segment_net || 0) + Number(row.segment_net || 0);
-          last.score_end = row.score_end || last.score_end;
-        } else {
-          runs.push({
-            game_code: row.game_code,
-            team_key: row.team_key,
-            team_name: row.team_name,
-            lineup_players: row.lineup_players,
-            segment_start_second: row.segment_start_second,
-            segment_end_second: row.segment_end_second,
-            segment_net: Number(row.segment_net || 0),
-            score_start: row.score_start || '',
-            score_end: row.score_end || '',
-          });
+      let cur = null;
+      for (let i = 1; i < pts.length; i++) {
+        const dh = pts[i].hs - pts[i - 1].hs, da = pts[i].as - pts[i - 1].as;
+        const who = dh > 0 && da === 0 ? 'H' : (da > 0 && dh === 0 ? 'A' : null);
+        if (who && cur && cur.side === who) { cur.pts += dh + da; cur.t1 = pts[i].t; cur.end = pts[i]; }
+        else {
+          if (cur) runs.push(cur);
+          cur = who ? { side: who, pts: dh + da, t0: pts[i - 1].t, t1: pts[i].t, start: pts[i - 1], end: pts[i] } : null;
         }
       }
-
-      return runs
-        .filter(r => r.segment_net !== null && r.segment_net !== undefined && !Number.isNaN(Number(r.segment_net)))
-        .sort((a,b) => {
-          const diff = Math.abs(Number(b.segment_net || 0)) - Math.abs(Number(a.segment_net || 0));
-          if (diff !== 0) return diff;
-          return Number(a.segment_start_second || 0) - Number(b.segment_start_second || 0);
-        });
-    }
-
-    function compositePerformance(row) {
-      const pts = Number(row.points || 0);
-      const reb = Number(row.rebounds_total || 0);
-      const ast = Number(row.assists || 0);
-      const stl = Number(row.steals || 0);
-      const blk = Number(row.blocks || 0);
-      const pm = Number(row.plus_minus || 0);
-      return pts + reb * 1.2 + ast * 1.6 + stl * 2.2 + blk * 2.2 + pm * 0.15;
+      if (cur) runs.push(cur);
+      return runs.sort((a, b) => (b.pts - a.pts) || (a.t0 - b.t0));
     }
 
     function buildPhaseOptions() {
@@ -482,7 +472,7 @@ async function loadGameData(gameCode) {
         if (phase && !phases.includes(phase)) phases.push(phase);
       });
       select.innerHTML = phases.length
-        ? phases.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('')
+        ? phases.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(phaseLabel(p))}</option>`).join('')
         : '<option value="">All phases</option>';
     }
 
@@ -543,13 +533,10 @@ async function loadGameData(gameCode) {
       return RAW_GAME_CONTEXT.find(r => r.game_code === gameCode && r.team_key === teamKey) || null;
     }
 
-    function estPossessionsFromPlayers(gameCode, teamKey) {
-      const rows = RAW_PLAYERS.filter(r => r.game_code === gameCode && r.team_key === teamKey);
-      const fga = rows.reduce((s,r) => s + (r.fga || 0), 0);
-      const orb = rows.reduce((s,r) => s + (r.rebounds_offensive || 0), 0);
-      const tov = rows.reduce((s,r) => s + (r.turnovers || 0), 0);
-      const fta = rows.reduce((s,r) => s + (r.fta || 0), 0);
-      return fga - orb + tov + 0.44 * fta;
+    // Posses do jogo = 100 x pontos / OffRtg (mesma base do OffRtg do game_context)
+    function contextPossessions(c) {
+      if (!c || c.score == null || !c.off_rating) return null;
+      return 100 * Number(c.score) / Number(c.off_rating);
     }
 
     function renderGameHeader(meta, totals) {
@@ -572,9 +559,8 @@ async function loadGameData(gameCode) {
         return `<div class="${cls}"><div class="team-name">${title}</div><div class="team-key">${escapeHtml(key || '')}</div></div>`;
       }
 
-      const periodKeys = Object.keys(firstTotal.period_scores || {}).sort();
-      const periodStrip = periodKeys.map(k => {
-        const label = k.replace('_score','').toUpperCase();
+      const periodStrip = periodKeys(firstTotal.period_scores).map(k => {
+        const label = periodLabel(k);
         return `<span class="period-pill">${label}: ${fmtInt(firstTotal.period_scores?.[k])} - ${fmtInt(secondTotal.period_scores?.[k])}</span>`;
       }).join('');
 
@@ -594,7 +580,7 @@ async function loadGameData(gameCode) {
           </div>
           ${teamHtml(secondName, second.team_key, secondLink, true)}
         </div>
-        <div class="game-meta">${escapeHtml([meta.round ? 'Round ' + meta.round : '', meta.game_date || '', firstTotal.game_in_ot ? 'OT' : ''].filter(Boolean).join(' · '))}</div>
+        <div class="game-meta">${escapeHtml([phaseLabel(meta.phase), meta.round ? 'Round ' + meta.round : '', meta.date_label || fmtDate(meta.game_date), firstTotal.game_in_ot ? 'OT' : ''].filter(Boolean).join(' · '))}</div>
         <div class="period-strip">${periodStrip}</div>
         <div class="hero-actions">${actions}</div>
       `;
@@ -606,8 +592,8 @@ async function loadGameData(gameCode) {
       const htmlBlocks = gamesTeams.map(team => {
         const s = buildTeamSummaryFromPlayers(meta.game_code, team.team_key);
         const c = getContextRow(meta.game_code, team.team_key);
-        const poss = estPossessionsFromPlayers(meta.game_code, team.team_key);
-        const offRtg = c?.off_rating ?? (poss > 0 ? ((s.points || 0) * 100.0 / poss) : null);
+        const poss = contextPossessions(c);
+        const offRtg = c?.off_rating ?? null;
         return `
           <div class="team-summary-card">
             <div class="team-summary-title">${escapeHtml(team.team_name || team.team_key || '')}</div>
@@ -615,10 +601,7 @@ async function loadGameData(gameCode) {
               <div class="metric-card"><div class="metric-label">Points</div><div class="metric-value">${fmtInt(s.points)}</div></div>
               <div class="metric-card"><div class="metric-label">Poss</div><div class="metric-value">${fmtNum(poss)}</div></div>
               <div class="metric-card"><div class="metric-label">OffRtg</div><div class="metric-value">${fmtNum(offRtg)}</div></div>
-              <div class="metric-card"><div class="metric-label">eFG%</div><div class="metric-value">${fmtPct(c?.efg_pct_off)}</div></div>
-              <div class="metric-card"><div class="metric-label">TOV%</div><div class="metric-value">${fmtPct(c?.tov_pct_off)}</div></div>
-              <div class="metric-card"><div class="metric-label">ORB%</div><div class="metric-value">${fmtPct(c?.orb_pct_off)}</div></div>
-              <div class="metric-card"><div class="metric-label">FT Rate</div><div class="metric-value">${fmtPct(c?.ftr_off)}</div></div>
+              <div class="metric-card"><div class="metric-label">DefRtg</div><div class="metric-value">${fmtNum(c?.def_rating)}</div></div>
               <div class="metric-card"><div class="metric-label">FG / 3PT / FT</div><div class="metric-value" style="font-size:16px;">${escapeHtml(s.fg_text)} · ${escapeHtml(s.tp_text)} · ${escapeHtml(s.ft_text)}</div></div>
             </div>
           </div>
@@ -627,30 +610,33 @@ async function loadGameData(gameCode) {
       document.getElementById('team-summary').innerHTML = `<div class="summary-grid">${htmlBlocks}</div>`;
     }
 
+    // Médias de época nos OUTROS jogos: ratings por posses (R-MET-11), pace e four factors = médias por jogo
     function getSeasonAverages(teamKey, currentGameCode) {
-      const rows = RAW_GAME_CONTEXT.filter(r =>
-        r.team_key === teamKey &&
-        r.game_code !== currentGameCode
-      );
-
-      if (!rows.length) return null;
-
-      function avg(key) {
-        const vals = rows.map(r => r[key]).filter(v => v !== null && v !== undefined && !Number.isNaN(v));
-        if (!vals.length) return null;
-        return vals.reduce((a,b) => a + b, 0) / vals.length;
+      const t = (RAW_TEAM_SEASON || {})[teamKey];
+      if (!t) return null;
+      const c = getContextRow(currentGameCode, teamKey);
+      const g = t.g - (c ? 1 : 0);
+      if (g < 1) return null;
+      const out = {};
+      const cPoss = contextPossessions(c);
+      const cOppPoss = (c && c.opp_score != null && c.def_rating) ? 100 * Number(c.opp_score) / Number(c.def_rating) : null;
+      if (t.rtg_ok && (!c || (cPoss != null && cOppPoss != null))) {
+        const pts = t.pts - (c ? Number(c.score) : 0), poss = t.poss - (c ? cPoss : 0);
+        const opp = t.opp_pts - (c ? Number(c.opp_score) : 0), oppPoss = t.opp_poss - (c ? cOppPoss : 0);
+        out.off_rating = poss > 0 ? 100 * pts / poss : null;
+        out.def_rating = oppPoss > 0 ? 100 * opp / oppPoss : null;
+        out.net_rating = (out.off_rating != null && out.def_rating != null) ? out.off_rating - out.def_rating : null;
+      } else {
+        out.off_rating = out.def_rating = out.net_rating = null;
       }
-
-      return {
-        off_rating: avg('off_rating'),
-        def_rating: avg('def_rating'),
-        net_rating: avg('net_rating'),
-        pace: avg('pace'),
-        efg_pct_off: avg('efg_pct_off'),
-        tov_pct_off: avg('tov_pct_off'),
-        orb_pct_off: avg('orb_pct_off'),
-        ftr_off: avg('ftr_off'),
-      };
+      ['pace', 'efg_pct_off', 'tov_pct_off', 'orb_pct_off', 'ftr_off'].forEach(k => {
+        const cv = c ? c[k] : null;
+        const has = cv !== null && cv !== undefined && !Number.isNaN(cv);
+        const n = t['n_' + k] - (has ? 1 : 0), sum = t['sum_' + k] - (has ? Number(cv) : 0);
+        out[k] = n > 0 ? sum / n : null;
+      });
+      out.g = g;
+      return out;
     }
 
     function renderGameVsSeason(meta) {
@@ -688,8 +674,9 @@ async function loadGameData(gameCode) {
           const valueFmt = m.pct ? fmtPct : fmtNum;
           const deltaFmt = m.pct ? fmtSignedPct : (v => fmtSigned(v, 1));
           const lowerIsBetter = ['def_rating', 'tov_pct_off'].includes(m.key);
+          const neutral = m.key === 'pace';  // mais posses não é melhor nem pior
           let deltaClass = '';
-          if (delta !== null && Number(delta) !== 0) {
+          if (!neutral && delta !== null && Number(delta) !== 0) {
             const isGood = lowerIsBetter ? Number(delta) < 0 : Number(delta) > 0;
             deltaClass = isGood ? 'delta-good' : 'delta-bad';
           }
@@ -697,7 +684,7 @@ async function loadGameData(gameCode) {
             <div class="metric-card">
               <div class="metric-label">${escapeHtml(m.label)}</div>
               <div class="metric-value">${valueFmt(gv)}</div>
-              <div class="player-sub">Season ${valueFmt(sv)} · <span class="${deltaClass}">Δ ${delta === null ? '—' : deltaFmt(delta)}</span></div>
+              <div class="player-sub">Season ${sv === null || sv === undefined ? '—' : valueFmt(sv)} · <span class="${deltaClass}">Δ ${delta === null ? '—' : deltaFmt(delta)}</span></div>
             </div>
           `;
         }).join('');
@@ -705,6 +692,7 @@ async function loadGameData(gameCode) {
         return `
           <div class="team-summary-card">
             <div class="team-summary-title">${escapeHtml(team.team_name || team.team_key || '')}</div>
+            <div class="player-sub" style="margin-bottom:8px">Season = the other ${season.g} game${season.g === 1 ? '' : 's'} of the season</div>
             <div class="metrics-grid">${rows}</div>
           </div>
         `;
@@ -713,65 +701,77 @@ async function loadGameData(gameCode) {
       document.getElementById('game-vs-season').innerHTML = `<div class="summary-grid">${blocks}</div>`;
     }
 
+    // Four factors: direção (TOV% menos é melhor) e pesos de Dean Oliver para escolher o fator decisivo
+    const FOUR_FACTORS = [
+      { key: 'efg_pct_off', label: 'eFG%', higherIsBetter: true, weight: 0.40 },
+      { key: 'tov_pct_off', label: 'TOV%', higherIsBetter: false, weight: 0.25 },
+      { key: 'orb_pct_off', label: 'ORB%', higherIsBetter: true, weight: 0.20 },
+      { key: 'ftr_off', label: 'FT Rate', higherIsBetter: true, weight: 0.15 },
+    ];
+    function factorEdge(f, av, bv) {
+      if (av == null || bv == null || Number.isNaN(av) || Number.isNaN(bv) || av === bv) return null;
+      const aBetter = f.higherIsBetter ? av > bv : av < bv;
+      return { side: aBetter ? 0 : 1, gap: Math.abs(av - bv), weighted: f.weight * Math.abs(av - bv) };
+    }
+
     function renderQuickRead(meta) {
       const teams = meta.teams || [];
-      const rows = RAW_PLAYERS.filter(r => r.game_code === meta.game_code);
-      const topPerformer = rows.slice().sort((a,b) => compositePerformance(b) - compositePerformance(a))[0] || null;
-      const contexts = teams.map(t => ({ team: t, ctx: getContextRow(meta.game_code, t.team_key) || {} }));
-      const factorCandidates = [];
-      ['efg_pct_off','tov_pct_off','orb_pct_off','ftr_off','pace'].forEach(key => {
-        if (contexts.length < 2) return;
-        const a = contexts[0].ctx[key], b = contexts[1].ctx[key];
-        if (a === null || a === undefined || b === null || b === undefined || Number.isNaN(a) || Number.isNaN(b)) return;
-        factorCandidates.push({ key, diff: Math.abs(Number(a) - Number(b)), a: Number(a), b: Number(b) });
-      });
-      factorCandidates.sort((x,y) => y.diff - x.diff);
-      const topFactor = factorCandidates[0] || null;
-
-      const stretches = buildStretchRuns(meta.game_code);
-      const bestStretch = stretches[0] || null;
-      const margin = (() => {
-        const totals = RAW_TEAM_TOTALS.filter(t => t.game_code === meta.game_code);
-        if (totals.length < 2) return null;
-        return Number(totals[0].score || 0) - Number(totals[1].score || 0);
-      })();
-
-      const cards = [
-        {
-          label: 'Final Margin',
-          title: margin === null ? '—' : fmtSigned(margin, 0),
-          sub: teams.length >= 2 ? `${escapeHtml(teams[0].team_key || '')} vs ${escapeHtml(teams[1].team_key || '')}` : 'Game result'
-        },
-        {
-          label: 'Top Performer',
-          title: topPerformer ? escapeHtml(topPerformer.player_name || '') : '—',
-          sub: topPerformer ? `${fmtInt(topPerformer.points)} pts · ${fmtInt(topPerformer.rebounds_total)} reb · ${fmtInt(topPerformer.assists)} ast` : 'No player data'
-        },
-        {
-          label: 'Biggest Team Edge',
-          title: topFactor ? escapeHtml(topFactor.key.replaceAll('_pct_off','').replaceAll('_',' ').toUpperCase()) : '—',
-          sub: topFactor && teams.length >= 2 ? `${escapeHtml(teams[topFactor.a >= topFactor.b ? 0 : 1].team_key || '')} led this factor most clearly` : 'No factor edge'
-        },
-        {
-          label: 'Strongest Stretch',
-          title: bestStretch ? `${escapeHtml(bestStretch.team_key || '')} ${fmtSigned(bestStretch.segment_net, 0)}` : '—',
-          sub: bestStretch ? `${secsToClock(bestStretch.segment_start_second)}–${secsToClock(bestStretch.segment_end_second)} · ${escapeHtml(bestStretch.lineup_players || '')}` : 'No rotation layer'
+      const totals = RAW_TEAM_TOTALS.filter(t => t.game_code === meta.game_code);
+      const cards = [];
+      if (teams.length >= 2) {
+        const ta = totals.find(t => t.team_key === teams[0].team_key), tb = totals.find(t => t.team_key === teams[1].team_key);
+        if (ta && tb && ta.score != null && tb.score != null) {
+          const diff = Number(ta.score) - Number(tb.score);
+          const winner = diff >= 0 ? teams[0] : teams[1];
+          let sub = `${escapeHtml(teams[0].team_key)} ${fmtInt(ta.score)} - ${fmtInt(tb.score)} ${escapeHtml(teams[1].team_key)}`;
+          const half = ['p1_score', 'p2_score'];
+          if (half.every(k => ta.period_scores?.[k] != null && tb.period_scores?.[k] != null)) {
+            const ha = ta.period_scores.p1_score + ta.period_scores.p2_score, hb = tb.period_scores.p1_score + tb.period_scores.p2_score;
+            sub += ` · Half time ${ha}-${hb}`;
+          }
+          cards.push({ label: 'Result', title: diff === 0 ? 'Tied' : `${escapeHtml(winner.team_key)} by ${Math.abs(diff)}`, sub });
         }
-      ];
-
-      document.getElementById('quick-read').innerHTML = `<div class="quick-grid">${cards.map(card => `
+        const ca = getContextRow(meta.game_code, teams[0].team_key) || {}, cb = getContextRow(meta.game_code, teams[1].team_key) || {};
+        const edges = FOUR_FACTORS.map(f => ({ f, e: factorEdge(f, ca[f.key], cb[f.key]) })).filter(x => x.e);
+        edges.sort((x, y) => y.e.weighted - x.e.weighted);
+        if (edges.length) {
+          const { f, e } = edges[0];
+          cards.push({
+            label: 'Decisive Factor',
+            title: `${escapeHtml(f.label)} · ${escapeHtml(teams[e.side].team_key)}`,
+            sub: `${escapeHtml(teams[0].team_key)} ${fmtPct(ca[f.key])} vs ${fmtPct(cb[f.key])} ${escapeHtml(teams[1].team_key)}${f.higherIsBetter ? '' : ' (lower is better)'} · biggest weighted four-factor gap`
+          });
+        }
+        // Upset? — mesmo modelo e critério das páginas de jornada (Upset of the round)
+        const pg = RAW_PREGAME;
+        if (pg && pg.p != null && ta && tb && ta.score !== tb.score) {
+          const pHome = pg.home === teams[1].team_key ? 1 - Number(pg.p) : Number(pg.p);
+          const homeWon = Number(ta.score) > Number(tb.score);
+          const pWinner = homeWon ? pHome : 1 - pHome;
+          const winner = homeWon ? teams[0] : teams[1];
+          const pct = Math.round(pWinner * 100);
+          cards.push({
+            label: 'Upset?',
+            title: pWinner < 0.5 ? `Yes · ${escapeHtml(winner.team_key)} won at ${pct}%` : `No · ${escapeHtml(winner.team_key)} was the favourite`,
+            sub: `Before tip-off: ${escapeHtml(teams[0].team_key)} ${Math.round(pHome * 100)}% · ${escapeHtml(teams[1].team_key)} ${100 - Math.round(pHome * 100)}% (PBA model, earlier games only)`
+          });
+        }
+      }
+      document.getElementById('quick-read').innerHTML = cards.length
+        ? `<div class="quick-grid auto">${cards.map(card => `
         <div class="quick-card">
           <div class="quick-label">${card.label}</div>
           <div class="quick-title">${card.title}</div>
           <div class="quick-sub">${card.sub}</div>
         </div>
-      `).join('')}</div>`;
+      `).join('')}</div>`
+        : '<div class="empty">No game data.</div>';
     }
 
     function renderTopPerformers(meta) {
       const rows = RAW_PLAYERS
         .filter(r => r.game_code === meta.game_code)
-        .sort((a,b) => compositePerformance(b) - compositePerformance(a))
+        .sort((a,b) => gameScore(b) - gameScore(a))
         .slice(0, 6);
 
       if (!rows.length) {
@@ -781,40 +781,41 @@ async function loadGameData(gameCode) {
 
       document.getElementById('top-performers').innerHTML = `<div class="performers-grid">${rows.map((row, idx) => `
         <div class="performer-card">
-          <div class="performer-rank">#${idx + 1} performer</div>
+          <div class="performer-rank">#${idx + 1} by Game Score</div>
           <div class="performer-name">${playerNameHtml(row)}</div>
           <div class="performer-meta">${escapeHtml(row.team_key || '')} · ${escapeHtml(row.playing_position || '—')} · ${escapeHtml(row.minutes || '')}</div>
           <div class="performer-score">${fmtInt(row.points)} pts · ${fmtInt(row.rebounds_total)} reb · ${fmtInt(row.assists)} ast</div>
-          <div class="performer-meta">+/- ${fmtInt(row.plus_minus)} · TS ${fmtPct(row.ts_pct)}</div>
+          <div class="performer-meta">Game Score ${fmtNum(gameScore(row))} · +/- ${fmtSigned(row.plus_minus, 0)} · TS ${fmtPct(row.ts_pct)}</div>
         </div>
       `).join('')}</div>`;
     }
 
     function renderGameFlow(meta) {
-      const rows = buildStretchRuns(meta.game_code).slice(0, 6);
-
-      if (!rows.length) {
-        document.getElementById('game-flow').innerHTML = '<div class="empty">No rotation timeline available for this game.</div>';
+      const root = document.getElementById('game-flow');
+      const teams = meta.teams || [];
+      const runs = scoringRuns(meta);
+      if (!runs.length || teams.length < 2) {
+        root.innerHTML = '<div class="empty">No play-by-play score data for this game.</div>';
         return;
       }
-
-      document.getElementById('game-flow').innerHTML = `<div class="flow-grid">${rows.map(row => {
-        const rotationHref = buildRotationHref(row.team_key, row.game_code);
-        const scoreText = row.score_start && row.score_end ? `${row.score_start} → ${row.score_end}` : '';
-        return `
+      const cols = [['H', teams[0]], ['A', teams[1]]].map(([side, team]) => {
+        const top = runs.filter(r => r.side === side).slice(0, 2);
+        const href = buildRotationHref(team.team_key, meta.game_code);
+        const cards = top.length ? top.map(r => `
           <div class="flow-card">
             <div class="flow-top">
               <div>
-                <div class="flow-team">${rotationHref ? `<a class="team-link" href="${rotationHref}">${escapeHtml(row.team_name || row.team_key || '')}</a>` : escapeHtml(row.team_name || row.team_key || '')}</div>
-                <div class="flow-time">${secsToClock(row.segment_start_second)}–${secsToClock(row.segment_end_second)}</div>
+                <div class="flow-team">${escapeHtml(team.team_name || team.team_key || '')}</div>
+                <div class="flow-time">${escapeHtml(flowClock(r.t0))} → ${escapeHtml(flowClock(r.t1))}</div>
               </div>
-              <div class="flow-net ${Number(row.segment_net) >= 0 ? 'good' : 'bad'}">${fmtSigned(row.segment_net, 0)}</div>
+              <div class="flow-net good">${r.pts}-0</div>
             </div>
-            <div class="flow-lineup">${escapeHtml(row.lineup_players || '')}</div>
-            <div class="flow-score">${escapeHtml(scoreText)}</div>
-          </div>
-        `;
-      }).join('')}</div>`;
+            <div class="flow-score">${escapeHtml(teams[0].team_key)} ${r.start.hs}-${r.start.as} → ${r.end.hs}-${r.end.as} ${escapeHtml(teams[1].team_key)}</div>
+          </div>`).join('') : `<div class="empty">${escapeHtml(team.team_key)}: no scoring run.</div>`;
+        const link = href ? `<a class="hero-action" href="${href}">${escapeHtml(team.team_key)} lineups in Rotation Timeline</a>` : '';
+        return `<div>${cards}<div style="margin-top:10px">${link}</div></div>`;
+      }).join('');
+      root.innerHTML = `<div class="flow-grid">${cols}</div>`;
     }
 
     function renderScoreFlow(meta) {
@@ -826,11 +827,7 @@ async function loadGameData(gameCode) {
         return;
       }
       const home = teams[0], away = teams[1];
-      const homeIsT1 = flow.t1 === home.team_key || flow.t2 !== home.team_key;
-      const pts = flow.pts.map(p => {
-        const hs = homeIsT1 ? p[1] : p[2], as = homeIsT1 ? p[2] : p[1];
-        return { t: p[0], hs, as, m: hs - as };
-      });
+      const pts = scoreFlowPoints(meta);
       const total = Math.max(...flow.periods.map(p => p[1]), pts[pts.length - 1].t, 1);
       // stats
       let maxH = { v: 0, t: 0, s: '' }, maxA = { v: 0, t: 0, s: '' }, changes = 0, ties = 0, lastSign = 0;
@@ -841,26 +838,14 @@ async function loadGameData(gameCode) {
         if (i > 0 && sign === 0 && pts[i - 1].m !== 0) ties += 1;
         if (sign !== 0) { if (lastSign !== 0 && sign !== lastSign) changes += 1; lastSign = sign; }
       });
-      let best = { team: null, pts: 0, opp: 0, t0: 0, t1: 0 }, cur = { team: null, pts: 0, t0: 0, t1: 0 };
-      for (let i = 1; i < pts.length; i++) {
-        const dh = pts[i].hs - pts[i - 1].hs, da = pts[i].as - pts[i - 1].as;
-        const who = dh > 0 && da === 0 ? 'H' : (da > 0 && dh === 0 ? 'A' : null);
-        if (who && who === cur.team) { cur.pts += dh + da; cur.t1 = pts[i].t; }
-        else if (who) { cur = { team: who, pts: dh + da, t0: pts[i - 1].t, t1: pts[i].t }; }
-        else { cur = { team: null, pts: 0, t0: 0, t1: 0 }; }
-        if (cur.team && cur.pts > best.pts) best = { ...cur };
-      }
-      function gameClock(t) {
-        const per = flow.periods.find(p => t >= p[0] && t <= p[1]) || flow.periods[flow.periods.length - 1];
-        const left = Math.max(0, per[1] - t);
-        return per[2] + ' ' + String(Math.floor(left / 60)).padStart(2, '0') + ':' + String(Math.round(left % 60)).padStart(2, '0');
-      }
+      const best = scoringRuns(meta)[0] || null;
+      const gameClock = flowClock;
       const hName = home.team_key || 'Home', aName = away.team_key || 'Away';
       const stats = [
         ['Largest lead ' + hName, maxH.v > 0 ? '+' + maxH.v : '—', maxH.v > 0 ? gameClock(maxH.t) + ' · ' + maxH.s : 'Never led'],
         ['Largest lead ' + aName, maxA.v > 0 ? '+' + maxA.v : '—', maxA.v > 0 ? gameClock(maxA.t) + ' · ' + maxA.s : 'Never led'],
         ['Lead changes', String(changes), ties + ' tie' + (ties === 1 ? '' : 's')],
-        ['Biggest run', best.team ? best.pts + '-0 ' + (best.team === 'H' ? hName : aName) : '—', best.team ? gameClock(best.t0) + ' → ' + gameClock(best.t1) : ''],
+        ['Biggest run', best ? best.pts + '-0 ' + (best.side === 'H' ? hName : aName) : '—', best ? gameClock(best.t0) + ' → ' + gameClock(best.t1) : ''],
       ];
       // chart
       const W = 1100, H = 300, padL = 44, padR = 16, padT = 16, padB = 30;
@@ -966,8 +951,8 @@ async function loadGameData(gameCode) {
       const totals = RAW_TEAM_TOTALS.filter(t => t.game_code === meta.game_code);
       const teams = meta.teams || [], a = teams[0] || {}, b = teams[1] || {};
       const ta = totals.find(t => t.team_key === a.team_key) || {}, tb = totals.find(t => t.team_key === b.team_key) || {};
-      const pk = Object.keys(ta.period_scores || {}).sort();
-      const qrow = pk.length ? `<table class="pg-table pg-q"><thead><tr><th>Team</th>${pk.map(k => `<th>${k.replace('_score', '').toUpperCase()}</th>`).join('')}<th>Final</th></tr></thead><tbody>` +
+      const pk = periodKeys(ta.period_scores);
+      const qrow = pk.length ? `<table class="pg-table pg-q"><thead><tr><th>Team</th>${pk.map(k => `<th>${periodLabel(k)}</th>`).join('')}<th>Final</th></tr></thead><tbody>` +
         [[a, ta], [b, tb]].map(([t, tt]) => `<tr><td>${escapeHtml(t.team_name || t.team_key || '')}</td>${pk.map(k => `<td>${fmtInt(tt.period_scores?.[k])}</td>`).join('')}<td><b>${fmtInt(tt.score)}</b></td></tr>`).join('') + '</tbody></table>' : '';
       const ca = getContextRow(meta.game_code, a.team_key) || {}, cb = getContextRow(meta.game_code, b.team_key) || {};
       const fac = [['eFG%', 'efg_pct_off', true], ['TOV%', 'tov_pct_off', false], ['ORB%', 'orb_pct_off', true], ['FT Rate', 'ftr_off', true], ['OffRtg', 'off_rating', true], ['Pace', 'pace', null]];
@@ -982,7 +967,7 @@ async function loadGameData(gameCode) {
       const chart = svgEl ? svgEl.outerHTML.replace('id="sf-svg"', 'id="pg-svg"').replaceAll('#e5e7eb', '#0f172a').replaceAll('#1f2937', '#e5e7eb').replaceAll('#334155', '#94a3b8').replaceAll('#94a3b8', '#475569') : '';
       const kp = pgKeyPoints(meta, totals);
       const title = `${a.team_name || a.team_key} ${fmtInt(ta.score)} - ${fmtInt(tb.score)} ${b.team_name || b.team_key}`;
-      return `<div class="pg-head"><div class="pg-eyebrow">POST-GAME REPORT</div><h1>${escapeHtml(title)}</h1><div class="pg-meta">${escapeHtml([meta.phase, meta.round ? 'Round ' + meta.round : '', meta.game_date, ta.game_in_ot ? 'OT' : ''].filter(Boolean).join(' · '))}</div></div>` +
+      return `<div class="pg-head"><div class="pg-eyebrow">POST-GAME REPORT</div><h1>${escapeHtml(title)}</h1><div class="pg-meta">${escapeHtml([phaseLabel(meta.phase), meta.round ? 'Round ' + meta.round : '', meta.date_label || fmtDate(meta.game_date), ta.game_in_ot ? 'OT' : ''].filter(Boolean).join(' · '))}</div></div>` +
         qrow + (kp.length ? `<h2>Key points</h2><ul class="pg-keys">${kp.map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul>` : '') +
         `<h2>Score flow</h2>${sfStats ? `<div class="pg-kpis">${sfStats}</div>` : ''}${chart ? `<div class="pg-chart">${chart}</div>` : '<p class="pg-mut">No play-by-play score data.</p>'}` +
         `<h2>Four factors</h2><table class="pg-table pg-f"><thead><tr><th>Factor</th><th>${escapeHtml(a.team_key || '')}</th><th>${escapeHtml(b.team_key || '')}</th><th>Edge</th></tr></thead><tbody>${facRows}</tbody></table>` +
@@ -1005,29 +990,23 @@ async function loadGameData(gameCode) {
       const b = teams[1] || {};
       const ca = getContextRow(meta.game_code, a.team_key) || {};
       const cb = getContextRow(meta.game_code, b.team_key) || {};
-      const factors = [
-        { key:'efg_pct_off', label:'eFG%' },
-        { key:'tov_pct_off', label:'TOV%' },
-        { key:'orb_pct_off', label:'ORB%' },
-        { key:'ftr_off', label:'FT Rate' },
-      ];
-
-      const cards = factors.map(f => {
+      const cards = FOUR_FACTORS.map(f => {
         const av = ca[f.key];
         const bv = cb[f.key];
+        const e = factorEdge(f, av, bv);
         const maxv = Math.max(av || 0, bv || 0, 0.0001);
         const aw = av != null ? Math.max(0, (av / maxv) * 100) : 0;
         const bw = bv != null ? Math.max(0, (bv / maxv) * 100) : 0;
         return `
           <div class="factor-card">
-            <div class="factor-title">${escapeHtml(f.label)}</div>
+            <div class="factor-title">${escapeHtml(f.label)}${f.higherIsBetter ? '' : ' <span class="factor-note">lower is better</span>'}</div>
             <div class="factor-row">
-              <div class="factor-side">${fmtPct(av)}</div>
+              <div class="factor-side${e && e.side === 0 ? ' edge' : ''}">${fmtPct(av)}</div>
               <div class="factor-bar">
                 <div class="factor-fill left" style="width:${aw}%"></div>
                 <div class="factor-fill right" style="width:${bw}%"></div>
               </div>
-              <div class="factor-side right">${fmtPct(bv)}</div>
+              <div class="factor-side right${e && e.side === 1 ? ' edge' : ''}">${fmtPct(bv)}</div>
             </div>
             <div class="factor-team-labels">
               <div>${escapeHtml(a.team_key || '')}</div>
@@ -1077,7 +1056,6 @@ async function loadGameData(gameCode) {
           <td>${fmtInt(r.ftm)}/${fmtInt(r.fta)}</td>
           <td>${fmtPct(r.efg_pct)}</td>
           <td>${fmtPct(r.ts_pct)}</td>
-          <td>${fmtNum(r.pts_per_shot)}</td>
           <td>${fmtNum(r.reb_per40)}</td>
           <td>${fmtNum(r.ast_per40)}</td>
           <td>${fmtNum(r.tov_per40)}</td>
@@ -1091,7 +1069,7 @@ async function loadGameData(gameCode) {
             <table>
               <thead>
                 <tr>
-                  <th>S/B</th><th>Player</th><th>Min</th><th>Pts</th><th>Reb</th><th>Ast</th><th>Stl</th><th>Blk</th><th>Tov</th><th>PF</th><th>+/-</th><th>FG</th><th>3PT</th><th>FT</th><th>eFG%</th><th>TS%</th><th>Pts/Sh</th><th>Reb/40</th><th>Ast/40</th><th>Tov/40</th>
+                  <th>S/B</th><th>Player</th><th>Min</th><th>Pts</th><th>Reb</th><th>Ast</th><th>Stl</th><th>Blk</th><th>Tov</th><th>PF</th><th>+/-</th><th>FG</th><th>3PT</th><th>FT</th><th>eFG%</th><th>TS%</th><th>Reb/40</th><th>Ast/40</th><th>Tov/40</th>
                 </tr>
               </thead>
               <tbody>${body}</tbody>
@@ -1104,29 +1082,6 @@ async function loadGameData(gameCode) {
     function renderBoxscores(meta) {
       const html = (meta.teams || []).map(team => buildTeamTable(meta, team)).join('');
       document.getElementById('boxscore-tables').innerHTML = html;
-    }
-
-    function gameLeaders(meta) {
-      const rows = RAW_PLAYERS.filter(r => r.game_code === meta.game_code);
-      const leaders = [
-        ['Top Scorer', sortBy(rows, 'points')[0], r => fmtInt(r?.points) + ' pts'],
-        ['Top Rebounder', sortBy(rows, 'rebounds_total')[0], r => fmtInt(r?.rebounds_total) + ' reb'],
-        ['Top Assister', sortBy(rows, 'assists')[0], r => fmtInt(r?.assists) + ' ast'],
-        ['Best +/-', sortBy(rows, 'plus_minus')[0], r => fmtInt(r?.plus_minus)],
-        ['Most Minutes', sortBy(rows, 'minutes_decimal')[0], r => escapeHtml(r?.minutes || '')],
-      ];
-
-      document.getElementById('game-leaders').innerHTML = `
-        <div class="leaders-grid">
-          ${leaders.map(([label, row, valueFn]) => `
-            <div class="leader-card">
-              <div class="leader-label">${escapeHtml(label)}</div>
-              <div class="leader-player">${row ? playerNameHtml(row) : ''}</div>
-              <div class="leader-value">${row ? valueFn(row) : ''}</div>
-            </div>
-          `).join('')}
-        </div>
-      `;
     }
 
     async function renderSelectedGame() {
@@ -1176,7 +1131,6 @@ async function loadGameData(gameCode) {
       renderTopPerformers(meta);
       renderGameFlow(meta);
       renderBoxscores(meta);
-      gameLeaders(meta);
       const pgBtn = document.getElementById('pg-print');
       if (pgBtn) pgBtn.addEventListener('click', () => printPostGameReport(meta));
     }

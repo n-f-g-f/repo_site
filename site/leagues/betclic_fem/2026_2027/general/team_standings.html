@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
   <meta charset="utf-8">
   <title>Team Standings</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -34,7 +34,7 @@
     th, td { padding:10px 12px; border-bottom:1px solid var(--line); white-space:nowrap; font-size:13px; text-align:right; vertical-align:middle; }
     th:first-child, td:first-child, th:nth-child(2), td:nth-child(2), th:nth-child(3), td:nth-child(3) { text-align:left; }
     thead th { position:sticky; top:0; z-index:1; background:var(--panel-2); }
-    tbody tr.row-top4 td:first-child { border-left:3px solid rgba(74,222,128,0.85); }
+    tbody tr.row-top td:first-child { border-left:3px solid rgba(74,222,128,0.85); }
     tbody tr.row-bottom td:first-child { border-left:3px solid rgba(248,113,113,0.75); }
     .team-link { color:inherit; text-decoration:none; font-weight:700; }
     .team-link:hover { text-decoration:underline; }
@@ -213,7 +213,7 @@
 </script><nav class="pba-context-nav"><a class="pba-context-nav-link" href="../../../../index.html">PBA Home</a><a class="pba-context-nav-link" href="../../index.html">Betclic Fem</a><a class="pba-context-nav-link" href="../index.html">Overview</a><a class="pba-context-nav-link" href="../analytics/index.html">Analytics</a><a class="pba-context-nav-link pba-context-nav-link-active" href="../general/index.html">General</a><a class="pba-context-nav-link" href="../scouting/index.html">Scouting</a><a class="pba-context-nav-link" href="../scouting/next_opponent.html">Next Opponent</a><a class="pba-context-nav-link" href="../scouting/recruitment.html">Recruitment</a><a class="pba-context-nav-link" href="../glossary.html">Glossary</a></nav><div class="pba-context-pill">Betclic Fem · 2026-2027</div></div><div class="pba-context-freshness"><span class="pba-context-freshness-dot"></span>Data through 21 Dec 2026</div></header>
   <div class="wrap">
     <h1>Team Standings</h1>
-    <div class="subtitle">League table by phase, with direct links to Team Hub pages. Records are computed per phase and never mix regular-season and playoff games. Ties are broken first by head-to-head record among tied teams, then by head-to-head point differential.</div>
+    <div class="subtitle">League table by phase, with links to the Team Hub pages. Records are computed per phase and never mix regular-season and playoff games. Teams level on wins and losses are ordered by the games between them (win %, then point difference, then points scored; recalculated among the teams still level), then by total point difference and total points scored.</div>
     <div class="toolbar">
       <div class="control" id="phase-wrap">
         <label for="phase-filter">Phase</label>
@@ -241,28 +241,7 @@
     <div class="card">
       <div class="table-wrap">
         <table>
-          <thead>
-            <tr>
-              <th id="rank-head">#</th>
-              <th>Team</th>
-              <th id="split-head" style="display:none;">Split</th>
-              <th>G</th>
-              <th>W</th>
-              <th>L</th>
-              <th>Win%</th>
-              <th>Diff/G</th>
-              <th>PF/G</th>
-              <th>PA/G</th>
-              <th>Home</th>
-              <th>Away</th>
-              <th>Strk</th>
-              <th>OffRtg</th>
-              <th>DefRtg</th>
-              <th>NetRtg</th>
-              <th>Pace</th>
-              <th>Last 5</th>
-            </tr>
-          </thead>
+          <thead id="standings-head"></thead>
           <tbody id="standings-body"></tbody>
         </table>
       </div>
@@ -295,11 +274,17 @@
       }).join('');
       return `<div class="form-stack"><span class="last5-record">${escapeHtml(record || '')}</span><div class="form-row">${pills}</div></div>`;
     }
+    function phaseLabel(p) {
+      const labels = PHASE_PAYLOADS.phase_labels || {};
+      if (labels[p]) return labels[p];
+      const t = String(p || '').replaceAll('_', ' ').trim();
+      return t ? t.charAt(0).toUpperCase() + t.slice(1).toLowerCase() : '';
+    }
     function sectionTitle(section) {
       const map = {
         overall: 'Overall standings',
-        home: 'Home record',
-        away: 'Away record',
+        home: 'Home games',
+        away: 'Away games',
         last5: 'Last 5 games',
         halftime: 'Ahead / Behind at Halftime',
         quarters: 'Quarter-result splits'
@@ -310,15 +295,26 @@
       const sel = document.getElementById('phase-filter');
       return (sel && sel.value) || PHASE_PAYLOADS.default || '';
     }
+    function zonesActive(section) {
+      const z = PHASE_PAYLOADS.zones;
+      if (!z || section !== 'overall') return null;
+      const phase = currentPhase();
+      // só na fase regular (ou fase única): numa 2.ª fase por grupos os lugares não se aplicam
+      if (PHASES.length > 1 && !String(phase).toUpperCase().startsWith('REGULAR')) return null;
+      return z;
+    }
     function sectionNote(section, split) {
       const phase = currentPhase();
-      const phaseTxt = phase ? ` · Phase: ${phase}` : '';
-      if (section === 'halftime') return `Showing final W-L record only in games where teams were ${split.toLowerCase()}.${phaseTxt}`;
-      if (section === 'quarters') return `Showing final W-L record only in games where teams ${split.toLowerCase()}.${phaseTxt}`;
-      if (section === 'home') return `Home-only standings for the selected phase.${phaseTxt}`;
-      if (section === 'away') return `Away-only standings for the selected phase.${phaseTxt}`;
-      if (section === 'last5') return `Form table limited to each team's five most recent games in this phase.${phaseTxt}`;
-      return `Standings for the selected phase, with team ratings and pace kept visible for context.${phaseTxt}`;
+      const phaseTxt = phase ? ` · Phase: ${phaseLabel(phase)}` : '';
+      const only = 'All values in the table come from these games only; teams without such games are not listed.';
+      if (section === 'halftime') return `Final record in games where the team was ${split.toLowerCase()}. ${only}${phaseTxt}`;
+      if (section === 'quarters') return `Final record in games where the team ${split.replace(/^(Won|Lost|Tied)/, m => m.toLowerCase())}. ${only}${phaseTxt}`;
+      if (section === 'home') return `Home games only. ${only}${phaseTxt}`;
+      if (section === 'away') return `Away games only. ${only}${phaseTxt}`;
+      if (section === 'last5') return `Each team's five most recent games in this phase.${phaseTxt}`;
+      const z = zonesActive(section);
+      const zoneTxt = z ? ` Green: playoff places (top ${z.top}). Red: relegation (bottom ${z.bottom}).` : '';
+      return `Ratings by possessions over the games of this phase; pace is the mean per game.${zoneTxt}${phaseTxt}`;
     }
     function getSectionRows(section, split='') {
       const rows = PAYLOADS[section] || [];
@@ -333,7 +329,7 @@
         select.innerHTML = '';
         return;
       }
-      select.innerHTML = PHASES.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
+      select.innerHTML = PHASES.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(phaseLabel(p))}</option>`).join('');
       select.value = PHASE_PAYLOADS.default;
       wrap.style.display = PHASES.length > 1 ? 'flex' : 'none';
     }
@@ -352,31 +348,35 @@
       if (chosen) select.value = chosen;
       return chosen;
     }
-    function renderSummaryCards(rows, section, split='') {
+    function renderSummaryCards(section, split='') {
       const root = document.getElementById('summary-grid');
-      if (!rows.length) {
-        root.innerHTML = '';
-        return;
-      }
-      const leader = rows[0];
-      const hottest = rows.slice().sort((a,b) => (b.win_pct - a.win_pct) || (b.point_diff - a.point_diff))[0];
-      const bestNet = rows.slice().sort((a,b) => ((b.net_rating ?? -999) - (a.net_rating ?? -999)))[0];
-      const fastest = rows.slice().sort((a,b) => ((b.pace ?? -999) - (a.pace ?? -999)))[0];
+      const overall = PAYLOADS.overall || [];
+      const rows = getSectionRows(section, split);
+      if (!overall.length) { root.innerHTML = ''; return; }
+      const leader = rows[0] || overall[0];
+      const num = v => (v === null || v === undefined || Number.isNaN(v)) ? -999 : Number(v);
+      // forma recente = registo nos últimos 5 jogos (não a % de vitórias da época)
+      const hottest = overall.slice().sort((a,b) => (num(b.last5_wins) - num(a.last5_wins)) || (num(b.last5_diff) - num(a.last5_diff)) || (a.rank - b.rank))[0];
+      const fastest = overall.slice().sort((a,b) => num(b.pace) - num(a.pace))[0];
+      const maxG = Math.max(...overall.map(r => Number(r.games || 0)));
+      const behind = overall.filter(r => Number(r.games || 0) < maxG);
       const cards = [
         {
-          label: section === 'overall' ? 'Phase leader' : sectionTitle(section),
+          label: section === 'overall' ? 'Phase leader' : (split || sectionTitle(section)) + ' · best record',
           title: escapeHtml(leader.team_name || ''),
-          sub: `${escapeHtml(leader.team_key || '')} · ${leader.wins}-${leader.losses} · ${fmtPct(leader.win_pct)}${split ? ' · ' + escapeHtml(split) : ''}`
+          sub: `${escapeHtml(leader.team_key || '')} · ${leader.wins}-${leader.losses} · ${fmtPct(leader.win_pct)}`
         },
         {
           label: 'Best recent form',
           title: escapeHtml(hottest.team_name || ''),
-          sub: `${escapeHtml(hottest.last5_record || '')} in last 5 · Diff ${fmtNum(hottest.point_diff)}`
+          sub: `${escapeHtml(hottest.last5_record || '')} in the last 5 · Diff/G ${hottest.last5_diff > 0 ? '+' : ''}${fmtNum(hottest.last5_diff)}`
         },
         {
-          label: 'Best net rating',
-          title: escapeHtml(bestNet.team_name || ''),
-          sub: `${escapeHtml(bestNet.team_key || '')} · NetRtg ${fmtNum(bestNet.net_rating)}`
+          label: 'Games in hand',
+          title: behind.length ? escapeHtml(behind.map(r => r.team_key).join(', ')) : 'None',
+          sub: behind.length
+            ? behind.map(r => `${escapeHtml(r.team_key)} ${maxG - Number(r.games || 0)} fewer`).join(' · ') + ` (vs ${maxG} games)`
+            : `Every team has played ${maxG} games`
         },
         {
           label: 'Fastest pace',
@@ -386,57 +386,70 @@
       ];
       root.innerHTML = cards.map(card => `
         <div class="summary-card">
-          <div class="summary-label">${card.label}</div>
+          <div class="summary-label">${escapeHtml(card.label)}</div>
           <div class="summary-title">${card.title}</div>
           <div class="summary-sub">${card.sub}</div>
         </div>
       `).join('');
     }
+    function signed(v) {
+      if (v === null || v === undefined || Number.isNaN(v)) return '—';
+      return (v > 0 ? '+' : '') + fmtNum(v);
+    }
+    function diffClass(v) { return (v ?? 0) > 0 ? 'pos' : ((v ?? 0) < 0 ? 'neg' : ''); }
+    // colunas por secção: a geral tem tudo; as outras só valores da própria secção
+    const COLS = {
+      rank:   { h: '#',      td: r => escapeHtml(String(r.section_rank ?? '')) },
+      team:   { h: 'Team',   td: r => (r.team_hub_href ? `<a class="team-link" href="${escapeHtml(r.team_hub_href)}">${escapeHtml(r.team_name)}</a>` : escapeHtml(r.team_name)) + `<div class="team-sub">${escapeHtml(r.team_key || '')}</div>` },
+      ovr:    { h: 'Ovr',    td: r => escapeHtml(String(r.rank ?? '—')) },
+      g:      { h: 'G',      td: r => escapeHtml(String(r.games ?? 0)) },
+      w:      { h: 'W',      td: r => escapeHtml(String(r.wins ?? 0)) },
+      l:      { h: 'L',      td: r => escapeHtml(String(r.losses ?? 0)) },
+      pct:    { h: 'Win%',   td: r => fmtPct(r.win_pct) },
+      diff:   { h: 'Diff/G', td: r => signed(r.point_diff), cls: r => diffClass(r.point_diff) },
+      pf:     { h: 'PF/G',   td: r => fmtNum(r.pf_pg) },
+      pa:     { h: 'PA/G',   td: r => fmtNum(r.pa_pg) },
+      home:   { h: 'Home',   td: r => escapeHtml(r.home_record || '—') },
+      away:   { h: 'Away',   td: r => escapeHtml(r.away_record || '—') },
+      strk:   { h: 'Strk',   td: r => escapeHtml(r.streak || '—'), cls: r => String(r.streak || '').startsWith('W') ? 'pos' : (String(r.streak || '').startsWith('L') ? 'neg' : '') },
+      ortg:   { h: 'OffRtg', td: r => fmtNum(r.off_rating) },
+      drtg:   { h: 'DefRtg', td: r => fmtNum(r.def_rating) },
+      nrtg:   { h: 'NetRtg', td: r => signed(r.net_rating) },
+      pace:   { h: 'Pace',   td: r => fmtNum(r.pace) },
+      last5:  { h: 'Last 5', td: r => renderLast5(r.last5, r.last5_record) },
+    };
+    const SECTION_COLS = {
+      overall: ['rank','team','g','w','l','pct','diff','pf','pa','home','away','strk','ortg','drtg','nrtg','pace','last5'],
+      last5:   ['rank','team','ovr','g','w','l','pct','diff','pf','pa','last5'],
+      split:   ['rank','team','ovr','g','w','l','pct','diff','pf','pa'],
+    };
     function renderTable(section, split='') {
       const rows = getSectionRows(section, split);
       const body = document.getElementById('standings-body');
-      const splitHead = document.getElementById('split-head');
-      const rankHead = document.getElementById('rank-head');
+      const head = document.getElementById('standings-head');
       const status = document.getElementById('page-status');
       const note = document.getElementById('section-note');
-      renderSummaryCards(rows, section, split);
-      const showSplit = section === 'halftime' || section === 'quarters';
-      splitHead.style.display = showSplit ? '' : 'none';
-      rankHead.textContent = showSplit ? 'Base' : '#';
+      renderSummaryCards(section, split);
+      const keys = SECTION_COLS[section] || SECTION_COLS.split;
+      head.innerHTML = '<tr>' + keys.map(k => `<th>${COLS[k].h}</th>`).join('') + '</tr>';
       const phase = currentPhase();
-      const phasePrefix = phase ? `${phase} · ` : '';
+      const phasePrefix = phase ? `${phaseLabel(phase)} · ` : '';
       status.textContent = phasePrefix + (split ? `${sectionTitle(section)} · ${split}` : sectionTitle(section));
       note.textContent = sectionNote(section, split);
       if (!rows.length) {
-        body.innerHTML = `<tr><td colspan="18"><div class="empty-state">No games available for this phase yet.</div></td></tr>`;
+        body.innerHTML = `<tr><td colspan="${keys.length}"><div class="empty-state">No games available for this selection yet.</div></td></tr>`;
         return;
       }
+      const z = zonesActive(section);
       body.innerHTML = rows.map((row, idx) => {
-        const team = row.team_hub_href
-          ? `<a class="team-link" href="${escapeHtml(row.team_hub_href)}">${escapeHtml(row.team_name)}</a>`
-          : escapeHtml(row.team_name);
-        const splitCell = showSplit ? `<td><span class="split-badge">${escapeHtml(row.split_label || '')}</span></td>` : '';
-        const rowClass = idx < 4 ? 'row-top4' : (idx >= rows.length - 2 ? 'row-bottom' : '');
-        return `<tr class="${rowClass}">
-          <td>${showSplit ? escapeHtml(String(row.rank ?? '')) : escapeHtml(String(row.section_rank ?? idx + 1))}</td>
-          <td>${team}<div class="team-sub">${escapeHtml(row.team_key || '')}</div></td>
-          ${splitCell}
-          <td>${escapeHtml(String(row.games ?? 0))}</td>
-          <td>${escapeHtml(String(row.wins ?? 0))}</td>
-          <td>${escapeHtml(String(row.losses ?? 0))}</td>
-          <td>${fmtPct(row.win_pct)}</td>
-          <td class="${(row.point_diff ?? 0) > 0 ? 'pos' : ((row.point_diff ?? 0) < 0 ? 'neg' : '')}">${row.point_diff > 0 ? '+' : ''}${fmtNum(row.point_diff)}</td>
-          <td>${fmtNum(row.pf_pg)}</td>
-          <td>${fmtNum(row.pa_pg)}</td>
-          <td>${escapeHtml(row.home_record || '—')}</td>
-          <td>${escapeHtml(row.away_record || '—')}</td>
-          <td class="${String(row.streak || '').startsWith('W') ? 'pos' : (String(row.streak || '').startsWith('L') ? 'neg' : '')}">${escapeHtml(row.streak || '—')}</td>
-          <td>${fmtNum(row.off_rating)}</td>
-          <td>${fmtNum(row.def_rating)}</td>
-          <td>${fmtNum(row.net_rating)}</td>
-          <td>${fmtNum(row.pace)}</td>
-          <td>${renderLast5(row.last5, row.last5_record)}</td>
-        </tr>`;
+        let rowClass = '';
+        if (z) rowClass = idx < z.top ? 'row-top' : (idx >= rows.length - z.bottom ? 'row-bottom' : '');
+        const cells = keys.map(k => {
+          const c = COLS[k];
+          const cls = c.cls ? c.cls(row) : '';
+          return `<td${cls ? ` class="${cls}"` : ''}>${c.td(row)}</td>`;
+        }).join('');
+        return `<tr class="${rowClass}">${cells}</tr>`;
       }).join('');
     }
     function syncView() {
@@ -448,6 +461,7 @@
       } else {
         buildSubsectionOptions(section);
       }
+      SORT.col = null; SORT.table = null;  // as colunas mudam com a secção
       renderTable(section, split);
       applySort();
     }
@@ -457,7 +471,7 @@
       syncView();
     }
     const SORT = { col: null, dir: 'desc' };
-    const ASC_FIRST = ['Team', 'PA/G', 'DefRtg', '#', 'Base', 'Split'];
+    const ASC_FIRST = ['Team', 'PA/G', 'DefRtg', '#', 'Ovr'];
     function cellVal(td) {
       const t = (td ? td.textContent : '').replace(/\s+/g, ' ').trim();
       if (!t || t === '—' || t === '-') return null;
