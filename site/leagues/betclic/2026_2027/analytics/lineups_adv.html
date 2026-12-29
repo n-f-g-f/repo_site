@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
   <meta charset="utf-8">
   <title>League Lineup Chemistry Map</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -132,7 +132,12 @@
     @media (max-width: 1350px) { .main-grid { grid-template-columns: 1fr; } .toolbar { grid-template-columns: repeat(3, minmax(0, 1fr)); } .summary-reading { grid-template-columns:1fr; } }
     @media (max-width: 950px) { .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .toolbar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 680px) { .wrap { padding: 16px; } .hero { grid-template-columns:1fr; } .summary-grid, .toolbar, .mini-grid { grid-template-columns: 1fr; } }
-  </style>
+
+    /* Lineups Advanced: amostra pequena e ligação ao Team Hub */
+    td.small-sample { color: var(--muted); }
+    .hub-link { display:inline-block; margin-top: 10px; font-size: 12px; font-weight: 700; color: #38bdf8; text-decoration: none; }
+    .hub-link:hover, .hub-link:focus-visible { text-decoration: underline; }
+</style>
 <style>.pba-context-header{position:relative;z-index:20;background:#ffffff;border-bottom:1px solid rgba(15,23,42,.08);box-shadow:0 1px 2px rgba(15,23,42,.04);}.pba-context-inner{max-width:1380px;margin:0 auto;padding:14px 20px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;}.pba-context-brand{display:flex;align-items:center;gap:14px;min-width:0;}.pba-context-brand-mark{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#0f172a 0%,#1d4ed8 100%);color:#fff;font-size:13px;font-weight:800;letter-spacing:.04em;text-decoration:none;}.pba-context-brand-copy{min-width:0;}.pba-context-brand-name{font-size:15px;font-weight:800;color:#0f172a;line-height:1.1;}.pba-context-brand-sub{font-size:12px;color:#64748b;line-height:1.35;margin-top:2px;}.pba-context-nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}.pba-context-nav-link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:#0f172a;background:#fff;border:1px solid rgba(148,163,184,.32);border-radius:999px;padding:9px 13px;font-size:13px;font-weight:700;line-height:1;}.pba-context-nav-link:hover{background:#eff6ff;border-color:#93c5fd;}.pba-context-nav-link-active{background:#0f172a;color:#fff;border-color:#0f172a;}.pba-context-nav-link-active:hover{background:#111827;border-color:#111827;}.pba-context-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;font-size:12px;font-weight:700;}.pba-search{position:relative;flex:1 1 240px;max-width:360px;}.pba-search input{width:100%;box-sizing:border-box;border:1px solid rgba(148,163,184,.45);border-radius:999px;padding:9px 14px;font-size:13px;color:#0f172a;background:#f8fafc;outline:none;}.pba-search input:focus{border-color:#93c5fd;background:#fff;box-shadow:0 0 0 3px rgba(147,197,253,.35);}.pba-search-results{display:none;position:absolute;top:calc(100% + 6px);left:0;right:0;min-width:300px;max-height:420px;overflow:auto;background:#fff;border:1px solid #e2e8f0;border-radius:14px;box-shadow:0 12px 30px rgba(15,23,42,.18);z-index:60;padding:6px;}.pba-search-item{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;text-decoration:none;color:#0f172a;}.pba-search-item:hover,.pba-search-item-first{background:#eff6ff;}.pba-search-type{flex:0 0 auto;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;border-radius:999px;padding:3px 7px;}.pba-search-type-player{background:#e0f2fe;color:#0369a1;}.pba-search-type-team{background:#ede9fe;color:#6d28d9;}.pba-search-text{display:flex;flex-direction:column;min-width:0;}.pba-search-name{font-size:14px;font-weight:700;}.pba-search-meta{font-size:12px;color:#64748b;}.pba-search-empty{padding:10px;font-size:13px;color:#64748b;}.pba-myteam{display:flex;gap:6px;align-items:center;flex-wrap:wrap;}.pba-myteam-link{display:inline-flex;align-items:center;text-decoration:none;background:#fef3c7;border:1px solid #fcd34d;color:#92400e;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:800;}.pba-myteam-link:hover{background:#fde68a;}.pba-myteam-sub{font-size:12px;font-weight:700;color:#1d4ed8;text-decoration:none;}.pba-myteam-sub:hover{text-decoration:underline;}.pba-myteam-btn{border:1px solid #cbd5e1;background:#fff;color:#0f172a;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer;}.pba-myteam-btn:hover{border-color:#f59e0b;background:#fffbeb;}.pba-follow-menu{position:relative;}.pba-follow-menu summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;background:#fff;border:1px solid #fcd34d;color:#92400e;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:800;}.pba-follow-menu summary::-webkit-details-marker{display:none;}.pba-follow-list{position:absolute;top:calc(100% + 6px);left:0;min-width:240px;max-height:360px;overflow:auto;background:#fff;border:1px solid #e2e8f0;border-radius:14px;box-shadow:0 12px 30px rgba(15,23,42,.18);z-index:70;padding:6px;}.pba-follow-list a,.pba-follow-list div{display:block;padding:8px 10px;border-radius:10px;text-decoration:none;color:#0f172a;font-size:13px;font-weight:700;}.pba-follow-list a:hover{background:#eff6ff;}.pba-follow-list span{color:#64748b;font-weight:600;margin-left:6px;}.pba-follow-list .pba-follow-manage{color:#1d4ed8;border-top:1px solid #e2e8f0;border-radius:0;margin-top:4px;}.pba-context-freshness{max-width:1380px;margin:0 auto;padding:0 20px 10px;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#475569;}.pba-context-freshness-dot{width:8px;height:8px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,.15);flex:0 0 auto;}@media (max-width:760px){.pba-context-inner{padding:12px 16px;}.pba-context-nav{gap:8px;}.pba-context-freshness{padding:0 16px 10px;}}</style><script src="/pba-glossary.js" defer></script><link rel="stylesheet" href="/pba-mobile.css"><script src="/pba-mobile.js" defer></script></head>
 <body><header class="pba-context-header" data-pba-context-chrome="1"><div class="pba-context-inner"><div class="pba-context-brand"><a class="pba-context-brand-mark" href="../../../../index.html">PBA</a><div class="pba-context-brand-copy"><div class="pba-context-brand-name">Betclic</div><div class="pba-context-brand-sub">2026-2027 · Context overview</div></div></div><div class="pba-search" role="search"><input id="pba-search-input" type="search" placeholder="Search player or team…" autocomplete="off" aria-label="Search player or team"><div id="pba-search-results" class="pba-search-results"></div></div><script>
 (function () {
@@ -284,11 +289,11 @@
     <div class="hero">
       <div>
         <h1>League Lineup Chemistry Map</h1>
-        <div class="subtitle">Interactive lineup explorer built around OffRtg vs DefRtg. The scatter is the main reading layer, while the table becomes support instead of punishment.</div>
+        <div class="subtitle">Every five-player lineup in the league on the same OffRtg vs DefRtg scale, so lineups from different teams can be compared directly. For one team's lineups in depth, including with/without specific players, use the Lineup Explorer in the Team Hub.</div>
         <div class="hero-notes">
-          <span class="hero-note">Scatter-first lineup reading</span>
-          <span class="hero-note">Selected lineup as reading anchor</span>
-          <span class="hero-note">Support table, not table prison</span>
+          <span class="hero-note">Ratings per 100 possessions</span>
+          <span class="hero-note">Dashed lines = league reference</span>
+          <span class="hero-note">* fewer than 100 possessions: small sample</span>
         </div>
       </div>
       <div class="hero-logo-wrap">
@@ -302,22 +307,12 @@
         <select id="team-filter"><option value="">All teams</option></select>
       </div>
       <div class="control">
-        <label for="minutes-filter">Min Minutes</label>
-        <input id="minutes-filter" type="number" min="0" step="1" value="10">
+        <label for="poss-filter">Min possessions</label>
+        <input id="poss-filter" type="number" min="0" step="1" value="25">
       </div>
       <div class="control">
         <label for="search-filter">Lineup contains</label>
         <input id="search-filter" type="text" placeholder="Search lineup players">
-      </div>
-      <div class="control">
-        <label for="sample-filter">Sample bucket</label>
-        <select id="sample-filter">
-          <option value="">All samples</option>
-          <option value="Core">Core</option>
-          <option value="Rotation">Rotation</option>
-          <option value="Bench sample">Bench sample</option>
-          <option value="Tiny sample">Tiny sample</option>
-        </select>
       </div>
       <div class="control">
         <label for="color-by-filter">Color by</label>
@@ -330,6 +325,7 @@
       <div class="control">
         <label for="size-by-filter">Size by</label>
         <select id="size-by-filter">
+          <option value="possessions">Possessions</option>
           <option value="minutes">Minutes</option>
           <option value="games">Games</option>
         </select>
@@ -345,31 +341,26 @@
         <div class="chart-head">
           <div>
             <div class="chart-title">Lineup chemistry scatter</div>
-            <div class="chart-subtitle">Bigger bubbles mean larger samples. Higher OffRtg and lower DefRtg is better. Click any bubble to lock a lineup and read it properly.</div>
+            <div class="chart-subtitle">Further right = better offense; further down = better defense (lower DefRtg). Bigger bubbles mean larger samples. Click a bubble to select the lineup.</div>
           </div>
           <div class="status-box">
             <div class="status-main" id="status-main">0</div>
             <div class="status-sub" id="status-sub">lineups shown</div>
           </div>
         </div>
-        <div class="legend-row">
-          <span class="legend-chip"><span class="legend-dot" style="background:#22c55e"></span>Positive profile</span>
-          <span class="legend-chip"><span class="legend-dot" style="background:#f59e0b"></span>Mixed profile</span>
-          <span class="legend-chip"><span class="legend-dot" style="background:#f87171"></span>Negative profile</span>
-          <span class="legend-chip">Solid outline = selected lineup</span>
-        </div>
+        <div class="legend-row" id="legend-row"></div>
         <div class="chart-wrap">
           <svg id="ratings-scatter" viewBox="0 0 1160 620" preserveAspectRatio="xMidYMid meet"></svg>
           <div class="scatter-tooltip" id="scatter-tooltip"></div>
         </div>
       </div>
 
-      <div class="panel-card side-panel">
+      <div class="panel-card side-panel" id="selected-lineup">
         <div>
           <div class="panel-title">Selected lineup</div>
-          <div class="panel-subtitle">Click any lineup to inspect its profile, impact and sample context. Use this block to replace the old habit of scrolling forever through the table.</div>
+          <div class="panel-subtitle">Ratings, sample and players of the lineup chosen in the scatter or the table.</div>
         </div>
-        <div id="selected-panel" class="selected-empty">Choose a lineup from the scatter or the table. This panel becomes the reading anchor for the page.</div>
+        <div id="selected-panel" class="selected-empty">Choose a lineup from the scatter or the table.</div>
       </div>
     </div>
 
@@ -377,30 +368,35 @@
       <div class="table-head">
         <div>
           <div class="table-title">Filtered lineups</div>
-          <div class="table-subtitle">Support table for scanning the current selection. Click any row to sync with the chart and selected-lineup panel.</div>
+          <div class="table-subtitle">Same lineups as the scatter. Click a row to select it.</div>
         </div>
       </div>
       <div class="table-wrap">
         <table class="lineups-table" id="lineups-table">
-          <thead><tr><th class="sticky-left sortable" data-col="lineup_players" data-type="text">Lineup</th><th class="sortable" data-col="sample_bucket" data-type="text">Sample</th><th class="sortable" data-col="quality_tag" data-type="text">Tag</th><th class="sortable" data-col="minutes" data-type="number">Minutes</th><th class="sortable" data-col="games" data-type="number">Games</th><th class="sortable" data-col="points_for" data-type="number">Points For</th><th class="sortable" data-col="points_against" data-type="number">Points Against</th><th class="sortable" data-col="pace" data-type="number">Pace</th><th class="sortable" data-col="off_rating" data-type="number">OffRtg</th><th class="sortable" data-col="def_rating" data-type="number">DefRtg</th><th class="sortable" data-col="net_rating" data-type="number">NetRtg</th></tr></thead>
+          <thead><tr><th class="sticky-left sortable" data-col="lineup_players" data-type="text">Lineup</th><th class="sortable" data-col="possessions" data-type="number">Poss</th><th class="sortable" data-col="minutes" data-type="number">Minutes</th><th class="sortable" data-col="games" data-type="number">Games</th><th class="sortable" data-col="points_for" data-type="number">Points For</th><th class="sortable" data-col="points_against" data-type="number">Points Against</th><th class="sortable" data-col="pace" data-type="number">Pace</th><th class="sortable" data-col="off_rating" data-type="number">OffRtg</th><th class="sortable" data-col="def_rating" data-type="number">DefRtg</th><th class="sortable" data-col="net_rating" data-type="number">NetRtg</th></tr></thead>
           <tbody id="lineups-tbody"></tbody>
         </table>
       </div>
-      <div class="muted-note">Updated automatically from the current lineup dataset.</div>
+      <div class="muted-note">* Fewer than 100 possessions: small sample, read with caution. OffRtg/DefRtg/NetRtg are points per 100 possessions; summary ratings are aggregated from total points and possessions of the lineups shown.</div>
     </div>
   </div>
 
 <script>
 const DATA_URL = "data/lineups_adv_data.json";
-const DISPLAY_COLUMNS = [["minutes", "Minutes", "number"], ["games", "Games", "int"], ["points_for", "Points For", "number"], ["points_against", "Points Against", "number"], ["pace", "Pace", "number"], ["off_rating", "OffRtg", "number"], ["def_rating", "DefRtg", "number"], ["net_rating", "NetRtg", "number"]];
+const DISPLAY_COLUMNS = [["possessions", "Poss", "poss"], ["minutes", "Minutes", "number"], ["games", "Games", "int"], ["points_for", "Points For", "int"], ["points_against", "Points Against", "int"], ["pace", "Pace", "number"], ["off_rating", "OffRtg", "number"], ["def_rating", "DefRtg", "number"], ["net_rating", "NetRtg", "number"]];
 let DATASET = null;
 let CURRENT_ROWS = [];
 let SELECTED_LINEUP_ID = null;
-let sortCol = 'minutes';
+let sortCol = 'possessions';
+const TEXT_COLS = ['lineup_players'];
+function smallSamplePoss() { return parseNumber(DATASET?.small_sample_poss) ?? 100; }
+function isSmall(row) { const p = parseNumber(row.possessions); return p === null || p < smallSamplePoss(); }
+function fmtPoss(row) { const p = parseNumber(row.possessions); return p === null ? '—' : `${Math.round(p)}${isSmall(row) ? '*' : ''}`; }
+function fmtSigned(value) { const n = parseNumber(value); return n === null ? '—' : `${n > 0 ? '+' : ''}${n.toFixed(1)}`; }
 let sortDirection = 'desc';
 
 function escapeHtml(text) { return String(text ?? "").replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'); }
-function parseNumber(value) { const num = Number(value); return Number.isFinite(num) ? num : null; }
+function parseNumber(value) { if (value === null || value === undefined || value === '') return null; const num = Number(value); return Number.isFinite(num) ? num : null; }
 function fmtNumber(value, digits = 1) { return value === null || value === undefined || Number.isNaN(Number(value)) ? '—' : Number(value).toFixed(digits); }
 function fmtInt(value) { return value === null || value === undefined || Number.isNaN(Number(value)) ? '—' : String(Math.round(Number(value))); }
 function metricCard(label, value, sub = '') { return `<div class="metric-card"><div class="metric-label">${label}</div><div class="metric-value">${value}</div>${sub ? `<div class="metric-sub">${sub}</div>` : ''}</div>`; }
@@ -412,9 +408,22 @@ function setTeamOptions(teamKeys, teamNames) {
 
 function scoreClass(label) {
   const text = String(label || '').toLowerCase();
-  if (text.includes('dominant') || text.includes('strong') || text.includes('two-way') || text.includes('positive')) return 'good';
-  if (text.includes('weak') || text.includes('poor') || text.includes('struggling') || text.includes('negative') || text.includes('cold')) return 'bad';
+  if (text.includes('two-way')) return 'good';
+  if (text.includes('struggling')) return 'bad';
   return 'warn';
+}
+
+function aggregateRatings(rows) {
+  // R-MET-11: ratings from total points and possessions, never a mean of lineup ratings.
+  let pf = 0, pa = 0, poss = 0, opp = 0;
+  rows.forEach(r => {
+    const p = parseNumber(r.possessions), o = parseNumber(r.opp_possessions);
+    if (p === null || o === null) return;
+    pf += parseNumber(r.points_for) ?? 0; pa += parseNumber(r.points_against) ?? 0; poss += p; opp += o;
+  });
+  const off = poss > 0 ? 100 * pf / poss : null;
+  const def = opp > 0 ? 100 * pa / opp : null;
+  return { off, def, net: off !== null && def !== null ? off - def : null, poss };
 }
 
 function buildSummary(rows) {
@@ -429,46 +438,31 @@ function buildSummary(rows) {
     return;
   }
 
-  const avg = col => {
-    const vals = rows.map(r => parseNumber(r[col])).filter(v => v !== null);
-    return vals.length ? vals.reduce((a,b)=>a+b,0) / vals.length : null;
-  };
+  const minPoss = smallSamplePoss();
+  const agg = aggregateRatings(rows);
+  const positiveCount = rows.filter(r => (parseNumber(r.net_rating) ?? 0) > 0).length;
+  const solid = rows.filter(r => !isSmall(r));
+  const best = solid.reduce((bestRow, row) => bestRow == null || (parseNumber(row.net_rating) ?? -Infinity) > (parseNumber(bestRow.net_rating) ?? -Infinity) ? row : bestRow, null);
+  const mostUsed = rows.reduce((bestRow, row) => bestRow == null || (parseNumber(row.possessions) ?? -Infinity) > (parseNumber(bestRow.possessions) ?? -Infinity) ? row : bestRow, null);
 
-  const positiveCount = rows.filter(r => parseNumber(r.net_rating) !== null && Number(r.net_rating) > 0).length;
-  const stableCount = rows.filter(r => parseNumber(r.minutes) !== null && Number(r.minutes) >= 45).length;
-  const best = rows.reduce((bestRow, row) => bestRow == null || (parseNumber(row.net_rating) ?? -Infinity) > (parseNumber(bestRow.net_rating) ?? -Infinity) ? row : bestRow, null);
-  const mostUsed = rows.reduce((bestRow, row) => bestRow == null || (parseNumber(row.minutes) ?? -Infinity) > (parseNumber(bestRow.minutes) ?? -Infinity) ? row : bestRow, null);
-
-  const reading = `
-    <div class="summary-reading">
-      <div class="summary-reading-card">
-        <div class="summary-reading-label">Positive lineups</div>
-        <div class="summary-reading-value">${positiveCount} with positive NetRtg</div>
-      </div>
-      <div class="summary-reading-card">
-        <div class="summary-reading-label">Best net profile</div>
-        <div class="summary-reading-value">${best ? `${escapeHtml(best.team_key || '')} · ${fmtNumber(best.net_rating)} NetRtg` : '—'}</div>
-      </div>
-      <div class="summary-reading-card">
-        <div class="summary-reading-label">Stable core sample</div>
-        <div class="summary-reading-value">${stableCount} lineups at 45+ minutes</div>
-      </div>
-    </div>`;
-
-  summaryGrid.innerHTML = reading + [
-    metricCard('Lineups shown', String(rows.length), `${positiveCount} positive · ${stableCount} stable`),
-    metricCard('Avg NetRtg', fmtNumber(avg('net_rating'))),
-    metricCard('Avg OffRtg', fmtNumber(avg('off_rating'))),
-    metricCard('Avg DefRtg', fmtNumber(avg('def_rating'))),
-    metricCard('Best lineup', best ? fmtNumber(best.net_rating) : '—', best ? `${escapeHtml(best.team_key || '')} · ${escapeHtml(best.lineup_players)}` : ''),
-    metricCard('Most-used lineup', mostUsed ? fmtNumber(mostUsed.minutes) : '—', mostUsed ? `${escapeHtml(mostUsed.team_key || '')} · ${escapeHtml(mostUsed.lineup_players)}` : ''),
+  summaryGrid.innerHTML = [
+    metricCard('Lineups shown', String(rows.length), `${positiveCount} with positive NetRtg · ${solid.length} with ${minPoss}+ poss`),
+    metricCard('OffRtg (lineups shown)', fmtNumber(agg.off), `${Math.round(agg.poss)} possessions in total`),
+    metricCard('DefRtg (lineups shown)', fmtNumber(agg.def), 'from total points and possessions'),
+    metricCard('NetRtg (lineups shown)', fmtSigned(agg.net), 'from total points and possessions'),
+    metricCard(`Best lineup (${minPoss}+ poss)`, best ? fmtSigned(best.net_rating) : '—', best ? `${escapeHtml(best.team_key || '')} · ${escapeHtml(best.lineup_players)} · ${fmtPoss(best)} poss` : `No lineup with ${minPoss}+ possessions in this selection`),
+    metricCard('Most-used lineup', mostUsed ? `${fmtPoss(mostUsed)} poss` : '—', mostUsed ? `${escapeHtml(mostUsed.team_key || '')} · ${escapeHtml(mostUsed.lineup_players)} · ${fmtNumber(mostUsed.minutes)} min` : ''),
   ].join('');
+}
+
+function teamHubLink(row) {
+  return row.team_key ? `<a class="hub-link" href="../scouting/team_hub.html?team=${encodeURIComponent(row.team_key)}">Team Hub · Lineup Explorer →</a>` : '';
 }
 
 function buildTableRows(rows) {
   const tbody = document.getElementById('lineups-tbody');
   if (!rows.length) {
-    tbody.innerHTML = `<tr><td class="empty-state" colspan="${3 + DISPLAY_COLUMNS.length}">No lineups match the current filters.</td></tr>`;
+    tbody.innerHTML = `<tr><td class="empty-state" colspan="${1 + DISPLAY_COLUMNS.length}">No lineups match the current filters.</td></tr>`;
     return;
   }
   tbody.innerHTML = rows.map(row => {
@@ -481,14 +475,12 @@ function buildTableRows(rows) {
             <div class="lineup-team">${escapeHtml(row.team_name || '')} · ${escapeHtml(row.team_key || '')} · ${escapeHtml(row.quadrant_tag || '')}</div>
           </div>
         </div>
-      </td>
-      <td class="tag-cell"><span class="pill ${scoreClass(row.sample_bucket)}">${escapeHtml(row.sample_bucket || '')}</span></td>
-      <td class="tag-cell"><span class="pill ${scoreClass(row.quality_tag)}">${escapeHtml(row.quality_tag || '')}</span></td>`;
+      </td>`;
 
     for (const [col, , kind] of DISPLAY_COLUMNS) {
       const val = row[col];
-      const text = kind === 'int' ? fmtInt(val) : fmtNumber(val);
-      const cls = (col === 'net_rating' && val !== null && Number(val) < 0) ? 'neg' : '';
+      const text = kind === 'poss' ? fmtPoss(row) : kind === 'int' ? fmtInt(val) : fmtNumber(val);
+      const cls = (col === 'net_rating' && val !== null && Number(val) < 0) ? 'neg' : (kind === 'poss' && isSmall(row) ? 'small-sample' : '');
       cells += `<td class="${cls}">${escapeHtml(text)}</td>`;
     }
     return `<tr class="${selectedClass}" data-lineup-id="${escapeHtml(row.lineup_id)}">${cells}</tr>`;
@@ -506,7 +498,7 @@ function buildSelectedPanel(row) {
   const el = document.getElementById('selected-panel');
   if (!row) {
     el.className = 'selected-empty';
-    el.innerHTML = 'Choose a lineup from the scatter or the table. This panel becomes the reading anchor for the page.';
+    el.innerHTML = 'Choose a lineup from the scatter or the table.';
     return;
   }
 
@@ -518,22 +510,24 @@ function buildSelectedPanel(row) {
         <div class="selected-name">${escapeHtml(row.lineup_players || '')}</div>
         <div class="selected-team">${escapeHtml(row.team_name || '')} · ${escapeHtml(row.team_key || '')}</div>
         <div class="chip-row">
-          <span class="chip ${scoreClass(row.sample_bucket)}">${escapeHtml(row.sample_bucket || '')}</span>
-          <span class="chip ${scoreClass(row.quality_tag)}">${escapeHtml(row.quality_tag || '')}</span>
           <span class="chip ${scoreClass(row.quadrant_tag)}">${escapeHtml(row.quadrant_tag || '')}</span>
+          ${isSmall(row) ? `<span class="chip warn">Small sample · ${fmtPoss(row)} poss</span>` : ''}
         </div>
+        ${teamHubLink(row)}
       </div>
     </div>
 
     <div class="selected-summary">${escapeHtml(row.auto_summary || '')}</div>
 
     <div class="mini-grid">
+      <div class="mini-card"><div class="mini-label">Possessions</div><div class="mini-value">${fmtPoss(row)}</div></div>
       <div class="mini-card"><div class="mini-label">Minutes</div><div class="mini-value">${fmtNumber(row.minutes)}</div></div>
       <div class="mini-card"><div class="mini-label">Games</div><div class="mini-value">${fmtInt(row.games)}</div></div>
       <div class="mini-card"><div class="mini-label">OffRtg</div><div class="mini-value">${fmtNumber(row.off_rating)}</div></div>
       <div class="mini-card"><div class="mini-label">DefRtg</div><div class="mini-value">${fmtNumber(row.def_rating)}</div></div>
-      <div class="mini-card"><div class="mini-label">NetRtg</div><div class="mini-value">${fmtNumber(row.net_rating)}</div></div>
+      <div class="mini-card"><div class="mini-label">NetRtg</div><div class="mini-value">${fmtSigned(row.net_rating)}</div></div>
       <div class="mini-card"><div class="mini-label">Pace</div><div class="mini-value">${fmtNumber(row.pace)}</div></div>
+      <div class="mini-card"><div class="mini-label">Points</div><div class="mini-value">${fmtInt(row.points_for)}–${fmtInt(row.points_against)}</div></div>
     </div>
 
     <div>
@@ -547,16 +541,35 @@ function getSelectedRow() {
   return CURRENT_ROWS.find(r => r.lineup_id === SELECTED_LINEUP_ID) || null;
 }
 
-function interpolateColor(value, min, max) {
-  if (value === null || value === undefined || Number.isNaN(Number(value))) return '#94a3b8';
-  if (!Number.isFinite(min) || !Number.isFinite(max) || max <= min) return '#38bdf8';
-  const t = Math.max(0, Math.min(1, (Number(value) - min) / (max - min)));
-  if (t <= 0.5) {
-    const local = t / 0.5;
-    return mixColor([248,113,113], [245,158,11], local);
-  }
-  const local = (t - 0.5) / 0.5;
-  return mixColor([245,158,11], [34,197,94], local);
+const NET_COLOR_CAP = 20;
+const RED = [248,113,113], AMBER = [245,158,11], GREEN = [34,197,94];
+const LOW = [56,189,248], HIGH = [167,139,250];
+
+// NetRtg: fixed scale centred on 0, so green always means positive and red negative.
+function netColor(value) {
+  const n = parseNumber(value);
+  if (n === null) return '#94a3b8';
+  const t = Math.max(-1, Math.min(1, n / NET_COLOR_CAP));
+  return t < 0 ? mixColor(AMBER, RED, -t) : mixColor(AMBER, GREEN, t);
+}
+
+// Minutes / pace: relative to the lineups shown (low -> high), not good/bad.
+function rangeColor(value, min, max) {
+  const n = parseNumber(value);
+  if (n === null) return '#94a3b8';
+  if (!Number.isFinite(min) || !Number.isFinite(max) || max <= min) return mixColor(LOW, HIGH, 0.5);
+  return mixColor(LOW, HIGH, Math.max(0, Math.min(1, (n - min) / (max - min))));
+}
+
+function renderLegend(colorBy) {
+  const el = document.getElementById('legend-row');
+  if (!el) return;
+  const dot = (rgb, label) => `<span class="legend-chip"><span class="legend-dot" style="background:rgb(${rgb.join(',')})"></span>${label}</span>`;
+  const items = colorBy === 'net_rating'
+    ? [dot(GREEN, `NetRtg +${NET_COLOR_CAP} or better`), dot(AMBER, 'NetRtg around 0'), dot(RED, `NetRtg −${NET_COLOR_CAP} or worse`)]
+    : [dot(LOW, `Lower ${colorBy === 'pace' ? 'pace' : 'minutes'} (in this selection)`), dot(HIGH, `Higher ${colorBy === 'pace' ? 'pace' : 'minutes'}`)];
+  items.push('<span class="legend-chip">Dashed lines = league OffRtg / DefRtg</span>', '<span class="legend-chip">White outline = selected lineup</span>');
+  el.innerHTML = items.join('');
 }
 
 function mixColor(a, b, t) {
@@ -575,7 +588,8 @@ function drawScatter(rows) {
   const svg = document.getElementById('ratings-scatter');
   const tooltip = document.getElementById('scatter-tooltip');
   const colorBy = document.getElementById('color-by-filter').value || 'net_rating';
-  const sizeBy = document.getElementById('size-by-filter').value || 'minutes';
+  const sizeBy = document.getElementById('size-by-filter').value || 'possessions';
+  renderLegend(colorBy);
   const points = rows.filter(p => p.off_rating !== null && p.def_rating !== null);
   const width = 1160, height = 620;
   const margin = { top: 26, right: 34, bottom: 72, left: 72 };
@@ -672,7 +686,7 @@ function drawScatter(rows) {
     const bubbleValue = parseNumber(point[sizeBy]);
     const colorValue = parseNumber(point[colorBy]);
     const radius = bubbleRadius(bubbleValue, sizeMin, sizeMax);
-    const fill = interpolateColor(colorValue, colorMin, colorMax);
+    const fill = colorBy === 'net_rating' ? netColor(colorValue) : rangeColor(colorValue, colorMin, colorMax);
     const selected = point.lineup_id === SELECTED_LINEUP_ID;
 
     const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
@@ -688,9 +702,8 @@ function drawScatter(rows) {
       tooltip.innerHTML = `
         <strong>${escapeHtml(point.lineup_players || '')}</strong><br>
         ${escapeHtml(point.team_name || '')} · ${escapeHtml(point.team_key || '')}<br>
-        Sample: ${escapeHtml(point.sample_bucket || '')} · ${escapeHtml(point.quality_tag || '')}<br>
-        Minutes: ${fmtNumber(point.minutes)} · Games: ${fmtInt(point.games)}<br>
-        OffRtg: ${fmtNumber(point.off_rating)} · DefRtg: ${fmtNumber(point.def_rating)} · NetRtg: ${fmtNumber(point.net_rating)}`;
+        Poss: ${fmtPoss(point)} · Minutes: ${fmtNumber(point.minutes)} · Games: ${fmtInt(point.games)}<br>
+        OffRtg: ${fmtNumber(point.off_rating)} · DefRtg: ${fmtNumber(point.def_rating)} · NetRtg: ${fmtSigned(point.net_rating)}${isSmall(point) ? '<br><em>* small sample</em>' : ''}`;
       positionTooltip(event);
     });
     circle.addEventListener('mousemove', positionTooltip);
@@ -712,25 +725,28 @@ function drawScatter(rows) {
 
 function applyFiltersAndSort() {
   const team = (document.getElementById('team-filter').value || '').trim().toLowerCase();
-  const minMinutes = Number(document.getElementById('minutes-filter').value || 0);
+  const rawPoss = Number(document.getElementById('poss-filter').value);
+  const minPoss = Number.isFinite(rawPoss) && rawPoss > 0 ? rawPoss : 0;
   const search = (document.getElementById('search-filter').value || '').trim().toLowerCase();
-  const sample = (document.getElementById('sample-filter').value || '').trim().toLowerCase();
 
   CURRENT_ROWS = DATASET.rows.filter(row => {
     const lineupText = `${row.team_key || ''} ${row.team_name || ''} ${row.lineup_players || ''} ${(row.player_list || []).join(' ')}`.trim().toLowerCase();
     if (team && (row.team_key || '').toLowerCase() !== team) return false;
     if (search && !lineupText.includes(search)) return false;
-    if ((row.minutes ?? 0) < minMinutes) return false;
-    if (sample && (row.sample_bucket || '').toLowerCase() !== sample) return false;
+    if ((parseNumber(row.possessions) ?? 0) < minPoss) return false;
     return true;
   });
 
   CURRENT_ROWS.sort((a, b) => {
-    const type = ['lineup_players', 'sample_bucket', 'quality_tag'].includes(sortCol) ? 'text' : 'number';
-    let cmp = 0;
-    if (type === 'text') cmp = String(a[sortCol] ?? '').localeCompare(String(b[sortCol] ?? ''));
-    else cmp = (a[sortCol] ?? -Infinity) - (b[sortCol] ?? -Infinity);
-    return sortDirection === 'asc' ? cmp : -cmp;
+    if (TEXT_COLS.includes(sortCol)) {
+      const cmp = String(a[sortCol] ?? '').localeCompare(String(b[sortCol] ?? ''));
+      return sortDirection === 'asc' ? cmp : -cmp;
+    }
+    const va = parseNumber(a[sortCol]), vb = parseNumber(b[sortCol]);
+    if (va === null && vb === null) return 0;
+    if (va === null) return 1;   // empty values always last
+    if (vb === null) return -1;
+    return sortDirection === 'asc' ? va - vb : vb - va;
   });
 
   if (SELECTED_LINEUP_ID && !CURRENT_ROWS.some(r => r.lineup_id === SELECTED_LINEUP_ID)) {
@@ -761,15 +777,14 @@ async function init() {
   document.querySelectorAll('thead tr:first-child th.sortable').forEach(th => th.addEventListener('click', () => {
     const col = th.dataset.col;
     if (sortCol === col) sortDirection = sortDirection === 'asc' ? 'desc' : 'asc';
-    else { sortCol = col; sortDirection = ['lineup_players', 'sample_bucket', 'quality_tag'].includes(col) ? 'asc' : 'desc'; }
+    else { sortCol = col; sortDirection = TEXT_COLS.includes(col) ? 'asc' : 'desc'; }
     applyFiltersAndSort();
   }));
 
   [
     document.getElementById('team-filter'),
-    document.getElementById('minutes-filter'),
+    document.getElementById('poss-filter'),
     document.getElementById('search-filter'),
-    document.getElementById('sample-filter'),
     document.getElementById('color-by-filter'),
     document.getElementById('size-by-filter'),
   ].forEach(el => el.addEventListener('input', applyFiltersAndSort));
