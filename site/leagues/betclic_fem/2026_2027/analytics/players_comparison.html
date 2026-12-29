@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
   <meta charset="utf-8">
   <title>Player Comparison Dashboard</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -245,7 +245,7 @@
 
     <div class="grid-players" id="player-cards"></div>
 
-    <div class="section-card"><div class="section-head">League Percentile Comparison</div><div class="hint">Percentiles use qualified league players (≥5 games, ≥10 MPG). P100 is always better; TOV% and DRtg are inverted. Real value and percentile are shown together. Small-sample players keep real values but receive no percentile.</div><div class="percentile-chart" id="percentile-chart"></div></div>
+    <div class="section-card"><div class="section-head">League Percentile Comparison</div><div class="hint">Percentiles use league players with ≥5 games and ≥10 MPG. On-Off percentiles additionally require ≥100 possessions on and off court. P100 is always better; TOV% and DRtg are inverted. Real values remain visible when a percentile is unavailable.</div><div class="percentile-chart" id="percentile-chart"></div></div>
     <div class="section-card">
       <div class="section-head">Advanced</div>
       <div class="hint">Higher is highlighted in green except for TOV% and DRtg, where lower is better.</div>
@@ -254,19 +254,19 @@
 
     <div class="section-card">
       <div class="section-head">On-Off</div>
-      <div class="hint">Higher is highlighted in green. On-Off is contextual and strongly influenced by teammates, opponents and lineup combinations.</div>
+      <div class="hint">Ratings are per 100 possessions. * means fewer than 100 possessions on or off court. Values remain visible, but no On-Off percentile or best/worst highlight is assigned when a selected player has a small sample. Off includes every team game without the player, even if not dressed.</div>
       <div class="table-wrap" id="onoff-table"></div>
     </div>
-    <details class="comparison-guide"><summary>How to read this comparison</summary><div class="guide-grid"><p><b>Percentiles:</b> league rank among qualified players. P80 means better than roughly 80% of that league pool.</p><p><b>Small sample:</b> fewer than 5 games or 10 MPG; real values remain, percentiles are withheld.</p><p><b>DRtg:</b> lower is better, but strongly influenced by team defense.</p><p><b>On-Off:</b> contextual rather than an isolated player grade.</p><p><b>USG%:</b> offensive role/volume, not quality by itself.</p><p><b>Colours:</b> each selected player keeps the same colour.</p></div></details>
+    <details class="comparison-guide"><summary>How to read this comparison</summary><div class="guide-grid"><p><b>Percentiles:</b> league rank among qualified players. P80 means better than roughly 80% of that league pool.</p><p><b>Small sample:</b> general percentiles require 5 games and 10 MPG; On-Off additionally requires 100 possessions on and off. Real values remain visible.</p><p><b>DRtg:</b> lower is better, but strongly influenced by team defense.</p><p><b>On-Off:</b> NetRtg On minus NetRtg Off, per 100 possessions; Off includes games without a call-up. Contextual, not an isolated player grade.</p><p><b>USG%:</b> offensive role/volume, not quality by itself.</p><p><b>Colours:</b> each selected player keeps the same colour. Radars use league percentiles on a fixed 0–100 scale; missing percentiles are not plotted.</p></div></details>
   </div>
 
   <script>
     const DATA_URL = "data/players_comparison_data.json";
     const ADV_METRICS = [{"key": "games", "label": "G", "kind": "int"}, {"key": "mpg", "label": "MPG", "kind": "number"}, {"key": "ppg", "label": "PPG", "kind": "number"}, {"key": "rpg", "label": "RPG", "kind": "number"}, {"key": "apg", "label": "APG", "kind": "number"}, {"key": "ts_pct", "label": "TS%", "kind": "pct"}, {"key": "efg_pct", "label": "eFG%", "kind": "pct"}, {"key": "ast_pct", "label": "AST%", "kind": "pct"}, {"key": "tov_pct", "label": "TOV%", "kind": "pct"}, {"key": "usg_pct", "label": "USG%", "kind": "pct"}, {"key": "ortg", "label": "ORtg", "kind": "number"}, {"key": "drtg", "label": "DRtg", "kind": "number"}, {"key": "netrtg", "label": "NetRtg", "kind": "number"}];
-    const ONOFF_METRICS = [{"key": "minutes_on", "label": "Min On", "kind": "number"}, {"key": "minutes_off", "label": "Min Off", "kind": "number"}, {"key": "on_court_pct", "label": "On Court %", "kind": "pct"}, {"key": "net_on_per40", "label": "Net On/40", "kind": "number"}, {"key": "net_off_per40", "label": "Net Off/40", "kind": "number"}, {"key": "on_off_net_diff_per40", "label": "On-Off Net/40", "kind": "number"}];
-    const SUMMARY_METRICS = [{"key": "mpg", "label": "MPG", "kind": "number"}, {"key": "ppg", "label": "PPG", "kind": "number"}, {"key": "usg_pct", "label": "USG%", "kind": "pct"}, {"key": "netrtg", "label": "NetRtg", "kind": "number"}, {"key": "on_off_net_diff_per40", "label": "On-Off Net/40", "kind": "number"}];
+    const ONOFF_METRICS = [{"key": "poss_on_avg", "label": "Poss On", "kind": "poss"}, {"key": "poss_off_avg", "label": "Poss Off", "kind": "poss"}, {"key": "on_court_pct", "label": "On Court %", "kind": "pct"}, {"key": "net_rtg_on", "label": "NetRtg On", "kind": "signed"}, {"key": "net_rtg_off", "label": "NetRtg Off", "kind": "signed"}, {"key": "on_off_net_rtg", "label": "On-Off NetRtg", "kind": "signed"}];
+    const SUMMARY_METRICS = [{"key": "mpg", "label": "MPG", "kind": "number"}, {"key": "ppg", "label": "PPG", "kind": "number"}, {"key": "usg_pct", "label": "USG%", "kind": "pct"}, {"key": "netrtg", "label": "NetRtg", "kind": "number"}, {"key": "on_off_net_rtg", "label": "On-Off NetRtg", "kind": "signed"}];
     const PROFILE_RADAR_METRICS = [{"key": "ppg", "label": "PPG", "kind": "number"}, {"key": "rpg", "label": "RPG", "kind": "number"}, {"key": "apg", "label": "APG", "kind": "number"}, {"key": "ts_pct", "label": "TS%", "kind": "pct"}, {"key": "usg_pct", "label": "USG%", "kind": "pct"}, {"key": "ast_pct", "label": "AST%", "kind": "pct"}];
-    const IMPACT_RADAR_METRICS = [{"key": "netrtg", "label": "NetRtg", "kind": "number"}, {"key": "ortg", "label": "ORtg", "kind": "number"}, {"key": "drtg", "label": "DRtg", "kind": "number"}, {"key": "on_off_net_diff_per40", "label": "On-Off Net/40", "kind": "number"}, {"key": "on_court_pct", "label": "On Court %", "kind": "pct"}];
+    const IMPACT_RADAR_METRICS = [{"key": "netrtg", "label": "NetRtg", "kind": "number"}, {"key": "ortg", "label": "ORtg", "kind": "number"}, {"key": "drtg", "label": "DRtg", "kind": "number"}, {"key": "on_off_net_rtg", "label": "On-Off NetRtg", "kind": "signed"}];
     const LOWER_IS_BETTER = new Set(["tov_pct", "drtg"]);
     const RADAR_COLORS = [
       { stroke: "#38bdf8", fill: "rgba(56, 189, 248, 0.16)" },
@@ -281,6 +281,8 @@ let PERCENTILE_METRICS = [];
       if (value === null || value === undefined || Number.isNaN(value)) return "—";
       if (kind === "int") return String(Math.round(value));
       if (kind === "pct") return (value * 100).toFixed(1) + "%";
+      if (kind === "poss") return Math.round(Number(value)) + (Number(value) < 100 ? "*" : "");
+      if (kind === "signed") { const n = Math.round(Number(value) * 10) / 10; return n === 0 ? "0.0" : `${n > 0 ? "+" : ""}${n.toFixed(1)}`; }
       return Number(value).toFixed(1);
     }
 
@@ -339,7 +341,7 @@ let PERCENTILE_METRICS = [];
       return unique;
     }
 
-    function renderToolbarReading(players) { const root=document.getElementById("toolbar-reading"); if(!root)return;if(!players.length){root.innerHTML="";return;} const names=players.map(p=>`${escapeHtml(p.player_name)} · ${escapeHtml(p.team_key)}`).join(" vs "); const highUsage=players.filter(p=>Number(p.percentiles?.usg_pct)>=75).map(p=>`${escapeHtml(p.player_name)} (P${p.percentiles.usg_pct})`); const best=[...players].filter(p=>p.comparison_qualified&&p.percentiles?.on_off_net_diff_per40!=null).sort((a,b)=>b.percentiles.on_off_net_diff_per40-a.percentiles.on_off_net_diff_per40)[0]||null; root.innerHTML=`<div class="toolbar-reading-card"><div class="toolbar-reading-label">Current comparison</div><div class="toolbar-reading-value">${names}</div></div><div class="toolbar-reading-card"><div class="toolbar-reading-label">High-usage role (P75+)</div><div class="toolbar-reading-value">${highUsage.length?highUsage.join(" · "):"No selected qualified player is P75+ in USG%."}</div></div><div class="toolbar-reading-card"><div class="toolbar-reading-label">Best on-off context</div><div class="toolbar-reading-value">${best?`${escapeHtml(best.player_name)} · P${best.percentiles.on_off_net_diff_per40} · contextual, lineup-dependent`:"No qualified on-off percentile available."}</div></div>`; }
+    function renderToolbarReading(players) { const root=document.getElementById("toolbar-reading"); if(!root)return;if(!players.length){root.innerHTML="";return;} const names=players.map(p=>`${escapeHtml(p.player_name)} · ${escapeHtml(p.team_key)}`).join(" vs "); const highUsage=players.filter(p=>Number(p.percentiles?.usg_pct)>=75).map(p=>`${escapeHtml(p.player_name)} (P${p.percentiles.usg_pct})`); const best=[...players].filter(p=>p.comparison_qualified&&!p.onoff_small_sample&&p.percentiles?.on_off_net_rtg!=null).sort((a,b)=>b.percentiles.on_off_net_rtg-a.percentiles.on_off_net_rtg)[0]||null; root.innerHTML=`<div class="toolbar-reading-card"><div class="toolbar-reading-label">Current comparison</div><div class="toolbar-reading-value">${names}</div></div><div class="toolbar-reading-card"><div class="toolbar-reading-label">High-usage role (P75+)</div><div class="toolbar-reading-value">${highUsage.length?highUsage.join(" · "):"No selected qualified player is P75+ in USG%."}</div></div><div class="toolbar-reading-card"><div class="toolbar-reading-label">Best on-off context</div><div class="toolbar-reading-value">${best?`${escapeHtml(best.player_name)} · P${best.percentiles.on_off_net_rtg} · contextual, lineup-dependent`:"No qualified on-off percentile available."}</div></div>`; }
 function renderCards(players) {
       const root = document.getElementById("player-cards");
       if (!players.length) {
@@ -354,7 +356,7 @@ function renderCards(players) {
         const metrics = SUMMARY_METRICS.map(meta => `
           <div class="metric-card">
             <div class="metric-label">${meta.label}</div>
-            <div class="metric-value">${fmtValue(player[meta.key], meta.kind)}</div>
+            <div class="metric-value">${fmtValue(player[meta.key], meta.kind)}${meta.key === "on_off_net_rtg" && player.onoff_small_sample ? "*" : ""}${meta.key === "on_off_net_rtg" && player.onoff_small_sample ? "*" : ""}</div>
           </div>
         `).join("");
         const hubHref = buildPlayerHubHref(player);
@@ -396,7 +398,7 @@ function renderCards(players) {
 
       const body = metrics.map(meta => {
         const values = players.map(p => p[meta.key]);
-        const valid = values.filter(v => v !== null && v !== undefined && !Number.isNaN(v));
+        const valid = values.filter((v, i) => v !== null && v !== undefined && !Number.isNaN(v) && !(meta.key === "on_off_net_rtg" && players[i].onoff_small_sample));
         let best = null, worst = null;
         if (valid.length >= 2) {
           best = LOWER_IS_BETTER.has(meta.key) ? Math.min(...valid) : Math.max(...valid);
@@ -406,11 +408,11 @@ function renderCards(players) {
         const cells = players.map(p => {
           const v = p[meta.key];
           let cls = "";
-          if (v !== null && v !== undefined && !Number.isNaN(v) && valid.length >= 2) {
+          if (v !== null && v !== undefined && !Number.isNaN(v) && valid.length >= 2 && !(meta.key === "on_off_net_rtg" && players.some(x => x.onoff_small_sample))) {
             if (v === best && best !== worst) cls = "best";
             else if (v === worst && best !== worst) cls = "worst";
           }
-          return `<td class="${cls}">${fmtValue(v, meta.kind)}</td>`;
+          return `<td class="${cls}">${fmtValue(v, meta.kind)}${meta.key === "on_off_net_rtg" && p.onoff_small_sample ? "*" : ""}</td>`;
         }).join("");
 
         return `<tr><td class="metric-name">${meta.label}</td>${cells}</tr>`;
@@ -420,48 +422,20 @@ function renderCards(players) {
     }
 
     function renderPercentileChart(players){const root=document.getElementById("percentile-chart");if(!root)return;if(players.length<2){root.innerHTML='<div class="radar-empty">Select at least 2 players to compare league percentiles.</div>';return;}const groups=[];PERCENTILE_METRICS.forEach(m=>{let g=groups.find(x=>x.name===m.group);if(!g){g={name:m.group,metrics:[]};groups.push(g)}g.metrics.push(m)});root.innerHTML=groups.map(group=>`<div class="percentile-group"><div class="percentile-group-title">${escapeHtml(group.name)}</div>${group.metrics.map(meta=>`<div class="percentile-row"><div class="percentile-metric">${escapeHtml(meta.label)}</div><div class="percentile-bars">${players.map((p,idx)=>{const pct=p.percentiles?.[meta.key],raw=fmtValue(p[meta.key],meta.kind),color=RADAR_COLORS[idx%RADAR_COLORS.length].stroke;return `<div class="percentile-player"><div class="percentile-player-name">${escapeHtml(p.player_name)} · ${escapeHtml(p.team_key)}</div>${pct==null?`<div class="percentile-track"></div><div class="percentile-value percentile-na">${raw} · no Pctl</div>`:`<div class="percentile-track"><div class="percentile-fill" style="width:${Math.max(1,Math.min(100,pct))}%;background:${color}"></div></div><div class="percentile-value"><strong>${raw}</strong> · P${pct}</div>`}</div>`}).join("")}</div></div>`).join("")}</div>`).join("")}
-function normalizeRadarMetrics(players, metrics) {
-      return metrics.map(meta => {
-        const rawValues = players.map(p => p[meta.key]).filter(v => v !== null && v !== undefined && !Number.isNaN(v));
-        const invert = LOWER_IS_BETTER.has(meta.key);
-
-        if (!rawValues.length) {
-          return {
-            key: meta.key,
-            label: meta.label,
-            values: players.map(() => 0.5),
-          };
-        }
-
-        let min = Math.min(...rawValues);
-        let max = Math.max(...rawValues);
-
-        if (min === max) {
-          return {
-            key: meta.key,
-            label: meta.label,
-            values: players.map(p => {
-              const v = p[meta.key];
-              return (v === null || v === undefined || Number.isNaN(v)) ? 0 : 0.5;
-            }),
-          };
-        }
-
-        return {
-          key: meta.key,
-          label: meta.label,
-          values: players.map(p => {
-            const v = p[meta.key];
-            if (v === null || v === undefined || Number.isNaN(v)) return 0;
-            let norm = (v - min) / (max - min);
-            if (invert) norm = 1 - norm;
-            return norm;
-          }),
-        };
-      });
-    }
-
-    function drawRadar(containerId, metrics, players) {
+  // League percentiles: fixed 0..100 scale, independent of selected players.
+  // Missing percentiles are not plotted as zero (zero would mean worst in league).
+    // League percentiles: fixed 0..100 scale, independent of selected players.
+  // Missing percentiles are not plotted as zero (zero would mean worst in league).
+  function normalizeRadarMetrics(players, metrics) {
+    return metrics.map(meta => ({
+      key: meta.key, label: meta.label,
+      values: players.map(p => {
+        const v = p.percentiles?.[meta.key];
+        return v === null || v === undefined || !Number.isFinite(Number(v)) ? null : Math.max(0, Math.min(1, Number(v) / 100));
+      })
+    }));
+  }
+function drawRadar(containerId, metrics, players) {
       const root = document.getElementById(containerId);
       if (!players.length) {
         root.innerHTML = '<div class="radar-empty">Select players to compare.</div>';
