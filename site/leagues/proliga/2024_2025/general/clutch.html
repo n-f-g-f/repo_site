@@ -15,7 +15,7 @@ table{width:100%;border-collapse:collapse;font-size:13px;min-width:1000px}
 th,td{padding:9px 10px;border-bottom:1px solid #1f2937;text-align:right;white-space:nowrap}
 th:nth-child(-n+3),td:nth-child(-n+3){text-align:left}
 thead th{background:#1f2937;color:#cbd5e1;font-size:12px;cursor:pointer;user-select:none;position:sticky;top:0}
-thead th:hover{color:#38bdf8}th.asc::after{content:" \2191";color:#38bdf8}th.desc::after{content:" \2193";color:#38bdf8}
+thead th:focus-visible{outline:2px solid #38bdf8;outline-offset:-2px}thead th:hover{color:#38bdf8}th.asc::after{content:" \2191";color:#38bdf8}th.desc::after{content:" \2193";color:#38bdf8}
 td a{color:#38bdf8;font-weight:700;text-decoration:none}td a:hover{text-decoration:underline}
 .pos{color:#4ade80;font-weight:700}.neg{color:#fca5a5;font-weight:700}.mut{color:#94a3b8}
 .note{color:#94a3b8;font-size:12px;line-height:1.6;margin-top:12px;max-width:1100px}
@@ -201,20 +201,26 @@ function render(){
  var rows=view==="p"?D.players.filter(function(p){return p.g>=mg&&(!team||p.t===team);}):D.teams.filter(function(t){return !team||t.t===team;});
  var gv=view==="p"?pval:tval;
  rows.sort(function(a,b){var x=gv(a,key),y=gv(b,key);if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;var c=(typeof x==="number"&&typeof y==="number")?x-y:String(x).localeCompare(String(y));return sortD==="asc"?c:-c;});
- $("th").innerHTML="<tr>"+(view==="p"?"<th>#</th>":"<th>#</th>")+cols.map(function(c){return '<th data-k="'+c[0]+'" class="'+(c[0]===key?sortD:"")+'">'+c[1]+"</th>";}).join("")+"</tr>";
+ $("th").innerHTML="<tr>"+(view==="p"?"<th>#</th>":"<th>#</th>")+cols.map(function(c){return '<th tabindex="0" role="button" aria-label="Sort by '+c[1]+'" data-k="'+c[0]+'" class="'+(c[0]===key?sortD:"")+'">'+c[1]+"</th>";}).join("")+"</tr>";
  $("meta").textContent=rows.length+(view==="p"?" players":" teams");
  if(!rows.length){$("tb").innerHTML='<tr><td class="empty" colspan="'+(cols.length+1)+'">No clutch data with these filters.</td></tr>';return;}
  $("tb").innerHTML=rows.map(function(r,i){
   if(view==="p"){var nm=r.hub?'<a hr'+'ef="'+esc(r.hub)+'">'+esc(r.n)+"</a>":esc(r.n);
-   return "<tr><td>"+(i+1)+"</td><td>"+nm+"</td><td>"+esc(teams[r.t]||r.t)+"</td><td>"+r.g+"</td><td>"+r.pts+"</td><td>"+f1(r.g?r.pts/r.g:null)+"</td><td>"+r.fgm+"-"+r.fga+"</td><td>"+pc(r.fg)+"</td><td>"+r.tpm+"-"+r.tpa+"</td><td>"+r.ftm+"-"+r.fta+"</td><td>"+pc(r.ts)+"</td><td>"+r.reb+"</td><td>"+r.ast+"</td><td>"+r.tov+"</td><td>"+r.stl+"</td><td>"+r.blk+"</td></tr>";}
+   return "<tr><td>"+(i+1)+"</td><td>"+nm+"</td><td>"+esc(teams[r.t]||r.t)+"</td><td>"+r.g+(r.g<3?' <span class="mut" title="Small sample: fewer than 3 games with recorded clutch actions">*</span>':'')+"</td><td>"+r.pts+"</td><td>"+f1(r.g?r.pts/r.g:null)+"</td><td>"+r.fgm+"-"+r.fga+"</td><td>"+pc(r.fg)+"</td><td>"+r.tpm+"-"+r.tpa+"</td><td>"+r.ftm+"-"+r.fta+"</td><td>"+pc(r.ts)+"</td><td>"+r.reb+"</td><td>"+r.ast+"</td><td>"+r.tov+"</td><td>"+r.stl+"</td><td>"+r.blk+"</td></tr>";}
   var tm='<a hr'+'ef="../scouting/team_hub.html?team='+encodeURIComponent(r.t)+'">'+esc(r.n)+"</a>";
   return "<tr><td>"+(i+1)+"</td><td>"+tm+"</td><td>"+r.w+"-"+r.l+"</td><td>"+r.g+"</td><td>"+f1(r.pf)+"</td><td>"+f1(r.pa)+"</td><td>"+f1(r.ortg)+"</td><td>"+f1(r.drtg)+"</td><td class='"+(r.net==null?"":(r.net>0?"pos":"neg"))+"'>"+sg(r.net)+"</td><td>"+pc(r.efg)+"</td><td>"+r.tov+"</td><td>"+r.fta+"</td></tr>";
  }).join("");
  $("note").textContent=view==="p"
-  ?"G = games in which the player recorded at least one action in clutch time. Ranked by total clutch points by default; click any header to sort. Minimum games starts at "+D.min_games+" and can be changed."
-  :"Clutch record = final result of games that had clutch time. PF/PA = points scored/allowed in clutch time; ratings per 100 estimated possessions (FGA − ORB + TOV + 0.44 × FTA).";
+  ?"G = games with at least one recorded clutch action by this player (not all games played during clutch time). * Small sample: fewer than 3 such games. Ranked by total clutch points by default; click any header to sort. Minimum games starts at "+D.min_games+" and can be changed."
+  :"Clutch record = final W-L result of games that had clutch time, not the score of clutch minutes alone. PF/PA = points scored/allowed in clutch time; ratings per 100 estimated possessions (FGA − ORB + TOV + 0.44 × FTA).";
 }
-document.querySelector("thead").addEventListener("click",function(ev){var th=ev.target.closest("th");if(!th||!th.dataset.k)return;var k=th.dataset.k;
+document.querySelector("thead").addEventListener("keydown",function(ev){
+  if(ev.key!=="Enter" && ev.key!==" ")return;
+  var th=ev.target.closest("th[data-k]");
+  if(!th)return;
+  ev.preventDefault();th.click();
+ });
+ document.querySelector("thead").addEventListener("click",function(ev){var th=ev.target.closest("th");if(!th||!th.dataset.k)return;var k=th.dataset.k;
  if(sortK===k)sortD=sortD==="desc"?"asc":"desc";else{sortK=k;sortD=(k==="n"||k==="t"||k==="drtg")?"asc":"desc";}render();});
 Array.prototype.forEach.call(document.querySelectorAll(".tab"),function(b){b.addEventListener("click",function(){
  document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on");});b.classList.add("on");view=b.dataset.v;sortK=null;sortD="desc";render();});});
